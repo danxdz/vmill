@@ -6,6 +6,7 @@ import ToolVisualPanel from '../ToolVisualPanel';
 import ToolManagerPanel from '../ToolManagerPanel';
 import ToolStationsPanel from '../ToolStationsPanel';
 import ArmSimulatorModule from '../ArmSimulatorModule';
+import ArmSlidersModule from '../ArmSlidersModule';
 import type { SidebarModuleDefinition } from './moduleTypes';
 
 export const sidebarModules: SidebarModuleDefinition[] = [
@@ -57,5 +58,11 @@ export const sidebarModules: SidebarModuleDefinition[] = [
     title: 'ARM SIM',
     order: 50,
     Component: ArmSimulatorModule,
+  },
+  {
+    id: 'arm-sliders',
+    title: 'ARM SLIDERS',
+    order: 51,
+    Component: ArmSlidersModule,
   },
 ];

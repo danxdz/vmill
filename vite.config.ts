@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         app_redirect: resolve(__dirname, "index.html"),
         cnc_app: resolve(__dirname, "cnc_app.html"),
+        arm_sliders: resolve(__dirname, "arm_sliders.html"),
       },
       output: {
         manualChunks(id) {
