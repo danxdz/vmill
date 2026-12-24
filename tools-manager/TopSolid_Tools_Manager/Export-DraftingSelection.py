@@ -42,7 +42,9 @@ _spec = importlib.util.spec_from_file_location('drafting_control', Path(__file__
 _control = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_control)
 
-COLUMNS = [('document','Plan'),('revision','Révision'),('table_id','Table'),('marker','Repère'),('element_key','ID natif'),('label','Cote'),('type','Type'),('nominal','Nominal'),('unit','Unité'),('lower','Tol-'),('upper','Tol+'),('minimum','Min'),('maximum','Max'),('tolerance_raw','Tolérance source'),('other_raw','Autre source'),('source_column_5','Page'),('source_column_6','Zone'),('operation','Opération'),('status','Statut'),('tolerance_origin','Origine tolérance'),('iso_class','Classe ISO'),('native_nominal_mm','Nominal API mm (à vérifier)'),('native_angle_deg','Angle API ° (indicatif)'),('fit_code','Ajustement'),('inspection_comment','Commentaire contrôle'),('chamfer_angle','Angle chanfrein (°)'),('compound_part','Composante'),('compound_angle_deg','Angle composé (°)'),('shorter_side_mm','Côté court (mm)')]
+COLUMNS = [('document','Plan'),('revision','Révision'),('table_id','Table'),('marker','Repère'),('element_key','ID natif'),('label','Cote'),('type','Type'),('nominal','Nominal'),('unit','Unité'),('lower','Tol-'),('upper','Tol+'),('minimum','Min'),('maximum','Max'),('tolerance_raw','Tolérance source'),('other_raw','Autre source'),('source_column_5','Page'),('source_column_6','Zone'),('operation','Opération'),('status','Statut'),('tolerance_origin','Origine tolérance'),('iso_class','Classe ISO'),('native_nominal_mm','Nominal API mm (à vérifier)'),('native_angle_deg','Angle API ° (indicatif)'),('fit_code','Ajustement'),('inspection_comment','Commentaire contrôle'),('chamfer_angle','Angle chanfrein (°)'),('compound_part','Composante'),('compound_angle_deg','Angle composé (°)'),('shorter_side_mm','Côté court (mm)'),('gdt_symbol','Symbole GPS'),('gdt_zone','Zone GPS'),('gdt_datums','Références GPS')]
+# Exports written before 11.3 have the first 29 columns only; they stay importable.
+LEGACY_COLUMNS = COLUMNS[:29]
 NUMERIC = {'nominal','lower','upper','minimum','maximum','native_nominal_mm','native_angle_deg','chamfer_angle','compound_angle_deg','shorter_side_mm'}
 
 def selected_rows(rows, indices):
@@ -58,7 +60,15 @@ def csv_payload(rows):
         writer.writerow([_control.csv_safe(r.get(k)).replace('.',',') if k in NUMERIC else _control.csv_safe(r.get(k)) for k,_ in COLUMNS])
     return buf.getvalue().encode('utf-8-sig')
 
-def cap_payload(rows,pn,iso_confirmed=False,experimental_confirmed=False):
+# (unit, type) pairs a CAP V record may carry. Angles: decimal degrees, unit '°'.
+CAP_KINDS={('mm','linear'),('mm','diameter'),('mm','radius'),('mm','chamfer'),('°','angle'),('mm','geometric')}
+
+EXPERIMENTAL_KINDS={('°','angle'),('mm','geometric')}
+
+def attribute_eligible(r):
+    return r.get('type')=='qualitative' and r.get('status')=='visual-review' and bool(str(r.get('label') or '').strip())
+
+def cap_payload(rows,pn,iso_confirmed=False,experimental_confirmed=False,attributes_confirmed=False):
     if not isinstance(pn,str) or not spc.clean_cap_text(pn):
         raise ValueError('PN obligatoire.')
     if len({(r['document'],r['revision']) for r in rows}) != 1:
@@ -66,23 +76,38 @@ def cap_payload(rows,pn,iso_confirmed=False,experimental_confirmed=False):
     items=[]; errors=[]
     for r in rows:
         try:
+            if attribute_eligible(r):
+                if attributes_confirmed is not True:raise ValueError('confirmation des contrôles par attribut obligatoire')
+                label=f"R{r['marker']} - {r['label']}"
+                if sum(x['marker']==r['marker'] for x in rows)>1:label=f"T{r['table_id']} {label}"
+                comment='Contrôle par attribut - critère vérifié sur plan'
+                if r.get('source_column_6'):comment+=' | Zone '+str(r['source_column_6'])
+                if r.get('inspection_comment'):comment+=' | '+r['inspection_comment']
+                items.append(spc.AttributeCharacteristic(label,comment))
+                continue
             if r['status']=='limits-from-iso-proposal' and iso_confirmed is not True:
                 raise ValueError('confirmation ISO obligatoire')
-            if r['status'] not in {'limits-from-table-review','limits-from-native-review','limits-from-iso-proposal','limits-from-fit-review','limits-from-manual-review'} or (r['unit'],r['type']) not in {('mm','linear'),('mm','diameter'),('mm','radius'),('mm','chamfer'),('°','angle')}:
-                raise ValueError('cote non linéaire en mm ou tolérance non résolue')
-            if r['type']=='angle' and experimental_confirmed is not True:
-                raise ValueError('CAP angles expérimental : confirmer la base de test')
+            if r['status'] not in {'limits-from-table-review','limits-from-native-review','limits-from-iso-proposal','limits-from-fit-review','limits-from-manual-review'} or (r['unit'],r['type']) not in CAP_KINDS:
+                raise ValueError('type/unité non exportable ou tolérance non résolue')
+            if (r['unit'],r['type']) in EXPERIMENTAL_KINDS and experimental_confirmed is not True:
+                raise ValueError('CAP angles/GPS expérimental : base de test uniquement')
+            if r['type']=='geometric' and (spc.parse_number(r['nominal'],'nominal')!=0 or spc.parse_number(r['lower'],'lower')!=0):
+                raise ValueError('tolérance géométrique : intervalle 0..t attendu')
             if r.get('chamfer_angle') is not None: raise ValueError('chanfrein composé à vérifier séparément')
             nominal,lo,hi,minimum,maximum=(spc.parse_number(r[k],k) for k in ('nominal','lower','upper','minimum','maximum'))
             if hi<=lo or nominal+lo!=minimum or nominal+hi!=maximum:
                 raise ValueError('limites incohérentes')
             label=f"{'E' if r.get('element_key') else 'R'}{r['marker']} - {r['label']}"
             if r.get('element_key') or r.get('manual_confirmation'):
-                symbol={'linear':'','diameter':'Ø','radius':'R','chamfer':'C','angle':''}[r['type']]
-                label=f"{'E' if r.get('element_key') else 'R'}{r['marker']} - {symbol}{spc.compact(nominal)}{('°' if r['type']=='angle' else '')} {spc.compact(lo)}/{spc.compact(hi)}"
+                if r['type']=='geometric':
+                    label=f"{'E' if r.get('element_key') else 'R'}{r['marker']} - {r['label']}"
+                else:
+                    symbol={'linear':'','diameter':'Ø','radius':'R','chamfer':'C','angle':''}[r['type']]
+                    deg='°' if r['type']=='angle' else ''
+                    label=f"{'E' if r.get('element_key') else 'R'}{r['marker']} - {symbol}{spc.compact(nominal)}{deg} {spc.compact(lo)}{deg}/{spc.compact(hi)}{deg}"
             if sum(x['marker']==r['marker'] for x in rows)>1:
                 label=f"T{r['table_id']} {label}"
-            comment={'linear':'Contrôle dimensionnel','diameter':'Contrôle diamètre','radius':'Contrôle rayon','chamfer':'Contrôle hauteur chanfrein','angle':'Contrôle angulaire (degrés décimaux)'}[r['type']]
+            comment={'linear':'Contrôle dimensionnel','diameter':'Contrôle diamètre','radius':'Contrôle rayon','chamfer':'Contrôle hauteur chanfrein','angle':'Contrôle angulaire (degrés décimaux)','geometric':'Contrôle géométrique (écart 0..t)'}[r['type']]
             if r['status']=='limits-from-iso-proposal':
                 t=(_control.iso_edge_tolerance if r['type']=='chamfer' else _control.iso_linear_tolerance)(nominal,r['iso_class'])
                 if t is None or lo!=-t or hi!=t: raise ValueError('proposition ISO incohérente')
@@ -119,7 +144,7 @@ def main():
     if mode=='csv' and dest.suffix.lower()=='.csv': payload=csv_payload(rows)
     elif (mode=='cap' and dest.suffix.lower()=='.cap') or (mode=='preview' and dest.suffix.lower()=='.txt'):
         if req.get('review_confirmed') is not True: raise ValueError('Vérification du plan obligatoire.')
-        payload=cap_payload(rows,req['pn'],req.get('iso_confirmed') is True,req.get('experimental_confirmed') is True)
+        payload=cap_payload(rows,req['pn'],req.get('iso_confirmed') is True,req.get('experimental_confirmed') is True,req.get('attributes_confirmed') is True)
         if mode=='preview':
             doc=spc.parse_cap_text(payload.decode('utf-16'))
             lines=['Aperçu CAP (aucun CAP écrit) - '+req['pn'],'Label | LIT | LST | Cible | LIC | LSC | LIA | LSA']

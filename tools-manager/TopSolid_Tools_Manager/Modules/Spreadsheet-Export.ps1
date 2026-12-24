@@ -262,10 +262,15 @@ function Get-TsmTurningValues {
             $result.Plaquette=if($c.ManufacturerPartNumber){$c.ManufacturerPartNumber}elseif($c.Code){$c.Code}else{$c.Name}
             [void]$sources.Add('Plaquette: CAM Component'+$c.Path+' / '+$c.Name)
         }
-        if($c.Role -eq 'Holder' -and $c.Name){
-            $result.PorteOutil=$c.Name
-            [void]$sources.Add('PorteOutil: CAM Component'+$c.Path+' / '+$c.Name)
-        }
+    }
+    # The turning toolholder is the body that carries the insert. The separate
+    # machine-side holder is reported as "Support"; use it only without a body.
+    foreach($role in @('Body','Holder')){
+        $c=@($components | Where-Object {$_.Role -eq $role -and $_.Name} | Select-Object -First 1)
+        if($c.Count -eq 0 -or ($role -eq 'Holder' -and $result.PorteOutil)){continue}
+        $result.PorteOutil=$c[0].Name
+        [void]$sources.Add('PorteOutil: CAM Component'+$c[0].Path+' / '+$c[0].Name)
+        break
     }
     $projection=Get-TsmCamPublishedToolProjection $camText
     if($projection -and $projection -match '^[-+]?\d+(?:\.\d+)?$'){

@@ -69,8 +69,8 @@ function Initialize-TsmDraftingControlTab {
     $editButton=$menu.Items.Add('Corriger cote / ajustement')
     $resetButton=$menu.Items.Add('Annuler corrections (sélection)')
     $previewButton=$menu.Items.Add('Aperçu SPC')
-    $angleCap=$menu.Items.Add('CAP avec angles (essai)')
-    $anglePreview=$menu.Items.Add('Aperçu SPC avec angles (essai)')
+    $angleCap=$menu.Items.Add('CAP angles/GPS (essai)')
+    $anglePreview=$menu.Items.Add('Aperçu SPC angles/GPS (essai)')
     $angleCap.Add_Click({Export-TsmControlSelection -Mode cap -Experimental -AllRows:($script:TsmControlScope.SelectedIndex -eq 0)})
     $anglePreview.Add_Click({Export-TsmControlSelection -Mode preview -Experimental -AllRows:($script:TsmControlScope.SelectedIndex -eq 0)})
     $script:TsmControlHtmlButton=$menu.Items.Add('Contrôle HTML'); $script:TsmControlHtmlButton.Enabled=$false
@@ -293,6 +293,19 @@ function Invoke-TsmControlAction {
     } finally { $script:TsmControlIsoCombo.Enabled=$true }
 }
 
+# Same admission rules as SPC Atelier (Export-DraftingSelection.py, CAP_KINDS).
+function Test-TsmControlCapEligible {
+    param($Row,[bool]$Experimental)
+    if($Row.status -notin @('limits-from-table-review','limits-from-native-review','limits-from-iso-proposal','limits-from-fit-review','limits-from-manual-review')){return $false}
+    if($Row.PSObject.Properties['chamfer_angle'] -and $null -ne $Row.chamfer_angle){return $false}
+    if($Row.unit -eq 'mm' -and $Row.type -in @('linear','diameter','radius','chamfer')){return $true}
+    return ($Experimental -and (($Row.unit -eq '°' -and $Row.type -eq 'angle') -or ($Row.unit -eq 'mm' -and $Row.type -eq 'geometric')))
+}
+function Test-TsmControlAttribute {
+    param($Row)
+    return ($Row.type -eq 'qualitative' -and $Row.status -eq 'visual-review' -and -not [string]::IsNullOrWhiteSpace([string]$Row.label))
+}
+
 function Export-TsmControlSelection {
     param([ValidateSet('csv','cap','preview')][string]$Mode,[switch]$AllRows,[switch]$Experimental)
     if($script:UiBusyActive -or -not $script:TsmControlReport){return}
@@ -300,18 +313,23 @@ function Export-TsmControlSelection {
     $indices=@(if($AllRows){foreach($row in $grid.Rows){[int]$row.Tag}}else{foreach($row in $grid.SelectedRows){if($row.Visible){[int]$row.Tag}}})
     $indices=@($indices | Sort-Object -Unique)
     if($indices.Count -eq 0){[void][Windows.Forms.MessageBox]::Show('Sélectionnez des lignes avec Ctrl ou Maj.','Export contrôle');return}
-    $pn=''; $review=$false; $isoConfirmed=$false; $request=$null; $dialog=$null
+    $pn=''; $review=$false; $isoConfirmed=$false; $attributesConfirmed=$false; $request=$null; $dialog=$null
     try {
         if($Mode -in @('cap','preview')){
-            if($Experimental -and [Windows.Forms.MessageBox]::Show('Export angulaire non validé dans SPC Vision. Utiliser uniquement une base de test. Continuer ?','CAP angles — essai',[Windows.Forms.MessageBoxButtons]::YesNo) -ne [Windows.Forms.DialogResult]::Yes){return}
+            if($Experimental -and [Windows.Forms.MessageBox]::Show('Export angles/GPS non validé dans SPC Vision. Utiliser uniquement une base de test. Continuer ?','CAP angles/GPS — essai',[Windows.Forms.MessageBoxButtons]::YesNo) -ne [Windows.Forms.DialogResult]::Yes){return}
             # Direct all export includes every eligible row, independent of filters.
             # Never silently discard unsupported rows or alter a selected export.
             $excluded=@(); $eligible=@()
+            $attributes=@($indices | ForEach-Object {$script:TsmControlRows[$_]} | Where-Object {Test-TsmControlAttribute $_})
+            if($attributes.Count){
+                $question="Inclure ces exigences comme contrôles conformité/non-conformité (type A, sans cote numérique) ? Vérifier le critère et la méthode sur le plan :`r`n`r`n"+(@($attributes | ForEach-Object {[string]$_.marker+' : '+$_.label}) -join "`r`n")
+                $attributesConfirmed=([Windows.Forms.MessageBox]::Show($question,'Contrôles par attribut',[Windows.Forms.MessageBoxButtons]::YesNo) -eq [Windows.Forms.DialogResult]::Yes)
+            }
             foreach($i in $indices){
                 $r=$script:TsmControlRows[$i]
-                if($r.status -in @('limits-from-table-review','limits-from-native-review','limits-from-iso-proposal','limits-from-fit-review','limits-from-manual-review') -and (($r.unit -eq 'mm' -and $r.type -in @('linear','diameter','radius','chamfer')) -or ($Experimental -and $r.unit -eq '°' -and $r.type -eq 'angle')) -and (-not $r.PSObject.Properties['chamfer_angle'] -or $null -eq $r.chamfer_angle)){$eligible+=@($i)}
+                if((Test-TsmControlCapEligible $r ([bool]$Experimental)) -or ($attributesConfirmed -and (Test-TsmControlAttribute $r))){$eligible+=@($i)}
                 else{
-                    $reason=if($r.type -eq 'angle' -and -not $Experimental){'angle : limites à vérifier et export angles (essai)'}elseif($r.status -eq 'dxf-table-review'){'texte du plan à confirmer ; Corriger > edge-iso (hauteur) ou angle-iso (côté court)'}elseif($r.status -eq 'native-angle-review'){'angle 0° ou annotation ambiguë : corriger depuis le plan'}else{[string]$r.status}
+                    $reason=if($r.type -eq 'angle' -and -not $Experimental){'angle : limites à vérifier et export angles/GPS (essai)'}elseif($r.type -eq 'geometric' -and -not $Experimental){'GPS : export angles/GPS (essai)'}elseif($r.status -eq 'dxf-table-review'){'texte du plan à confirmer ; Corriger > edge-iso (hauteur) ou angle-iso (côté court)'}elseif($r.status -eq 'native-angle-review'){'angle 0° ou annotation ambiguë : corriger depuis le plan'}else{[string]$r.status}
                     $excluded+=@(('Repère '+$r.marker+' : '+$r.label+' ('+$reason+')'))
                 }
             }
@@ -343,7 +361,7 @@ function Export-TsmControlSelection {
         $destination=$dialog.FileName
         }
         $request=Join-Path $script:TsmControlReport ('export-'+[guid]::NewGuid().ToString('N')+'.json')
-        $payload=@{mode=$Mode;indices=@($indices);pn=$pn;review_confirmed=$review;iso_class=$script:TsmControlGrade;iso_confirmed=$isoConfirmed;experimental_confirmed=[bool]$Experimental;output=$destination;edits_path=$script:TsmControlEdits;evidence_keys=@($indices | ForEach-Object {$script:TsmControlRows[$_].evidence_key});effective_keys=@($indices | ForEach-Object {$script:TsmControlRows[$_].effective_key})} | ConvertTo-Json -Depth 4
+        $payload=@{mode=$Mode;indices=@($indices);pn=$pn;review_confirmed=$review;iso_class=$script:TsmControlGrade;iso_confirmed=$isoConfirmed;experimental_confirmed=[bool]$Experimental;attributes_confirmed=$attributesConfirmed;output=$destination;edits_path=$script:TsmControlEdits;evidence_keys=@($indices | ForEach-Object {$script:TsmControlRows[$_].evidence_key});effective_keys=@($indices | ForEach-Object {$script:TsmControlRows[$_].effective_key})} | ConvertTo-Json -Depth 4
         [IO.File]::WriteAllText($request,$payload,(New-Object Text.UTF8Encoding($false)))
         Invoke-WithBusy 'Export contrôle dimensionnel' {
             $python=Join-Path $script:TsmControlRoot 'CadBackend\runtime\python.exe'

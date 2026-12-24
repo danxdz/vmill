@@ -3,6 +3,7 @@ import argparse
 import base64
 import binascii
 import json
+import os
 import tempfile
 import threading
 import hashlib
@@ -15,6 +16,13 @@ MAX_BODY = 48*1024*1024
 gate = threading.Lock()
 views = OrderedDict()
 view_bytes = 0
+
+
+class Server(ThreadingHTTPServer):
+    # Windows lets two processes share one port when SO_REUSEADDR is set. A
+    # second engine started while the first is busy must stop, not share it.
+    allow_reuse_address = os.name != 'nt'
+    daemon_threads = True
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -93,6 +101,5 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=8766)
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-    server.daemon_threads = True
+    server = Server(('127.0.0.1', args.port), Handler)
     server.serve_forever()

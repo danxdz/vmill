@@ -62,6 +62,8 @@ Fabricant = INDEX
     $toolWithParts=[pscustomobject]@{CamParameterText=$camFixture;ComponentToolText=$componentText;PdmFunctionText='';PdmParameterText=''}
     $turnFromParts=Get-TsmTurningValues $toolWithParts @()
     if($turnFromParts.Plaquette -ne 'ISO-INSERT-120608' -or $turnFromParts.PorteOutil -ne 'BODY25') {throw 'CAM source assembly parts are not used for turning'}
+    $holderOnly=[pscustomobject]@{CamParameterText=(($camFixture -split '\r?\n' | Where-Object {$_ -ne 'Nom = BODY25'}) -join "`n");ComponentToolText='';PdmFunctionText='';PdmParameterText=''}
+    if((Get-TsmTurningValues $holderOnly @()).PorteOutil -ne 'HOLDER'){throw 'Machine-side holder must be the fallback when the body has no name'}
     if($turnFromParts.Sortie -notmatch '35,003') {throw 'CAM measured tool projection missing'}
     $turnRow=[pscustomobject]@{Type='Tournage extérieur';RayonBec='0,8 mm';Orientation='N';Sortie=$turnFromParts.Sortie;Plaquette=$turnFromParts.Plaquette;PorteOutil=$turnFromParts.PorteOutil;TexteComposants=$componentText;ReferenceFabricant='R0.8 + TR'}
     if((Get-TsmWorkshopGeometry $turnRow) -notmatch 'R bec : 0,8 mm' -or (Get-TsmWorkshopGeometry $turnRow) -notmatch 'Sortie : 35,003 mm'){throw 'Verified turning geometry is absent in workshop'}

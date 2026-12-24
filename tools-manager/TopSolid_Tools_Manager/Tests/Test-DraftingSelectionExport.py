@@ -22,8 +22,11 @@ class Exports(unittest.TestCase):
         for indices in ([],[0,0],[-1],[True],[99]):
             with self.assertRaises(ValueError):mod.selected_rows(self.rows,indices)
     def test_cap_blocks_any_unresolved_angle_zero(self):
-        for i in (1,3,4):
+        for i in (1,4):
             with self.assertRaisesRegex(ValueError,'CAP bloqué'):mod.cap_payload(mod.selected_rows(self.rows,[0,i]),'PTEST')
+        # 45° [-0,1;+0,1]: exported in decimal degrees with unit '°' since 11.3.
+        doc=spc.parse_cap_text(mod.cap_payload(mod.selected_rows(self.rows,[0,3]),'PTEST',experimental_confirmed=True).decode('utf-16'))
+        self.assertEqual([r.fields[14] for r in doc.records],['mm','°']);self.assertEqual(doc.records[1].fields[20:22],['44.9000','45.1000'])
     def test_cap_rejects_mismatched_bounds(self):
         with self.assertRaisesRegex(ValueError,'incohérentes'):mod.cap_payload([{**self.rows[0],'maximum':'17.999'}],'PTEST')
     def test_cli_no_partial_or_overwrite_on_error(self):
