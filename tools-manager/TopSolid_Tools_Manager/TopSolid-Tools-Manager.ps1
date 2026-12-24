@@ -1113,6 +1113,20 @@ function Get-NativeTopSolidStepTypeCatalog {
 function Get-StepSuggestedTypeFromText {
     param([string]$Text, [string]$Role)
 
+    # File name first, then each parent folder. A pattern must match inside one
+    # name: "C:\Surface\...\EndMill.stp" is not a "face ... mill".
+    $segments = @(([string]$Text).ToLowerInvariant() -split '[\\/]' | Where-Object { $_.Trim() })
+    for ($i = $segments.Count - 1; $i -ge 0; $i--) {
+        $type = Get-StepSuggestedTypeFromName $segments[$i] $Role
+        if ($type) { return $type }
+    }
+    if ($Role -eq 'Tool holder') { return 'Tooling Holder' }
+    return '' # No evidence: require the operator to choose a native tool type.
+}
+
+function Get-StepSuggestedTypeFromName {
+    param([string]$Text, [string]$Role)
+
     $n = ([string]$Text).ToLowerInvariant()
     if ($Role -eq 'Tool holder') {
         if ($n -match 'square|carr[eé]') { return 'Square Tooling Holder' }
@@ -1120,14 +1134,14 @@ function Get-StepSuggestedTypeFromText {
             return 'Cylindrical Tooling Holder'
         }
         if ($n -match 'clamping body|corps de serrage') { return 'Clamping Body' }
-        return 'Tooling Holder'
+        return ''
     }
 
     if ($n -match 'conic.*nose.*ball|fraise.*conique.*sph[eé]rique') { return 'Conic Nose Ball Mill' }
     if ($n -match 'ball.*nose|fraise.*h[eé]misph[eé]rique') { return 'Ball Nose Mill' }
     if ($n -match 'radiused|bull.*nose|fraise.*torique') { return 'Radiused Mill' }
-    if ($n -match 't.?slot|rainur.*\bt\b') { return 'T Slot Mill' }
-    if ($n -match 'face.*mill|fraise.*surfacer') { return 'Face Mill' }
+    if ($n -match '(?<![a-z])t.?slot|rainur.*\bt\b') { return 'T Slot Mill' }
+    if ($n -match '(?<![a-z])face.*mill|fraise.*surfacer') { return 'Face Mill' }
     if ($n -match 'chamfer|chanfrein') { return 'Chamfer Mill' }
     if ($n -match 'thread.*mill|fraise.*fileter') {
         if ($n -match 'external|ext[eé]rieur') { return 'External Thread Mill' }
@@ -1147,8 +1161,8 @@ function Get-StepSuggestedTypeFromText {
     if ($n -match 'internal.*turn|tournage.*int[eé]rieur') { return 'Internal Turning Tool' }
     if ($n -match 'external.*turn|tournage.*ext[eé]rieur') { return 'External Turning Tool' }
     if ($n -match 'slot.*mill|fraise.*rainur') { return 'Slot Mill' }
-    if ($n -match '\bmill\b|milling|fraise') { return 'Side Mill' }
-    return '' # No evidence: require the operator to choose a native tool type.
+    if ($n -match '\bmill\b|end.?mill|milling|fraise') { return 'Side Mill' }
+    return ''
 }
 
 function Get-StepNamedPlacementNames {
@@ -1199,6 +1213,55 @@ function Convert-StepPlacementXyz {
     return $vals
 }
 
+# Metres per STEP length unit, from the unit actually assigned to the geometry.
+# An inch file also defines millimetres as its base unit, so searching for
+# ".MILLI." alone is not enough. Returns $null when the unit is not certain.
+function Get-StepLengthFactor {
+    param([string]$Text)
+
+    $record = {
+        param([string]$Id)
+        $m = [regex]::Match($Text,('(?s)(?<![#\d])#'+$Id+'\s*=\s*([^;]*);'))
+        if ($m.Success) { return $m.Groups[1].Value }
+        return ''
+    }
+    $si = {
+        param([string]$Body)
+        $m = [regex]::Match($Body,'(?i)SI_UNIT\s*\(\s*(\$|\.[A-Z]+\.)\s*,\s*\.METRE\.\s*\)')
+        if (-not $m.Success) { return $null }
+        switch ($m.Groups[1].Value.ToUpperInvariant()) {
+            '$' { return 1.0 }
+            '.MILLI.' { return 0.001 }
+            '.CENTI.' { return 0.01 }
+            '.DECI.' { return 0.1 }
+            '.MICRO.' { return 0.000001 }
+        }
+        return $null
+    }
+
+    $factors = New-Object System.Collections.Generic.List[double]
+    foreach ($context in [regex]::Matches($Text,'(?is)GLOBAL_UNIT_ASSIGNED_CONTEXT\s*\(\s*\(([^)]*)\)')) {
+        foreach ($id in [regex]::Matches($context.Groups[1].Value,'#(\d+)')) {
+            $body = & $record $id.Groups[1].Value
+            if ($body -notmatch '(?i)(?<![A-Z_])LENGTH_UNIT\s*\(') { continue }
+            $factor = $null
+            $conversion = [regex]::Match($body,"(?is)CONVERSION_BASED_UNIT\s*\(\s*'[^']*'\s*,\s*#(\d+)\s*\)")
+            if ($conversion.Success) {
+                $measure = [regex]::Match((& $record $conversion.Groups[1].Value),'(?is)LENGTH_MEASURE\s*\(\s*([-+0-9.E]+)\s*\)\s*,\s*#(\d+)')
+                if ($measure.Success) {
+                    $base = & $si (& $record $measure.Groups[2].Value)
+                    $value = 0.0
+                    if ($null -ne $base -and [double]::TryParse($measure.Groups[1].Value,[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture,[ref]$value) -and $value -gt 0) { $factor = $value * $base }
+                }
+            } else { $factor = & $si $body }
+            if ($null -eq $factor) { return $null }
+            if (-not $factors.Contains([double]$factor)) { [void]$factors.Add([double]$factor) }
+        }
+    }
+    if ($factors.Count -ne 1) { return $null }
+    return $factors[0]
+}
+
 function Get-StepNamedPlacements {
     param([string]$SourceFile)
 
@@ -1209,8 +1272,14 @@ function Get-StepNamedPlacements {
 
     try {
         $text = [IO.File]::ReadAllText($SourceFile)
-        # Port of editool_ai TopSolidCore._parse_step_axis_frames. STEP supplier
-        # coordinates are millimetres; TopSolid Automation geometry uses metres.
+        # Port of editool_ai TopSolidCore._parse_step_axis_frames.
+        # TopSolid Automation geometry uses metres.
+        $toMetres = Get-StepLengthFactor $text
+        if ($null -eq $toMetres) {
+            Write-Log ('STEP length unit is missing or ambiguous; named frames are not restored: ' + $SourceFile) 'WARN'
+            return $out
+        }
+        $ambiguous = @{}
         $entityRx = [regex]'(?is)#(\d+)\s*=\s*([A-Z0-9_]+)\s*\((.*?)\)\s*;'
         $entities = @{}
         foreach ($m in $entityRx.Matches($text)) {
@@ -1227,7 +1296,8 @@ function Get-StepNamedPlacements {
             if ($e.Type -eq 'CARTESIAN_POINT') {
                 $xyz = Convert-StepPlacementXyz $e.Body
                 if ($null -ne $xyz) {
-                    $points[$key] = @([double]$xyz[0]/1000.0,[double]$xyz[1]/1000.0,[double]$xyz[2]/1000.0)
+                    # Keep the parentheses: a comma binds tighter than an operator.
+                    $points[$key] = @(([double]$xyz[0]*$toMetres),([double]$xyz[1]*$toMetres),([double]$xyz[2]*$toMetres))
                 }
             }
             elseif ($e.Type -eq 'DIRECTION') {
@@ -1255,12 +1325,22 @@ function Get-StepNamedPlacements {
             $xKey=[string]$am.Groups[4].Value
             if (-not $points.ContainsKey($pKey) -or -not $dirs.ContainsKey($zKey) -or -not $dirs.ContainsKey($xKey)) { continue }
 
-            $out[$name] = [pscustomobject]@{
+            $frame = [pscustomobject]@{
                 Name=$name
                 Origin=$points[$pKey]
                 DirZ=$dirs[$zKey]
                 DirX=$dirs[$xKey]
             }
+            if ($out.ContainsKey($name)) {
+                $a = @($out[$name].Origin)+@($out[$name].DirZ)+@($out[$name].DirX)
+                $b = @($frame.Origin)+@($frame.DirZ)+@($frame.DirX)
+                for ($i=0; $i -lt 9; $i++) { if ([Math]::Abs([double]$a[$i]-[double]$b[$i]) -gt 1e-9) { $ambiguous[$name] = $true } }
+            } else { $out[$name] = $frame }
+        }
+        # Two different frames with one name: never choose between them.
+        foreach ($name in @($ambiguous.Keys)) {
+            $out.Remove($name)
+            Write-Log ('STEP frame ' + $name + ' is defined several times with different positions; not restored.') 'WARN'
         }
     }
     catch { Write-SilentCatch $_ }
@@ -1499,7 +1579,7 @@ function Get-StepImportClassification {
         $source = 'Automatic evidence score'
     }
 
-    $suggestedType = if ($role -eq 'Unknown') { '' } else { Get-StepSuggestedTypeFromText ($SourceFile + ' ' + $text) $role }
+    $suggestedType = if ($role -eq 'Unknown') { '' } else { Get-StepSuggestedTypeFromText ($text + '\' + $SourceFile) $role }
 
     if ($null -ne $Logger) {
         & $Logger ("STEP role detection: {0} ({1}) cutter={2}, holder={3}" -f $role,$source,$cutterScore,$holderScore)
@@ -1597,7 +1677,7 @@ function Get-InferredToolMetadata {
         $role = 'Tool Model'
         $isTool = $true
     }
-    elseif ($text -match 'fraise|milling|millbn|mil') {
+    elseif ($text -match 'fraise|milling|end.?mill|(?<!\p{L})mil(?:l(?:s|bn)?)?(?!\p{L}|.?std)') {
         $type = 'Milling Tool'
         $role = 'Tool Model'
         $isTool = $true
@@ -1889,7 +1969,9 @@ function Analyze-AssemblyStructure {
 function Analyze-DocumentRow {
     param($Row)
 
-    if ($Row.Analyzed) { return }
+    # A failed row may be tried again, e.g. after closing an active TopSolid command.
+    if ($Row.Analyzed -and [string]::IsNullOrWhiteSpace([string]$Row.AnalyzeError)) { return }
+    $Row.AnalyzeError = ''
 
     $functionLines = New-Object System.Collections.Generic.List[string]
     $parameterLines = New-Object System.Collections.Generic.List[string]
@@ -12422,6 +12504,12 @@ function Run-SelfTestSuite {
         foreach ($need in @('Get-StepNamedPlacements','AXIS2_PLACEMENT_3D','CreateFrame')) {
             if (-not $frameSrc.Contains($need)) { throw "STEP frame-repair marker missing: $need" }
         }
+        $sample = Join-Path ([IO.Path]::GetTempPath()) ('tsm-frame-' + [guid]::NewGuid().ToString('N') + '.stp')
+        try {
+            [IO.File]::WriteAllText($sample,"#1=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));`n#2=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNIT_ASSIGNED_CONTEXT((#1))REPRESENTATION_CONTEXT('',''));`n#10=CARTESIAN_POINT('',(0.,0.,40.));`n#11=DIRECTION('',(0.,0.,1.));`n#12=DIRECTION('',(1.,0.,0.));`n#13=AXIS2_PLACEMENT_3D('MCS',#10,#11,#12);")
+            $frames = Get-StepNamedPlacements $sample
+            if (-not $frames.ContainsKey('MCS') -or [Math]::Abs([double]$frames['MCS'].Origin[2]-0.04) -gt 1e-9) { throw 'STEP named-frame parser returned a wrong MCS.' }
+        } finally { if (Test-Path -LiteralPath $sample) { Remove-Item -LiteralPath $sample -Force } }
         $hsk = Get-HolderInterfaceFromText 'HSKA63-SM32-100-F3L1'
         if ($hsk.System -ne 'HSK' -or [Math]::Abs([double]$hsk.SizeMm-63.0) -gt 0.001) { throw 'HSKA63 interface parsing failed.' }
         $bt = Get-HolderInterfaceFromText 'BT40ADB-HC08-090'
