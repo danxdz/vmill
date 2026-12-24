@@ -1652,6 +1652,23 @@ Test-Case 'Ap and Ae use the exact native parameter on captured OP1 operations' 
     }
     Assert-True ($checked -ge 3) 'captured drilling operations were checked'
 }
+Test-Case 'Ap, Ae and passes ignore finishing depths, formulas and tool-life settings' {
+    # Names and expressions as TopSolid 7.20 returns them for chamfering and contouring.
+    $row={param($full,$d,$i,$t='Real') [pscustomobject]@{SimpleName=($full -split '@')[0];FullName=$full;DisplayValue=$d;InvariantValue=$i;ParameterType=$t;Normalized=(Normalize-CamParameterName $full)}}
+    $rows=@(
+      (& $row 'CutsNumber@ToolLifetimeTuningPrimitive|NCOperation' '0' '0' 'Integer'),
+      (& $row 'FinalAxialDepthOfCut@Strategy|NCOperation' '0mm' '0'),
+      (& $row 'FinalRadialDepthOfCut@Strategy|NCOperation' 'Me.DiamètreHautOutil*0,05' '0.0016'),
+      (& $row 'MaximalAxialDepthOfCut@Strategy|NCOperation' '2mm' '0.002'),
+      (& $row 'MaximalRadialDepthOfCut@Contouring|Strategy|NCOperation' '(Me.DiamètreBasOutil-2*Me.RayonCoinBasOutil)*0,25' '0.00775'),
+      (& $row 'NumberOfPasses@Strategy|NCOperation' '1' '1' 'Integer'),
+      (& $row 'RadialNumberOfDepthOfCut@Strategy|NCOperation' '4' '4' 'Integer'))
+    $m=Get-CamOperationMetrics $rows $null
+    Assert-Equal $m.Ap 2 'maximum axial depth, not the finishing depth'
+    Assert-Equal $m.Ae 7.75 'native value of the formula, neither 50 nor -2000'
+    Assert-Equal $m.Passes 1 'pass count, not the tool-life cut count'
+    Assert-True ($null -eq (Get-CamPassCount @($rows[0]))) 'tool-life setting alone gives no pass count'
+}
 function New-CamEditFixture {
     if(-not ('TopSolid.Kernel.Automating.SmartReal' -as [type])){
         Add-Type -TypeDefinition 'namespace TopSolid.Kernel.Automating { public enum UnitType { None, Length, Velocity, ToothFeedRate } public class SmartReal { public UnitType UnitType; public double Value; public SmartReal(UnitType unit,double value){UnitType=unit;Value=value;} } }'

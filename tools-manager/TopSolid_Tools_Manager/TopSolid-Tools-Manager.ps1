@@ -9285,6 +9285,18 @@ function Get-CamDriverLengthMm {
     return $values[0]
 }
 
+# CutsNumber@ToolLifetimeTuningPrimitive is a tool-life setting, not a number of
+# passes. "Contains" matching took it first, so every operation showed 0.
+function Get-CamPassCount {
+    param($Rows)
+    foreach($name in @('AxialNumberOfDepthOfCut','NumberOfPasses','RadialNumberOfPasses')){
+        $values=@($Rows | Where-Object {$null -ne $_ -and (Get-CamParameterSimpleName $_) -ieq $name} | ForEach-Object {Get-CamParameterNumber $_} | Sort-Object -Unique)
+        if($values.Count -eq 1){return $values[0]}
+        if($values.Count){return $null}
+    }
+    return $null
+}
+
 function Get-CamSpeedMMin {
     param($Row)
     $r=Get-CamRowReading $Row
@@ -9380,12 +9392,11 @@ function Get-CamOperationMetrics {
     # from Vc and a nominal tool diameter.
     $rpm=Get-CamPrimarySpindleRpm $rpmToolRow
     if($null -ne $vf -and $vf -le 0){$vf=$null}
-    $passesRow=Find-CamParameterRow $Rows @('AxialNumberOfDepthOfCut','NumberOfPasses','CutsNumber','RadialNumberOfPasses')
     $coolantRow=Find-CamParameterRow $Rows @('Coolant','Arrosage','Lubric')
     return [pscustomobject]@{
         Vc=$vc;RPM=$rpm;Vf=$vf;F=$f;Fz=$fz
         Ap=(Get-CamDriverLengthMm $Rows 'Ap');Ae=(Get-CamDriverLengthMm $Rows 'Ae')
-        Passes=(Get-CamParameterNumber $passesRow)
+        Passes=(Get-CamPassCount $Rows)
         Coolant=$(if($null -ne $coolantRow){if($coolantRow.DisplayValue){$coolantRow.DisplayValue}else{$coolantRow.InvariantValue}}else{''})
     }
 }
