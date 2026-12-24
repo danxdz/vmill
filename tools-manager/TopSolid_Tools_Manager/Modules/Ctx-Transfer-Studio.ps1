@@ -33,7 +33,6 @@ function Get-CtxStudioChecks {
         }
     }
     foreach($msg in @($Setup.Warnings)){if(-not [string]::IsNullOrWhiteSpace([string]$msg)){$issues.Add(('CHECK - {0}' -f $msg))}}
-    if($null -ne $Setup.FreeNose -and [double]$Setup.FreeNose -ge 0 -and [double]$Setup.FreeNose -lt 1){$issues.Add('CHECK - less than 1 mm free nose (geometric review).')}
     if($Setup.Mode -eq 'ctx'){
         # I_R8[09] is optional reference-face cleanup; actual CTX formulas may omit it.
         foreach($key in @(6,8,11,14,20,21)){
@@ -71,7 +70,7 @@ function Get-CtxStudioReviewText {
         $lines.Add(('; I_R8[{0:00}] = {1}  | {2}{3}' -f $idx,$v,(Get-CtxVariableMeaning $idx $WorkingSetup.Mode),$mark))
     }
     $lines.Add('')
-    foreach($k in @('BpSystem','CbSystem','Finished','Grip','FreeNose','Zmw1','Zmw3')){
+    foreach($k in @('BpSystem','CbSystem','Finished','Transfer','Zmw1','Zmw3')){
         $lines.Add(('{0} = {1}' -f $k,(Format-CtxStudioValue $WorkingSetup.$k)))
     }
     $lines.Add('')
@@ -232,8 +231,8 @@ function Draw-CtxStudioGeometry {
     try {
         $g.DrawString('AXIAL MACHINE VIEW  |  workpiece dimensions from WPD; machine shapes are simplified',
             $emphasis,[Drawing.Brushes]::DarkSlateGray,12,7)
-        if($null -eq $Setup -or $null -eq $Setup.Finished -or $null -eq $Setup.Grip){
-            $g.DrawString('Unresolved finished length or transfer grip - cannot position the part.',
+        if($null -eq $Setup -or $null -eq $Setup.Finished){
+            $g.DrawString('Unresolved finished length - cannot draw the part.',
                 $font,[Drawing.Brushes]::DarkOrange,12,52)
             return
         }
@@ -246,14 +245,13 @@ function Draw-CtxStudioGeometry {
             return
         }
         $ratio=$model.Ratio
-        $g.DrawString(('Finished L={0} mm | stock ref DIA={1} mm | L/D={2:0.00} | CB grip={3} mm' -f
+        $g.DrawString(('Finished L={0} mm | stock ref DIA={1} mm | L/D={2:0.00} | pickup position I_R8[14]={3} mm' -f
                 (Format-CtxStudioValue $Setup.Finished),(Format-CtxStudioValue $StockDiameterMm),$ratio,
-                (Format-CtxStudioValue $Setup.Grip)), $small,[Drawing.Brushes]::DimGray,12,31)
-        $g.DrawString('Stock envelope ONLY (not finished CAD profile). Spindle travel and jaw length not verified.',
+                (Format-CtxStudioValue $Setup.Transfer)), $small,[Drawing.Brushes]::DimGray,12,31)
+        $g.DrawString('Stock envelope ONLY (not finished CAD profile). CB clamping length is not in the setup file; jaws are symbols.',
                 $small,[Drawing.Brushes]::SaddleBrown,12,48)
         $partW=[double]$model.LengthPx
         $partH=[double]$model.StockDiameterPx
-        $gripW=[Math]::Max(0,[Math]::Min($partW,([double]$Setup.Grip/[double]$Setup.Finished)*$partW))
         $bpW=104.0;$cbW=104.0;$left=18.0
         $bpFace=$left+$bpW
         $csFaceBefore=$bpFace+$partW
@@ -274,15 +272,15 @@ function Draw-CtxStudioGeometry {
         Draw-CtxStudioMachineSpindle $g $bpFace $y1 $model.BpDiameterPx $bpW $true 'BP / MAIN'
         Draw-CtxStudioMachineSpindle $g $csFaceBefore $y1 $model.CbDiameterPx $cbW $false 'CB / COUNTER'
         Draw-CtxStudioStockEnvelope $g $bpFace $y1 $partW $partH
-        $bpJawW=[Math]::Min(20,[Math]::Max(4,$partW*0.12))
-        Draw-CtxStudioMachineJaws $g $bpFace ($bpFace+$bpJawW) $y1 $partH 'BP'
-        Draw-CtxStudioMachineJaws $g ($csFaceBefore-$gripW) $csFaceBefore $y1 $partH 'CB'
+        # Same symbolic jaw width on both sides; neither clamping length is known.
+        $jawW=[Math]::Min(20,[Math]::Max(4,$partW*0.12))
+        Draw-CtxStudioMachineJaws $g $bpFace ($bpFace+$jawW) $y1 $partH 'BP'
+        Draw-CtxStudioMachineJaws $g ($csFaceBefore-$jawW) $csFaceBefore $y1 $partH 'CB'
         $cut=[Drawing.Pen]::new([Drawing.Color]::Firebrick,2)
         try{$g.DrawLine($cut,[single]$bpFace,[single]($y1-$partH/2-11),[single]$bpFace,[single]($y1+$partH/2+11))}
         finally{$cut.Dispose()}
         if($showDetailed){
             if($partW -ge 75){Draw-CtxStudioDimension $g $bpFace $csFaceBefore ($y1+$model.BpDiameterPx/2+12) ('L {0} mm' -f (Format-CtxStudioValue $Setup.Finished))}
-            if($gripW -ge 18){Draw-CtxStudioDimension $g ($csFaceBefore-$gripW) $csFaceBefore ($y1-$partH/2-24) ('Grip {0}' -f (Format-CtxStudioValue $Setup.Grip))}
         }
         # AFTER TRANSFER: the BP releases. Draw the part anchored at the CB end;
         # machine translations between these snapshots are not inferred.
@@ -290,11 +288,7 @@ function Draw-CtxStudioGeometry {
         Draw-CtxStudioMachineSpindle $g $csFaceAfter $y2 $model.CbDiameterPx $cbW $false 'CB / COUNTER'
         $partAfterX=$csFaceAfter-$partW
         Draw-CtxStudioStockEnvelope $g $partAfterX $y2 $partW $partH
-        Draw-CtxStudioMachineJaws $g ($csFaceAfter-$gripW) $csFaceAfter $y2 $partH 'CB'
-        if($showDetailed){
-            $freeNose=[Math]::Max(0,$partW-$gripW)
-            if($freeNose -ge 20){Draw-CtxStudioDimension $g $partAfterX ($csFaceAfter-$gripW) ($y2+$model.CbDiameterPx/2+11) ('Free {0} mm' -f (Format-CtxStudioValue $Setup.FreeNose))}
-        }
+        Draw-CtxStudioMachineJaws $g ($csFaceAfter-$jawW) $csFaceAfter $y2 $partH 'CB'
         # Explicitly distinguish scale-controlled stock/jaws OD from symbols.
         $caption=if($model.ChuckDiameterKnown){'Stock and entered BP/CB chuck OUTSIDE diameters scaled together; jaws/nose travel symbolic.'}
                  else{'Stock L/D scaled; entered chuck OD scaled; unknown chuck OD and machine gap: NOT TO SCALE.'}
