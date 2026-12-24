@@ -1,0 +1,17 @@
+// Developer-only tests; Node is NOT required to run Workshop Studio.
+const assert=require('node:assert/strict'),fs=require('node:fs'),m=require('../Documentation/MountingEngine.js');
+const I=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],R=[0,1,0,100,-1,0,0,-200,0,0,1,300,0,0,0,1];
+assert(m.valid(I));assert(m.valid(R));assert(!m.valid([...I.slice(0,15),2]));assert.deepEqual(m.apply(R,[2,3,4]),[103,-202,304]);assert.equal(m.kind('Tourelle supérieure'),'turret');assert.equal(m.kind('Tourelle inférieure'),'turret');assert.equal(m.kind('Magasin'),'magazine');assert.equal(m.kind('unclassified'),'unknown');
+const make=(matrix=R,role='turret')=>({schema:m.schema,units:'mm',cam_document_id:'cam-A',tools:[{native_key:'cam-A#1',element_id:'1',source_document_id:'tool-A',role,pockets:[{native_key:'cam-A#10',name:'P1'}]}],occurrences:[{native_key:'cam-A#100',definition_key:'tool-A#32',definition_transform:matrix}]});
+const asset={native_element_id:'1',source_document_id:'tool-A'};
+assert(m.previewCandidate(m.enrich(make()),asset));assert.equal(m.previewCandidate(m.enrich(make(I)),asset),null);assert.equal(m.previewCandidate(m.enrich(make(R,'magazine')),asset),null);assert.equal(m.previewCandidate(m.enrich(make()),{...asset,source_document_id:'tool-B'}),null);
+let d=make();d.tools.push({...d.tools[0],native_key:'cam-A#2',element_id:'2'});assert.equal(m.previewCandidate(m.enrich(d),asset),null);d=make();d.occurrences.push({...d.occurrences[0],native_key:'cam-A#101'});assert.equal(m.previewCandidate(m.enrich(d),asset),null);d=make();d.occurrences[0].native_key='foreign-cam#100';assert.equal(m.previewCandidate(m.enrich(d),asset),null);
+assert.equal(m.matrix('Transform3D{R00=0; R01=1; R02=0; Tx=0.1; R10=-1; R11=0; R12=0; Ty=-0.2; R20=0; R21=0; R22=1; Tz=0.3; Px=0; Py=0; Pz=0; Si=1}')[11],300);
+const source=[0,-1,0,10,1,0,0,20,0,0,1,30,0,0,0,1],target=[1,0,0,290,0,0,-1,0,0,1,0,906.65,0,0,0,1];
+const aligned=m.align(source,target);
+assert(m.valid(aligned));
+assert(m.multiply(aligned,source).every((x,i)=>Math.abs(x-target[i])<1e-8));
+assert(m.apply(aligned,[10,20,30]).every((x,i)=>Math.abs(x-[290,0,906.65][i])<1e-8));
+console.log('PASS source-to-target frame alignment; nonzero source origin and rotation applied once');
+console.log('PASS rigid matrix, unit conversion, identity rejection, storage role, repeated source ambiguity, wrong revision/source rejection');
+for(const p of process.argv.slice(2)){const e=m.enrich(m.fromProbe(fs.readFileSync(p,'utf8')));const c=e.tools.filter(t=>m.previewCandidate(e,{native_element_id:t.element_id,source_document_id:t.source_document_id}));assert(e.tools.every(t=>t.mounted_transform===null));assert.equal(e.collision_ready,false);assert(e.tools.every(t=>t.pockets.length===1));if(e.machine==='DMU 70'){assert.equal(e.tools.length,10);assert(e.tools.every(t=>t.role==='magazine'));assert.equal(c.length,0)}if(e.machine==='MT 2500'){assert.equal(e.tools.length,10);assert.equal(e.tools.filter(t=>t.role==='magazine').length,8);assert.deepEqual(c.map(t=>t.logical_position),['T3']);}if(e.machine==='G200'){assert.equal(e.tools.length,4);assert(e.tools.every(t=>t.role==='turret'));assert.equal(c.length,0);const parts=e.occurrences.filter(x=>x.name.startsWith('HolderHSK_M20_135'));assert.equal(parts.length,2);assert(Math.abs(parts[1].definition_transform[11]-544.411522733708)<1e-6)}console.log('PASS '+e.machine+' '+e.tools.length+' tool instances; '+c.length+' nonidentity unique comparison candidates; all physical mounts unverified');}

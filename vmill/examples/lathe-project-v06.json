@@ -1,0 +1,791 @@
+{
+  "format": "vmill.project/0.6",
+  "schema": 1,
+  "machine": {
+    "name": "VMill Slant-Bed Lathe (concept)",
+    "version": 6,
+    "units": "mm",
+    "bedAngle": 45,
+    "turretTilt": 90,
+    "axes": {
+      "Z": {
+        "min": -170,
+        "max": 160,
+        "value": 0,
+        "home": 0,
+        "scale": 1,
+        "axis": [
+          1,
+          0,
+          0
+        ]
+      },
+      "X": {
+        "min": -120,
+        "max": 180,
+        "value": 0,
+        "home": 0,
+        "scale": 0.5,
+        "axis": [
+          0,
+          0.7071067811865476,
+          0.7071067811865475
+        ]
+      }
+    },
+    "turret": {
+      "stationCount": 8,
+      "activeStation": 1,
+      "displayAngle": 0,
+      "stations": [
+        {
+          "number": 1,
+          "type": "od"
+        },
+        {
+          "number": 2,
+          "type": "drill"
+        },
+        {
+          "number": 3,
+          "type": "empty"
+        },
+        {
+          "number": 4,
+          "type": "empty"
+        },
+        {
+          "number": 5,
+          "type": "empty"
+        },
+        {
+          "number": 6,
+          "type": "empty"
+        },
+        {
+          "number": 7,
+          "type": "empty"
+        },
+        {
+          "number": 8,
+          "type": "empty"
+        }
+      ]
+    },
+    "objectOffsets": {},
+    "components": [
+      {
+        "id": "base",
+        "name": "Lathe base",
+        "parent": null,
+        "pos": [
+          0,
+          0,
+          20
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            760,
+            380,
+            56
+          ]
+        },
+        "color": "#263746"
+      },
+      {
+        "id": "footL",
+        "name": "Left foot",
+        "parent": "base",
+        "pos": [
+          -260,
+          0,
+          -32
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            145,
+            285,
+            50
+          ]
+        },
+        "color": "#314554",
+        "decorative": true
+      },
+      {
+        "id": "footR",
+        "name": "Right foot",
+        "parent": "base",
+        "pos": [
+          240,
+          0,
+          -32
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            145,
+            285,
+            50
+          ]
+        },
+        "color": "#314554",
+        "decorative": true
+      },
+      {
+        "id": "slant",
+        "name": "45° slant bed",
+        "parent": "base",
+        "pos": [
+          0,
+          0,
+          71
+        ],
+        "rot": [
+          45,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            675,
+            250,
+            26
+          ]
+        },
+        "color": "#365366",
+        "group": "bed"
+      },
+      {
+        "id": "rail1",
+        "name": "Lower guideway",
+        "parent": "slant",
+        "pos": [
+          0,
+          -85,
+          19
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            605,
+            14,
+            7
+          ]
+        },
+        "color": "#9bb0b8",
+        "decorative": true
+      },
+      {
+        "id": "rail2",
+        "name": "Upper guideway",
+        "parent": "slant",
+        "pos": [
+          0,
+          85,
+          19
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            605,
+            14,
+            7
+          ]
+        },
+        "color": "#9bb0b8",
+        "decorative": true
+      },
+      {
+        "id": "railL",
+        "name": "Guide strip L",
+        "parent": "slant",
+        "pos": [
+          0,
+          -85,
+          23
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            605,
+            3,
+            2
+          ]
+        },
+        "color": "#d7e1e3",
+        "decorative": true
+      },
+      {
+        "id": "railR",
+        "name": "Guide strip R",
+        "parent": "slant",
+        "pos": [
+          0,
+          85,
+          23
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            605,
+            3,
+            2
+          ]
+        },
+        "color": "#d7e1e3",
+        "decorative": true
+      },
+      {
+        "id": "headstock",
+        "name": "Headstock",
+        "parent": "base",
+        "pos": [
+          -267,
+          -80,
+          162
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            160,
+            157,
+            180
+          ]
+        },
+        "color": "#49677a",
+        "group": "headstock"
+      },
+      {
+        "id": "headtop",
+        "name": "Headstock top",
+        "parent": "headstock",
+        "pos": [
+          -5,
+          0,
+          88
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            155,
+            158,
+            9
+          ]
+        },
+        "color": "#658295",
+        "decorative": true
+      },
+      {
+        "id": "spindle",
+        "name": "Main spindle",
+        "parent": "headstock",
+        "pos": [
+          96,
+          0,
+          0
+        ],
+        "rot": [
+          0,
+          90,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 57,
+          "length": 46,
+          "segments": 48
+        },
+        "color": "#718b9a",
+        "group": "spindle"
+      },
+      {
+        "id": "spindleNose",
+        "name": "Spindle nose",
+        "parent": "spindle",
+        "pos": [
+          0,
+          0,
+          30
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 49,
+          "length": 17,
+          "segments": 48
+        },
+        "color": "#a6b7c0",
+        "decorative": true
+      },
+      {
+        "id": "chuck",
+        "name": "Chuck",
+        "parent": "spindle",
+        "pos": [
+          0,
+          0,
+          46
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 61,
+          "length": 35,
+          "segments": 48
+        },
+        "color": "#567e85",
+        "group": "spindle"
+      },
+      {
+        "id": "chuckFace",
+        "name": "Chuck face",
+        "parent": "chuck",
+        "pos": [
+          0,
+          0,
+          19
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 48,
+          "length": 3,
+          "segments": 48
+        },
+        "color": "#9baeb4",
+        "decorative": true
+      },
+      {
+        "id": "jaw1",
+        "name": "Chuck jaw 1",
+        "parent": "chuck",
+        "pos": [
+          34,
+          0,
+          23
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            22,
+            30,
+            22
+          ]
+        },
+        "color": "#b8c4c7",
+        "decorative": true
+      },
+      {
+        "id": "jaw2",
+        "name": "Chuck jaw 2",
+        "parent": "chuck",
+        "pos": [
+          -17,
+          29.45,
+          23
+        ],
+        "rot": [
+          0,
+          0,
+          120
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            22,
+            30,
+            22
+          ]
+        },
+        "color": "#b8c4c7",
+        "decorative": true
+      },
+      {
+        "id": "jaw3",
+        "name": "Chuck jaw 3",
+        "parent": "chuck",
+        "pos": [
+          -17,
+          -29.45,
+          23
+        ],
+        "rot": [
+          0,
+          0,
+          -120
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            22,
+            30,
+            22
+          ]
+        },
+        "color": "#b8c4c7",
+        "decorative": true
+      },
+      {
+        "id": "stock",
+        "name": "Sample stock (concept)",
+        "parent": "chuck",
+        "pos": [
+          0,
+          0,
+          81
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 23,
+          "length": 98,
+          "segments": 40
+        },
+        "color": "#a5b7c6",
+        "group": "stock"
+      },
+      {
+        "id": "saddle",
+        "name": "Z saddle",
+        "parent": "base",
+        "pos": [
+          120,
+          50,
+          101
+        ],
+        "rot": [
+          45,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            152,
+            142,
+            36
+          ]
+        },
+        "color": "#426780",
+        "group": "Z"
+      },
+      {
+        "id": "saddleCap",
+        "name": "Z saddle guides",
+        "parent": "saddle",
+        "pos": [
+          0,
+          0,
+          22
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            140,
+            132,
+            11
+          ]
+        },
+        "color": "#6687a0",
+        "decorative": true
+      },
+      {
+        "id": "cross",
+        "name": "X cross-slide",
+        "parent": "saddle",
+        "pos": [
+          0,
+          0,
+          45
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            116,
+            104,
+            44
+          ]
+        },
+        "color": "#5d7890",
+        "group": "X"
+      },
+      {
+        "id": "crossCap",
+        "name": "X slide top",
+        "parent": "cross",
+        "pos": [
+          0,
+          0,
+          26
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            106,
+            101,
+            10
+          ]
+        },
+        "color": "#8aa5b6",
+        "decorative": true
+      },
+      {
+        "id": "turretBase",
+        "name": "Rear turret support",
+        "parent": "cross",
+        "pos": [
+          -60,
+          42.5,
+          67.4
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            102,
+            89,
+            65
+          ]
+        },
+        "color": "#49657a",
+        "group": "turret"
+      },
+      {
+        "id": "turretArm",
+        "name": "Turret mounting bracket",
+        "parent": "turretBase",
+        "pos": [
+          52,
+          -26,
+          30
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            112,
+            70,
+            35
+          ]
+        },
+        "color": "#6e8aa0",
+        "decorative": true
+      },
+      {
+        "id": "turretFrame",
+        "name": "Turret face mount",
+        "parent": "turretBase",
+        "pos": [
+          104,
+          -44,
+          70
+        ],
+        "rot": [
+          0,
+          -90,
+          0
+        ],
+        "geom": {
+          "type": "box",
+          "size": [
+            55,
+            55,
+            18
+          ]
+        },
+        "color": "#3b5368",
+        "group": "turret"
+      },
+      {
+        "id": "turretHousing",
+        "name": "Turret bearing",
+        "parent": "turretFrame",
+        "pos": [
+          0,
+          0,
+          5
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 42,
+          "length": 29,
+          "segments": 48
+        },
+        "color": "#587487",
+        "decorative": true
+      },
+      {
+        "id": "turretDisk",
+        "name": "Indexed turret",
+        "parent": "turretFrame",
+        "pos": [
+          0,
+          0,
+          30
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 68,
+          "length": 42,
+          "segments": 8
+        },
+        "color": "#6c8798",
+        "group": "turret"
+      },
+      {
+        "id": "turretRing",
+        "name": "Turret ring",
+        "parent": "turretDisk",
+        "pos": [
+          0,
+          0,
+          22
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 41,
+          "length": 2,
+          "segments": 48
+        },
+        "color": "#677e8c",
+        "decorative": true
+      },
+      {
+        "id": "turretHub",
+        "name": "Turret hub",
+        "parent": "turretDisk",
+        "pos": [
+          0,
+          0,
+          25
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "geom": {
+          "type": "cylinder",
+          "radius": 14,
+          "length": 7,
+          "segments": 24
+        },
+        "color": "#e1c49a",
+        "decorative": true
+      }
+    ]
+  },
+  "meshAssets": {},
+  "modules": {
+    "geometry": "geometry.vmesh",
+    "machine": "machine.lathe-slant45",
+    "nc": "nc.lathe-basic"
+  }
+}

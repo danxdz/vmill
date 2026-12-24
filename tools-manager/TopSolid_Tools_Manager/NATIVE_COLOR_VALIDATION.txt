@@ -1,0 +1,11 @@
+v9.19.66 native appearance TEST
+
+Offline executed tests:
+- 3 original TopSolid STEP tools, XCAF face colors: 8808/8808, 2396/2396, 10907/10907 colored triangles; native orange RGB 255,128,0.
+- Chromium CPU viewer: correct color ranges, all triangles retained, manual override/reset; zero JS errors.
+- Current B500 dossier (CAM revision 19): 23 visible objects and 3 visual holder candidates; zero JS errors. Dossier contains only STL, not colored mesh inputs.
+- Test-B500HolderPreview.js, Test-CuttingRoles.js, Test-MountingEngine.js passed.
+- Existing Excel templates unchanged. Tool Sync implementation untouched.
+
+Pending: Windows .NET Framework compilation, PowerShell test fixtures, licensed TopSolid 3MF export, actual facet match coverage, Windows Excel opening, hardware WebGL.
+3MF colors are transferred only for matching triangles; unsupported formats or different triangulations can fall back to gray. The data is appearance, not cutting-solid classification. Exact mounted geometry and part-holder alignment remain unverified.

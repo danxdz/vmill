@@ -1,0 +1,26 @@
+v9.19.97 TEST - 2026-12-12
+
+Consolidated from the complete v95 application ZIP supplied by the user.
+Baseline SHA-256:
+b276e937e0a93adfe35c045a805ae7481aa34a1554613c368549b6062253f7de
+Three-way merge against the shared v94 baseline; v96 supplies metadata changes.
+Both merge conflicts were version numbers only, resolved to 9.19.97.
+
+PASS Windows PowerShell parser/feature checks and 156 behavioral tests.
+PASS 28 native metadata assertions using synthetic Automation services.
+PASS six Excel template checks.
+PASS v95 workshop documentation Windows fixtures, including STEP-only output.
+PASS all 11 v95 JavaScript regression suites, including real OCCT WASM.
+PASS syntax of all five executable JavaScript blocks in three HTML templates.
+PASS replay of captured OP1 native metadata: 14 tools, 2345 parameters,
+     50 nonempty component identities/references preserved.
+PASS removed v95 documentation files remain absent: NativeGlb.js, MeshPreview.cs,
+     Test-NativeGlb.js. No legacy loader was restored by this merge.
+PASS live bridge health: connected to TopSolid 7.20 in read-only mode.
+PASS launched application reports v9.19.97; native window is responding.
+
+OP10 export is being performed by the user; its outputs have not yet been checked.
+OP1 replay is captured-data validation, not a new OP10 live inspection.
+Exact turret transforms, P1/P2 assignments, full detailed cutter geometry and
+GPU rendering remain unverified. B500 preparation remains documentary evidence.
+Portable operation retained; no add-in installed.

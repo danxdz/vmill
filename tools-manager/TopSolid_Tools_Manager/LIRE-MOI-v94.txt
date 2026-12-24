@@ -1,0 +1,10 @@
+v9.19.94 TEST — STEP colors and tool components
+
+- STEP only. Original source geometry and operations unchanged in B500 preview.
+- 14 unique tool STEP sources, all matched to individual mesh solids using one-to-one envelopes in original assembly coordinates; 54,150 triangles receive missing uniform solid colors from XCAF. Existing explicit face colors retained. Mixed/ambiguous mapping is not guessed.
+- Cutter and holder names, manufacturer and manufacturer/PDM references preserved when available, including inventory rows. No invented references.
+- New tool views default to edges on (automatic suppresses ghost outlines), shadows off, identified holder/adapter ghosted. Unassigned P1/P2 never guessed; use manual Focus composant for station. Old custom views preserved. More options in the per-view menu.
+- B500: 17 tool occurrences, 18 geometry cache hits, zero conversions. 12 JS suites passed before final metadata label correction; actual offline browser test passed after correction (metadata, color ranges, tool defaults, menu, source points, preservation of saved view data). WebGL unavailable; actual GPU appearance and full Excel/PDF export not validated.
+- T8 original STEP contains 3 solids. Cutter body 52 x 12 x 12 mm, cutting portion 15 x 12 x 12 mm, planar/conical surfaces, no helical flutes. Detailed source representation not confirmed.
+- Prepared B500 HTML needs no runtime. Fresh-export XCAF recovery is optional: Node.js and a compatible CadQuery/OCP runtime at CadBackend/runtime/python.exe are required; Windows runtime not bundled or validated. Browser-only exports retain existing STEP appearance behavior. Native TopSolid and PowerShell validation pending.
+- PartVeo sketch-maker implementation not located in inspected branches; compact contextual menu implemented locally. Advanced exact CAD annotations still pending. No changes to PartVeo repository.

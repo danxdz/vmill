@@ -1,0 +1,93 @@
+{
+  "schema": "vmill-controller/1",
+  "channels": [
+    {
+      "id": 1,
+      "axes": [
+        {
+          "name": "X",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Y",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Z",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        }
+      ],
+      "tools": [
+        {
+          "slot": 1,
+          "radius": 3,
+          "length": 50,
+          "cut_length": 12
+        }
+      ],
+      "offsets": {},
+      "source": "G21 G90\nR1=0\nLOOP: R1=R1+1\nG1 X=R1 F600\nIF R1<3 GOTOB LOOP\nWAITM(7,1,2)\nL100\nM30"
+    },
+    {
+      "id": 2,
+      "axes": [
+        {
+          "name": "X",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Y",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Z",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        }
+      ],
+      "tools": [
+        {
+          "slot": 1,
+          "radius": 3,
+          "length": 50,
+          "cut_length": 12
+        }
+      ],
+      "offsets": {
+        "G55": {
+          "X": 20
+        }
+      },
+      "source": "G21 G90 G55\nG1 X5 F600\nWAITM(7,2,1)\nG1 X10\nM30"
+    }
+  ],
+  "files": {
+    "L100.SPF": "G1 Y2\nM17"
+  },
+  "macros": {},
+  "max_seconds": 60,
+  "continue_stops": false
+}

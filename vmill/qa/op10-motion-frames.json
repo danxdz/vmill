@@ -1,0 +1,178 @@
+{
+    "schema":  "vmill-native-motion-frames/1",
+    "cam_document_id":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31",
+    "origins":  [
+                    {
+                        "key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#472",
+                        "name":  "Origine 1",
+                        "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467",
+                        "group":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#598",
+                        "frame":  {
+                                      "origin_mm":  [
+                                                        1.108818785537443E-39,
+                                                        2.2810535724076646E-36,
+                                                        195.25000000000003
+                                                    ],
+                                      "x":  [
+                                                1,
+                                                0,
+                                                0
+                                            ],
+                                      "y":  [
+                                                0,
+                                                1,
+                                                0
+                                            ],
+                                      "z":  [
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                  }
+                    }
+                ],
+    "wcs":  [
+                {
+                    "key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#520",
+                    "name":  "Posage 1",
+                    "origin":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#472",
+                    "holder":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#425",
+                    "raw_frame":  {
+                                      "origin_mm":  [
+                                                        78.671947591268548,
+                                                        7.0596458924966248,
+                                                        0
+                                                    ],
+                                      "x":  [
+                                                1,
+                                                0,
+                                                0
+                                            ],
+                                      "y":  [
+                                                0,
+                                                1,
+                                                0
+                                            ],
+                                      "z":  [
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                  },
+                    "raw_frame_mapping_validated":  false
+                },
+                {
+                    "key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                    "name":  "Posage 2",
+                    "origin":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#472",
+                    "holder":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#425",
+                    "raw_frame":  {
+                                      "origin_mm":  [
+                                                        13.000000000000016,
+                                                        1010,
+                                                        -1348.8132538709481
+                                                    ],
+                                      "x":  [
+                                                1,
+                                                0,
+                                                0
+                                            ],
+                                      "y":  [
+                                                0,
+                                                1,
+                                                0
+                                            ],
+                                      "z":  [
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                  },
+                    "raw_frame_mapping_validated":  false
+                },
+                {
+                    "key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#5909",
+                    "name":  "Posage 3",
+                    "origin":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#472",
+                    "holder":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#628",
+                    "raw_frame":  {
+                                      "origin_mm":  [
+                                                        13.000000000000016,
+                                                        1010,
+                                                        -1348.8132538709481
+                                                    ],
+                                      "x":  [
+                                                1,
+                                                0,
+                                                0
+                                            ],
+                                      "y":  [
+                                                0,
+                                                1,
+                                                0
+                                            ],
+                                      "z":  [
+                                                0,
+                                                0,
+                                                1
+                                            ]
+                                  },
+                    "raw_frame_mapping_validated":  false
+                }
+            ],
+    "operations":  [
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#3182",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#3184",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#999",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1140",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1138",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#999",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1705",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1703",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#520",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1432",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#2858",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#2856",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#2765",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#4562",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#4564",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#520",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#4173",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#4736",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#4734",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1857",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       },
+                       {
+                           "task_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#3326",
+                           "nc_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#3324",
+                           "wcs":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#1151",
+                           "tool":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#6021",
+                           "part":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_31#467"
+                       }
+                   ],
+    "errors":  [
+
+               ],
+    "source_state_preserved":  true
+}

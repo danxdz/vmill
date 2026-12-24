@@ -1,0 +1,16 @@
+9.19.60 — Native placement preview, component colors, feature dimensions
+
+Implemented:
+- Shared dossier template and ZIP importer. B500 exact machine-revision/frame matching and unique nested occurrence matching automatically create the native turret candidate scene. No physical mount marked verified. The exact B500 turret mesh parts are matched by known source bounds and revision; no automatic isolated turret geometry identification for unrelated machines. Other machine candidates require confirmed mesh units (or metadata units). Unresolved and magazine tools remain outside the mounted scene.
+- Tool mesh connected regions have provisional semantic colors (dark gray probable body, orange probable cutter, light gray other regions). Manual per-region color, preserved in prepared HTML and named views. Source vertices unchanged; face order grouped for rendering. Explicit captured Excel PNGs remain exact until recaptured. Mesh islands are not native CAD body/role identities.
+- Operation diameter/depth only from explicit hole feature parameter names and positive mm-valued display text. Unitless, conflicting and missing values stay unresolved. Tool diameter and compensation stay separate. Custom Excel placeholder mappings added; existing templates not changed. The older B500 sample does not contain raw hole feature parameters, so no hole diameter has been fabricated.
+
+Offline validation:
+- Node syntax check for both HTML scripts.
+- Existing MountingEngine tests passed with DMU70, MT2500 and G200 probe TSVs (storage, identity, transforms, ambiguity).
+- Chromium CPU rendering, actual B500: 17 tool candidates + 2 turret mesh regions at startup; 64,039 triangles; zero user offsets; magazine excluded; all source tool face indices retained.
+- Manual region color via actual UI input, saved-view restoration, exact prepared PNG and actual B500 XLSX download: pass. Workbook ZIP integrity pass; worksheet XML unchanged.
+- Hole geometry display: synthetic UI test passed. Added Windows PowerShell test Tests/Test-Operation-HoleGeometry.ps1; NOT executed here (PowerShell and TopSolid unavailable).
+- Original Excel templates byte-identical. No tool transfer/PDM/NC modules modified. Application version changed to 9.19.60.
+
+Pending: Windows source checks, live TopSolid operation parameter read, real native assembly/role validation, hardware WebGL, fresh ZIP import on work PC. T13 and exact internal tool group insertion/stickout and spindle/workpiece placement unresolved. This is a documentation preview, not collision verification. No change to TopSolid CAD data.

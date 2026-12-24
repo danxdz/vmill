@@ -1,0 +1,10 @@
+TopSolid Tools Manager v9.19.89 — TEST
+
+1. Keep v88 as rollback. Extract the application ZIP into a separate directory.
+2. Launch as usual, export a fresh workshop dossier. If Node.js is already installed, the export pre-converts STEP and reuses .tsm-step-cache in the destination folder. No installation is required; without Node.js, the HTML converts on first opening, then Enregistrer HTML persists the meshes in the prepared file. Browser-local cache is best effort.
+3. In Gamme Config > Pièce & posage, use + Créer un groupe. Only components in the same original STEP assembly frame can be combined. Choose a name and select members.
+4. On any page, add views and open Composants et affichage to adjust component opacity or a visual cut. Fantôme automatically removes edges. X/Y/Z cuts are mesh cutaways, not capped/hatch CAD sections.
+5. Double-click to fit; left drag turns, Alt drag rolls, right/middle drag pans, wheel zooms toward cursor.
+6. Save using Enregistrer HTML, then reopen the saved file. Cached HTML files are larger.
+
+Known limitations: GPU effects, live TopSolid export and exact milling-tool color mapping, full Excel output and exact B-Rep sections are not validated.

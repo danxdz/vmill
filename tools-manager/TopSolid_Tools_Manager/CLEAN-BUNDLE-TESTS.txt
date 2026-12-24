@@ -1,0 +1,99 @@
+﻿CURRENT FULL CLEAN STARTUP FIX
+
+PASS Tests/Test-ViewComposition.js
+PASS Tests/Test-DrawingEditor.js
+PASS Tests/Test-DocumentCacheAndView.js
+PASS Tests/Test-OperationPointGeometry.js
+PASS Tests/Test-ViewControls.js
+PASS Tests/Test-CuttingRoles.js
+PASS Tests/Test-B500HolderPreview.js
+PASS Tests/Test-StepTimeout.js
+PASS Tests/Test-MountingEngine.js
+PASS Tests/Test-TurretDimensionPatch.js
+PASS Tests/Test-SingleViewer.js
+PASS Tests/Test-CompactToolList.js
+PASS Tests/Test-AutoIso.js
+PASS Tests/Test-PartVeoRenderAdapter.js
+PASS Tests/Test-CompactViewer.js
+PASS Tests/Test-NativeCamStickout.js
+PASS Tests/Test-CompactOperationInheritance.js
+PASS Tests/Test-ToolSheetDefaults.js
+PASS Tests/Test-WorkshopInventoryViews.js
+PASS Tests/Test-WorkshopDetails.js
+PASS Tests/Test-NativePointUsage.js
+PASS Tests/Test-CadRender.js
+PASS Tests/Test-PreparationPatch.js
+PASS Tests/Test-VericutStepStations.js
+PASS Tests/Test-NativeCreationPreview.js
+PASS Tests/Test-NativeStickoutStock.js
+PASS Tests/Test-OCCT-Bundled.js
+PASS Tests/Test-NativeSolidColors.js
+
+=== Tests/Test-DraftingCsvImport.py ===
+test_ambiguous_tol (__main__.CsvImport.test_ambiguous_tol) ... ok
+test_import (__main__.CsvImport.test_import) ... ok
+test_invalid_csv (__main__.CsvImport.test_invalid_csv) ... ok
+test_isolated_cap (__main__.CsvImport.test_isolated_cap) ... ok
+test_isolated_csv_without_spc (__main__.CsvImport.test_isolated_csv_without_spc) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.125s
+
+OK
+=== Tests/Test-DraftingInspectionEditor.py ===
+test_conflict_requires_manual (__main__.Inspection.test_conflict_requires_manual) ... ok
+test_edit_cli_rebuild (__main__.Inspection.test_edit_cli_rebuild) ... ok
+test_fit_from_table_and_native (__main__.Inspection.test_fit_from_table_and_native) ... ok
+test_fit_table_boundaries (__main__.Inspection.test_fit_table_boundaries) ... ok
+test_invalid_manual_and_general (__main__.Inspection.test_invalid_manual_and_general) ... ok
+test_isolated_preview_and_stale_changes (__main__.Inspection.test_isolated_preview_and_stale_changes) ... ok
+test_native_general_confirmation (__main__.Inspection.test_native_general_confirmation) ... ok
+test_persistence_revision_and_reset (__main__.Inspection.test_persistence_revision_and_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.861s
+
+OK
+=== Tests/Test-DraftingIso.py ===
+test_cap_approval (__main__.Iso.test_cap_approval) ... ok
+test_csv_and_html_provenance (__main__.Iso.test_csv_and_html_provenance) ... ok
+test_exact_boundaries (__main__.Iso.test_exact_boundaries) ... ok
+test_isolated_export_and_block (__main__.Iso.test_isolated_export_and_block) ... ok
+test_no_guess_native_or_nonblank (__main__.Iso.test_no_guess_native_or_nonblank) ... ok
+test_provenance_and_preservation (__main__.Iso.test_provenance_and_preservation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.566s
+
+OK
+=== Tests/Test-DraftingNativeFallback.py ===
+test_angle_csv_only (__main__.Native.test_angle_csv_only) ... ok
+test_dirty_guard (__main__.Native.test_dirty_guard) ... ok
+test_empty_and_duplicate (__main__.Native.test_empty_and_duplicate) ... ok
+test_native_explicit (__main__.Native.test_native_explicit) ... ok
+test_no_duplicates_table_first (__main__.Native.test_no_duplicates_table_first) ... ok
+test_unknown_not_guessed (__main__.Native.test_unknown_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK
+=== Tests/Test-DraftingSelectionExport.py ===
+test_actual_blocked_audit_refused (__main__.Exports.test_actual_blocked_audit_refused) ... ok
+test_all_csv_preserves_unknown (__main__.Exports.test_all_csv_preserves_unknown) ... ok
+test_cap_blocks_any_unresolved_angle_zero (__main__.Exports.test_cap_blocks_any_unresolved_angle_zero) ... ok
+test_cap_rejects_mismatched_bounds (__main__.Exports.test_cap_rejects_mismatched_bounds) ... ok
+test_cap_uses_spc_engine (__main__.Exports.test_cap_uses_spc_engine) ... ok
+test_cli_no_partial_or_overwrite_on_error (__main__.Exports.test_cli_no_partial_or_overwrite_on_error) ... ok
+test_reject_invalid_selection (__main__.Exports.test_reject_invalid_selection) ... ok
+test_selected_csv_excel (__main__.Exports.test_selected_csv_excel) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.913s
+
+OK
+
+Static checks: PowerShell typographic quotes absent; BOM checked; Python AST parsed.
+PEIGNE: 6 x 77 fields, zero errors/warnings (simulated ISO confirmation).
+1988 runtime files byte-identical to prior full clean.
+Windows PowerShell/WinForms, live TopSolid, native SPC not executed.

@@ -1,0 +1,770 @@
+﻿{
+    "schema":  "vmill-cl-integrity/1",
+    "cursor_complete":  true,
+    "status":  "missing_native_coordinates",
+    "coordinate_values":  176,
+    "empty_coordinate_values":  176,
+    "motion_ready":  false,
+    "operations":  [
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#3182",
+                           "cursor_complete":  true,
+                           "coordinate_values":  24,
+                           "empty_coordinate_values":  24,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  15,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  24,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  27,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  32,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  33,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  35,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  35,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  36,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  38,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  39,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  40,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  41,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  42,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  44,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  44,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  45,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  47,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#1140",
+                           "cursor_complete":  true,
+                           "coordinate_values":  10,
+                           "empty_coordinate_values":  10,
+                           "missing":  [
+                                           {
+                                               "record":  13,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  21,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  23,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  23,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  24,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  25,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  27,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  33,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  34,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  35,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#1705",
+                           "cursor_complete":  true,
+                           "coordinate_values":  19,
+                           "empty_coordinate_values":  19,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  13,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  28,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  36,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  37,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#2858",
+                           "cursor_complete":  true,
+                           "coordinate_values":  76,
+                           "empty_coordinate_values":  76,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  15,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  24,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  28,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  32,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  33,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  34,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  35,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  37,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  38,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  39,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  41,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  42,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  44,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  45,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  46,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  48,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  49,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  51,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  52,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  53,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  55,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  56,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  58,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  59,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  60,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  62,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  63,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  65,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  66,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  67,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  69,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  70,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  72,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  73,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  74,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  76,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  77,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  79,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  80,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  81,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  83,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  84,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  86,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  87,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  88,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  90,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  91,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  93,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  94,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  95,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  97,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  98,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  100,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  101,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  102,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  104,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  105,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  107,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  108,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  109,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  111,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  112,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  114,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  115,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  116,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  118,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  119,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  121,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  127,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  128,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  129,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#4562",
+                           "cursor_complete":  true,
+                           "coordinate_values":  20,
+                           "empty_coordinate_values":  20,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  13,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  22,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  28,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "CYCLE_START_3D"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "CYCLE_END_3D"
+                                           },
+                                           {
+                                               "record":  37,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  38,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#4736",
+                           "cursor_complete":  true,
+                           "coordinate_values":  12,
+                           "empty_coordinate_values":  12,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  15,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  25,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  32,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  38,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  39,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  40,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       },
+                       {
+                           "operation_key":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30#3326",
+                           "cursor_complete":  true,
+                           "coordinate_values":  15,
+                           "empty_coordinate_values":  15,
+                           "missing":  [
+                                           {
+                                               "record":  5,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  14,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  15,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  25,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  26,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  29,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  30,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  31,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  34,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  34,
+                                               "column":  "3D_CENTER_XYZ"
+                                           },
+                                           {
+                                               "record":  36,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  42,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  43,
+                                               "column":  "GOTO_XYZ_3D"
+                                           },
+                                           {
+                                               "record":  44,
+                                               "column":  "GOTO_XYZ_3D"
+                                           }
+                                       ]
+                       }
+                   ]
+}

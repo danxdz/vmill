@@ -1,0 +1,28 @@
+TEST API DRAFT — indépendant de SPC Atelier 11.3.5
+
+1. Extraire ce ZIP dans un nouveau dossier. Ne pas écraser SPC Atelier.
+2. Ouvrir le plan PEIGNE dans TopSolid ; terminer toute commande active.
+3. Lancer Test-API-Draft.cmd. Les tests de syntaxe et les fixtures locales
+   s'exécutent avant connexion. Sélectionner le plan si nécessaire.
+4. Si un seul exporteur CSV valide accepte ce plan, confirmer O pour essayer
+   IDocuments.Export. Sinon le diagnostic indique pourquoi il ne l'a pas tenté.
+5. Envoyer le dossier de diagnostic indiqué par Evidence (JSON et CSV).
+
+Draft-API-Report.json : valeurs brutes, toutes annotations renvoyées par les vues,
+identifiants, noms, types, erreurs des getters, liste des exporteurs installés et
+options CSV. Les trois cellules sans valeur sont sondées par les getters existants.
+API-Table-<id>.csv : copie brute des cellules lues via ITables, sans en-tête ajouté,
+sans calcul ISO, sans correction de valeurs. Les champs non lus restent vides.
+Native-Document-Export.csv : uniquement si IDocuments.Export réussit avec un
+exporteur CSV compatible et après confirmation. Ce n'est pas nécessairement
+l'export spécifique du tableau de cotations de l'interface TopSolid.
+
+Valeurs attendues dans le plan de test (uniquement pour comparaison humaine,
+jamais injectées dans les résultats) : 7,8×45°, 14,1×0°, 7,8×45°.
+Les annotations non classées sont conservées. Aucune association supposée avec
+les repères. Aucun appel 3D, DXF, PDF, OCR, InvokeCommand ou modification du plan.
+Le test vérifie l'état dirty avant/après ; cela ne prouve pas une identité binaire.
+Le fichier est nouveau et ne peut pas écraser un résultat précédent.
+
+Limite : les DLL TopSolid et PowerShell Windows ne sont pas disponibles ici.
+Les fixtures sont livrées pour validation locale, pas déclarées déjà réussies.

@@ -1,0 +1,11 @@
+v9.19.67 TEST - offline validation, not live TopSolid certification
+
+PASS Node: GLB2 material color, nested node transform, indexed geometry, m to mm / Y-up to Z-up.
+PASS Node: shifted geometry, compressed extension, invalid index and truncated header rejected.
+PASS Node: shared source asset, separate logical IDs, safe fallback and repeat load.
+PASS Chromium (content loaded locally): three GLB test fixtures generated from the existing STEP-color demonstration; original RGB colors restored, 22,111 colored triangles, 100% reference vertex agreement, no page errors.
+PASS Chromium: latest B500 native dossier Dossier-20261203-164338-9cdf5144.zip loaded with new template, 23 visible turret objects including three holders; embedded Excel bundle present; no page errors. This dossier contains no native GLB.
+PASS existing JS mounting, cutting roles, holder selection suites.
+PENDING: Windows PowerShell suite, native exporter license/availability, actual GLB emitted by TopSolid 7.20.400.128 and its material/coordinate data, native Excel open/print. No claim of live color success yet.
+
+This loader handles static, uncompressed GLB2 triangle meshes with opaque baseColorFactor; other formats/required extensions fall back to STL. Vertex gradients, textures and alpha are not implemented. The original GLB is retained in the dossier for exchange. Only tools are switched in this release; machine/environment stay STL. Alignment requires both bounds and vertex correspondence; different native tessellation can reject a valid visual mesh. No inferred mounting changes.

@@ -1,0 +1,29 @@
+{
+  "name": "vmill-studio-desktop",
+  "private": true,
+  "version": "0.9.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-frontend.mjs dev",
+    "build": "node scripts/run-frontend.mjs build",
+    "preview": "node scripts/run-frontend.mjs preview",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.3.0",
+    "@tauri-apps/api": "^2.8.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

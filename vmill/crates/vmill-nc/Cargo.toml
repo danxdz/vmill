@@ -1,0 +1,11 @@
+[package]
+name = "vmill-nc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vmill-machine = { path = "../vmill-machine" }
+
+[dev-dependencies]
+vmill-machine-lathe = { path = "../../plugins/machine-lathe" }

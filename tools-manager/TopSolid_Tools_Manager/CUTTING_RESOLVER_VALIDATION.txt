@@ -1,0 +1,16 @@
+9.19.63 TEST — Native Cutting Publication Resolver
+
+Input: user's B500 Workshop-cutting.json from the full v9.19.61 dossier.
+19 source tool definitions; 639 publications; 0 resolved target keys and 0 shape signatures.
+
+Performed offline:
+- Reproduced actual publication routing using the new name/role predicates in Python (not execution of PowerShell): 40 shape publications, 12 section publications; Function Use excluded.
+- Existing Test-CuttingRoles.js and Test-MountingEngine.js passed under Node.
+- All seven original XLSX templates, HTML viewer, CuttingRoles.js, mounting module and Excel bridge identical to v9.19.62.
+- PowerShell source typographic-quote scan passed; no 3D planar-profile getter in cutting resolver.
+- Added Tests/Test-CuttingPublications.ps1 (direct section, native reference, inherited source, missing/ambiguous occurrence fixtures), invoked by Run-Documentation-Tests.cmd.
+
+Not performed: PowerShell parser/fixture execution (PowerShell unavailable here), live TopSolid Automation, Windows Excel opening, actual orange match on fresh data.
+Read-only; no TopSolid document edits. Section samples are not a validated cutting solid; no assumed revolution axis. Foreign definition geometry is not used for source mesh coloring. Candidate colors remain conditional on unique native shape signature. Inherited source API availability and behavior must be confirmed on the user's actual build.
+
+Run Run-Source-Check.cmd and Run-Documentation-Tests.cmd, then generate a fresh dossier and inspect Workshop-cutting.json read_summary/attempts. Exact physical spindle/tool insertion remains unresolved. No change to Tool Sync.

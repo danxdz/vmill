@@ -1,0 +1,512 @@
+{
+  "source": "Previously exported native CTX400 STEP sources; current native document revision verified separately",
+  "machine_revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+  "method": "OCCT exact B-Rep AddOptimal bounds without triangulation; bounds are envelope dimensions, not nominal design parameters",
+  "units": "mm",
+  "components": [
+    {
+      "asset": "machine-member-001",
+      "label": "CTX 400e",
+      "group": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3#32",
+      "sha256": "a4ea5b4c323d285bc6ef219d13b4a364716484ec4c6659588e9f972f69f9baac",
+      "valid_brep": true,
+      "volume_mm3": 3213815716.3781695,
+      "definition_bounds": {
+        "minimum_mm": [
+          -1022.2896808187324,
+          -1466.726188957833,
+          -667.5000001001977
+        ],
+        "maximum_mm": [
+          1063.6753236825507,
+          266.28412938625297,
+          1532.500000001682
+        ],
+        "size_mm": [
+          2085.965004501283,
+          1733.010318344086,
+          2200.00000010188
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -1022.2896808187324,
+          -1466.726188957833,
+          -667.5000001001977
+        ],
+        "maximum_mm": [
+          1063.6753236825507,
+          266.28412938625297,
+          1532.500000001682
+        ],
+        "size_mm": [
+          2085.965004501283,
+          1733.010318344086,
+          2200.00000010188
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-002",
+      "label": "Tailstock",
+      "group": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_553_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_553_0_0#32",
+      "sha256": "6ad29ac32e3a7b481905cb8fa2474083ed2a94c74ff36f76c65762d8fb4e598c",
+      "valid_brep": true,
+      "volume_mm3": 3449807.276740185,
+      "definition_bounds": {
+        "minimum_mm": [
+          -80.0,
+          -80.0,
+          -338.0000001
+        ],
+        "maximum_mm": [
+          80.0,
+          80.0,
+          1.0000494004837037e-07
+        ],
+        "size_mm": [
+          160.0,
+          160.0,
+          338.000000200005
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -79.57223379027435,
+          -80.00000012368591,
+          967.9999997427418
+        ],
+        "maximum_mm": [
+          79.99999999838543,
+          79.9999999045852,
+          1306.0000000105924
+        ],
+        "size_mm": [
+          159.5722337886598,
+          160.0000000282711,
+          338.0000002678506
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-003",
+      "label": "Tailstock Z element",
+      "group": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_554_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_554_0_0#32",
+      "sha256": "8b5b10753c9adeaa909659b5f810a403e6e31363d7bc6baa50c4f7241358db02",
+      "valid_brep": true,
+      "volume_mm3": 40576896.77887378,
+      "definition_bounds": {
+        "minimum_mm": [
+          -417.0000000000058,
+          -443.0,
+          -260.0
+        ],
+        "maximum_mm": [
+          70.00000000001495,
+          85.00000000000011,
+          260.0
+        ],
+        "size_mm": [
+          487.00000000002075,
+          528.0000000000001,
+          520.0
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -417.0000000018969,
+          -443.0,
+          935.9999998734861
+        ],
+        "maximum_mm": [
+          69.9999999981238,
+          85.00000000000011,
+          1455.999999873486
+        ],
+        "size_mm": [
+          487.0000000000207,
+          528.0000000000001,
+          520.0
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-004",
+      "label": "bati",
+      "group": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_552_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_552_0_0#32",
+      "sha256": "710b6c621c2be1b324d912d3e95377ddb6faef3d6d76639de7a2f01235872404",
+      "valid_brep": true,
+      "volume_mm3": 3024872803.4173484,
+      "definition_bounds": {
+        "minimum_mm": [
+          -435.7359312880301,
+          -1010.0000000000001,
+          -1100.0000001
+        ],
+        "maximum_mm": [
+          1064.26406871197,
+          440.0000000000002,
+          1100.0
+        ],
+        "size_mm": [
+          1500.0,
+          1450.0000000000005,
+          2200.0000001
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -1022.2896808187324,
+          -1466.726188957833,
+          -667.5000001001977
+        ],
+        "maximum_mm": [
+          1063.6753236825507,
+          266.28412938625297,
+          1532.500000001682
+        ],
+        "size_mm": [
+          2085.965004501283,
+          1733.010318344086,
+          2200.00000010188
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-005",
+      "label": "main_spindle",
+      "group": "Spindel",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_546_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_546_0_0#32",
+      "sha256": "50b0eb6602e4e43a34f97618ea168e1bd740c6702a6b9ec8c03f377e5a56abc8",
+      "valid_brep": true,
+      "volume_mm3": 1857232.5910614943,
+      "definition_bounds": {
+        "minimum_mm": [
+          -87.5000001,
+          -87.5000001,
+          -1e-07
+        ],
+        "maximum_mm": [
+          87.5000001,
+          87.5000001,
+          100.0000001
+        ],
+        "size_mm": [
+          175.0000002,
+          175.0000002,
+          100.00000019999999
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -87.50000010012181,
+          -87.5000001,
+          -23.000000100138358
+        ],
+        "maximum_mm": [
+          87.5000001000363,
+          87.5000001,
+          77.00000010013835
+        ],
+        "size_mm": [
+          175.00000020015813,
+          175.0000002,
+          100.0000002002767
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-006",
+      "label": "X",
+      "group": "X-Achse",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_545_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_545_0_0#32",
+      "sha256": "787939dddac2919250e1756d64fd54b840a52aa65f6967a86ee097bb6baf9552",
+      "valid_brep": true,
+      "volume_mm3": 132812499.99999994,
+      "definition_bounds": {
+        "minimum_mm": [
+          -342.87976320958217,
+          -462.6351707661818,
+          -530.0
+        ],
+        "maximum_mm": [
+          469.3076211353323,
+          240.108293239572,
+          -29.999999999999954
+        ],
+        "size_mm": [
+          812.1873843449144,
+          702.7434640057538,
+          500.00000000000006
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -47.00000000123164,
+          -300.0000000007282,
+          822.0000000001896
+        ],
+        "maximum_mm": [
+          732.9999999987697,
+          187.49999999993736,
+          1322.0000000008386
+        ],
+        "size_mm": [
+          780.0000000000014,
+          487.5000000006656,
+          500.0000000006489
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-007",
+      "label": "046__54_TAILSTOCK_VM",
+      "group": "Reitstock",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_551_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_551_0_0#32",
+      "sha256": "6c6e0c3232955284a8d0a4a7838b1acf6e6ae7a8cde3a34454edad48ae6cf334",
+      "valid_brep": true,
+      "volume_mm3": 40576896.77887378,
+      "definition_bounds": {
+        "minimum_mm": [
+          -417.0000000000058,
+          -443.0,
+          -260.0
+        ],
+        "maximum_mm": [
+          70.00000000001495,
+          85.00000000000011,
+          260.0
+        ],
+        "size_mm": [
+          487.00000000002075,
+          528.0000000000001,
+          520.0
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -417.0000000018969,
+          -443.0,
+          935.9999998734861
+        ],
+        "maximum_mm": [
+          69.9999999981238,
+          85.00000000000011,
+          1455.999999873486
+        ],
+        "size_mm": [
+          487.0000000000207,
+          528.0000000000001,
+          520.0
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-008",
+      "label": "046__54_BUSH_BUIL-IN_LI_CENT_VM",
+      "group": "Reitstock",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_549_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_549_0_0#32",
+      "sha256": "bd7008911acfcc5515b3b6cc1c7fed9f66569d203c773368eafb6298b272a058",
+      "valid_brep": true,
+      "volume_mm3": 3252693.3088122304,
+      "definition_bounds": {
+        "minimum_mm": [
+          -80.0,
+          -80.0,
+          -315.0000001
+        ],
+        "maximum_mm": [
+          80.0,
+          80.0,
+          1e-07
+        ],
+        "size_mm": [
+          160.0,
+          160.0,
+          315.00000020000004
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -79.57223379027435,
+          -80.00000012368591,
+          990.99999973108
+        ],
+        "maximum_mm": [
+          79.99999999838543,
+          79.9999999045852,
+          1306.0000000105927
+        ],
+        "size_mm": [
+          159.5722337886598,
+          160.0000000282711,
+          315.0000002795126
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-009",
+      "label": "2706131_VM",
+      "group": "Reitstock",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_548_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_548_0_0#32",
+      "sha256": "bfb7acc9276b41df6859038e83860c1dfe125d99b2087218b7b61dc395ba2cef",
+      "valid_brep": true,
+      "volume_mm3": 119510.03678977475,
+      "definition_bounds": {
+        "minimum_mm": [
+          -60.0000001,
+          -60.0000001,
+          -1e-07
+        ],
+        "maximum_mm": [
+          60.000000100001046,
+          60.0000001,
+          15.00000010000494
+        ],
+        "size_mm": [
+          120.00000020000104,
+          120.0000002,
+          15.000000200004939
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -60.00000010155449,
+          -60.00000025441214,
+          967.9999997427419
+        ],
+        "maximum_mm": [
+          60.000000098454166,
+          59.99999994945656,
+          983.0000000158935
+        ],
+        "size_mm": [
+          120.00000020000866,
+          120.0000002038687,
+          15.000000273151613
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-010",
+      "label": "2706130_VM",
+      "group": "Reitstock",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_550_0_0",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_550_0_0#32",
+      "sha256": "ce16eebf1acfed5c22017143df8725fa2581d39100d30f450e4ba1586a4e31d1",
+      "valid_brep": true,
+      "volume_mm3": 77603.93113819163,
+      "definition_bounds": {
+        "minimum_mm": [
+          -60.0000001,
+          -60.0000001,
+          -1e-07
+        ],
+        "maximum_mm": [
+          60.0000001,
+          60.0000001,
+          7.9500001000000005
+        ],
+        "size_mm": [
+          120.0000002,
+          120.0000002,
+          7.950000200000001
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          -60.00000010156706,
+          -60.000000250543444,
+          982.9999997310799
+        ],
+        "maximum_mm": [
+          60.00000009844551,
+          59.99999995507544,
+          990.9500000158935
+        ],
+        "size_mm": [
+          120.00000020001258,
+          120.00000020561887,
+          7.950000284813541
+        ]
+      }
+    },
+    {
+      "asset": "machine-member-011",
+      "label": "Tourelle",
+      "group": "Tourelle",
+      "source_document_id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_547_0_3",
+      "source_key": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_547_0_3#32",
+      "sha256": "46bc7d27dd69329ff15f67fdd0bdc48d568f6787cb9744c17b92a1faacfaa5be",
+      "valid_brep": true,
+      "volume_mm3": 10246554.751300443,
+      "definition_bounds": {
+        "minimum_mm": [
+          -194.00000010000002,
+          -212.5000001,
+          -30.0000001
+        ],
+        "maximum_mm": [
+          194.0000001,
+          212.5000001,
+          58.0000001
+        ],
+        "size_mm": [
+          388.00000020000004,
+          425.0000002,
+          88.0000002
+        ]
+      },
+      "machine_document_bounds": {
+        "minimum_mm": [
+          177.99999989876866,
+          -212.50000009994605,
+          733.9999999003063
+        ],
+        "maximum_mm": [
+          566.0000000987714,
+          212.500000100054,
+          822.0000001008418
+        ],
+        "size_mm": [
+          388.00000020000266,
+          425.00000020000004,
+          88.00000020053551
+        ]
+      }
+    }
+  ],
+  "targeted_overlap_checks": [
+    {
+      "a": "machine-member-001",
+      "b": "machine-member-004",
+      "common_volume_mm3": 10416166.279870413,
+      "pose": "exported native machine-document occurrence transforms; not a swept test"
+    },
+    {
+      "a": "machine-member-003",
+      "b": "machine-member-007",
+      "common_volume_mm3": 40576896.77887378,
+      "pose": "exported native machine-document occurrence transforms; not a swept test"
+    },
+    {
+      "a": "machine-member-002",
+      "b": "machine-member-008",
+      "common_volume_mm3": 3252693.3088122304,
+      "pose": "exported native machine-document occurrence transforms; not a swept test"
+    }
+  ]
+}

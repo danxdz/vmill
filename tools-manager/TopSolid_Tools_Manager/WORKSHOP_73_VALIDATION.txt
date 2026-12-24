@@ -1,0 +1,6 @@
+v9.19.73 TEST
+Actual provided B500 v9.19.70-preview dossier: 21/21 tool native GLB materials loaded; 13 used; 18 turret candidates. v9.19.72 also loaded the native materials, so total color loss not reproduced.
+PASS actual Chromium CPU fallback: T13 original colors, deliberate gray override then native reset, machine gray isolation, turret rendering, no JS exceptions.
+PASS five Node regression scripts; synthetic browser filters, diagnostics, thumbnail zoom, point selection, native color reset, opacity multiplier and appearance reset.
+Windows/TopSolid native export and WebGL hardware untested; T6/T8 mounts unresolved.
+To repeat actual test: python Tests/Test-B500ActualColors.py path/to/upgraded-Dossier.html output-dir (requires Playwright Chromium).

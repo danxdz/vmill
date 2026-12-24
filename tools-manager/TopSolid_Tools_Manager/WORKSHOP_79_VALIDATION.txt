@@ -1,0 +1,5 @@
+v9.19.79 TEST
+PASS five existing Node regression scripts; final new HTML syntax check.
+PASS full actual B500 Chromium test (all 24 source assets, 21 tools, 59 operation rows): independent saved tool/operation views; manual asset classification; coincident native offset identities and additional custom point; saved HTML data; valid exported Excel ZIP/XML, original Outils/Operations retained, added Montages, Vues opérations, Fiches outils, Points par operation, Correcteurs D. Test T/D and custom coordinates only in test session, not in supplied dossier.
+PASS original v9.19.78 Dossier.html byte-identical; GLB, mounting, native cutting modules unchanged.
+Pending Windows PowerShell, live CAM active/custom point readback, actual posted T/D and Excel print preview. Source asset roles require identification. Embedded template only; switching templates requires desktop export.

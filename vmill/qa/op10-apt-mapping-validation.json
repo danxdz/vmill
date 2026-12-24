@@ -1,0 +1,29 @@
+{
+  "schema": "vmill-apt-mapping-validation/1",
+  "date": "2026-12-21",
+  "scope": "Offline Rust interpretation and desktop integration; no physical machine playback",
+  "fixture": "imports/OP10-shared-APT-validation/export-validation.json",
+  "revision": 31,
+  "counts": {
+    "goto_records": 138,
+    "implicit_arcs": 7,
+    "cycle_locations": 2,
+    "tool_changes": 7
+  },
+  "semantics": {
+    "turning_order": "ZXY rearranged to part XYZ",
+    "tool_identity": "TOOLNO native tool number; LOADTL second argument is OSETNO",
+    "drill": "Named fields and surface location, no expanded motion"
+  },
+  "checks": {
+    "apt_tests_passed": 6,
+    "desktop_passed": 87,
+    "desktop_ignored": 5,
+    "frontend_typecheck": "passed",
+    "frontend_production_build": "passed"
+  },
+  "playback_ready": false,
+  "simulation_ready": false,
+  "live_frame_validation": "not performed: TopSolid connector status call failed",
+  "revision30_geometry_combined_with_revision31_apt": false
+}

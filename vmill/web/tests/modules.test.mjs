@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ModuleRegistry} from '../modules/registry.mjs';
+import {modules,machineModule,ncModule,displayAssets} from '../modules/services.mjs';
+import {validateVmesh} from '../modules/geometry-vmesh.mjs';
+
+const descriptor=(id='geometry.fake')=>({id,apiVersion:1,kind:'geometry',version:'0.6.0',capabilities:[],description:'test'});
+test('module registry rejects duplicate names',()=>{const r=new ModuleRegistry();r.register(descriptor());assert.throws(()=>r.register(descriptor()),/Duplicate/);});
+test('module registry rejects incompatible API',()=>{const r=new ModuleRegistry();assert.throws(()=>r.register({...descriptor(),apiVersion:2}),/Incompatible/);});
+test('module registry rejects invalid types',()=>{const r=new ModuleRegistry();assert.throws(()=>r.register({...descriptor(),kind:'evil'}),/kind/);});
+test('module registry refuses to select wrong provider kind',()=>{assert.throws(()=>modules.use('geometry','nc.lathe-basic'),/Unsupported/);});
+test('four modules are registered',()=>{assert.equal(modules.list().length,4);assert.deepEqual(modules.list().map(x=>x.kind).sort(),['geometry','geometry','machine','nc']);});
+test('lathe machine module builds valid preset',()=>{const m=machineModule.create();assert.deepEqual(machineModule.validate(m),[]);machineModule.jog(m,'X',10);assert.equal(m.axes.X.value,10);});
+test('basic NC module refuses unsupported G2',()=>{assert.throws(()=>ncModule.parse('G2 X20',machineModule.create()),/unsupported G2/);});
+test('mesh provider returns supplied assets',()=>{const obj={stock:{vertices:[[0,0,0]],triangles:[[0,0,0]]}};modules.use('geometry','geometry.vmesh');assert.equal(displayAssets(obj),obj);});
+test('primitive provider hides imported assets',()=>{modules.use('geometry','geometry.primitives');assert.deepEqual(displayAssets({stock:{foo:1}}),{});});
+test('switching provider back preserves assets',()=>{const obj={stock:{foo:1}};modules.use('geometry','geometry.primitives');modules.use('geometry','geometry.vmesh');assert.equal(displayAssets(obj),obj);});
+test('vmesh validator accepts triangles and vertices',()=>{const d={vertices:[[0,0,0],[1,0,0],[0,1,0]],triangles:[[0,1,2]]};assert.equal(validateVmesh(d),d);});
+test('vmesh validator rejects out-of-range index',()=>{assert.throws(()=>validateVmesh({vertices:[[0,0,0]],triangles:[[0,1,2]]}),/triangle/);});
+test('vmesh validator rejects NaN coordinate',()=>{assert.throws(()=>validateVmesh({vertices:[[NaN,0,0]],triangles:[[0,0,0]]}),/Nonfinite/);});
+test('B-rep capability is not misrepresented',()=>{assert.equal(modules.list().some(m=>m.capabilities.includes('analytic-brep')),false);});

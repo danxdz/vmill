@@ -1,0 +1,10 @@
+v9.19.85 TEST — native tool creation mounting
+
+PASS 7 pre-existing Node regression suites, including actual OCCT WASM import.
+PASS new native composition unit suite (synthetic): exact CAM/tool/holder identity, rigid transform validation, source coordinates, rotated normals, material ranges, independent instances; invalid/nested/foreign/unresolved links rejected.
+PASS actual supplied B500 v83 data in offline Chromium content harness: 17 tools, 7 operations, 4 preparation views, unresolved status visible above original views, no fabricated mount, no page errors.
+PASS changed HTML JavaScript syntax.
+PENDING Windows PowerShell parser, live TopSolid CAD occurrence traversal, source holder STEP exports, actual native transforms, mounted view visual check, full Excel output.
+The current actual B500 export has no new native creation evidence, so it cannot produce verified mounted geometry. Do not treat the synthetic composition test as a live mount validation.
+
+Test: extract in new folder; run existing launcher; create NEW B500 dossier. In Gamme Config > Outils, look for Porte-outil machine at top of tool card. If native evidence is sufficient, an Apercu monte candidate is shown; otherwise exact unresolved reason. Return Workshop-mounting.json (native_assemblies field) and documentation.json, or zip the fresh dossier. No GLB/STL output, no changes to source CAD or Tool Sync.

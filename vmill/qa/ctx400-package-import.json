@@ -1,0 +1,39 @@
+{
+  "operation": "ImportPackageAsDistinctCopy",
+  "package_sha256": "2627062f26005186f2a4087265f680def1c0e4dc71c830af4d12af635f7f74d7",
+  "projects": [],
+  "before": [
+    {
+      "id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+      "dirty": false
+    },
+    {
+      "id": "19_2mmtsbog5jxurjznd2beasxqm4&e9c_0_5",
+      "dirty": false
+    },
+    {
+      "id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_30",
+      "dirty": true
+    }
+  ],
+  "contents": [],
+  "after": [
+    {
+      "id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+      "dirty": false
+    },
+    {
+      "id": "19_2mmtsbog5jxurjznd2beasxqm4&e9c_0_5",
+      "dirty": false
+    },
+    {
+      "id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_30",
+      "dirty": true
+    }
+  ],
+  "included_project": {
+    "name": "VMill_CTX400_Source",
+    "id": "11_2mmtsbog5jxurjznd2beasxqm4&fb0",
+    "status": "API returned without error but constituent readback is empty; package-to-source equivalence not established"
+  }
+}

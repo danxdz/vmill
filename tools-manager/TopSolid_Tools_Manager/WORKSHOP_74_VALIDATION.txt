@@ -1,0 +1,8 @@
+v9.19.74 TEST — Native cutting-point visualization
+- Points de coupe toggle, source XYZ in mm, all/individual visible-point selection, origin versus compensation markers, selected points in PNG/Excel captures and saved views.
+- Native candidate overlays use exactly the same transform as the geometry, followed by existing display offsets/rotations. No mounting or material renderer changes.
+- Unresolved and foreign-source points are not rendered. Cutting-edge origin is a published reference, not a certified CNC compensation point. No automatic left/right or operation-to-offset inference.
+- Existing native read-only compensation extraction retained, with additional publication/point/description counters for the next export.
+- PASS five Node regression scripts; actual B500 data inventory (21 tools, 18 turret candidates, 14 origins, 28 unresolved compensation publications); original B500 payload unchanged; Chromium fixture marker transforms, coordinate selection, Excel capture and color recovery.
+- Full B500 Chromium runtime not verified in this version: set_content timed out; file navigation blocked by policy. Windows/TopSolid live extraction pending. T6/T8 unresolved; actual operation-to-offset identity absent.
+- First open the provided B500 viewer, enable Points de coupe and inspect a source tool, then generate a fresh dossier with this application and return Workshop-cutting.json (or diagnostic JSON).

@@ -1,0 +1,11 @@
+{
+  "baseline": "9.19.100 + Viewer_Native_Patch",
+  "status": "Needs verification",
+  "sha256": {
+    "Documentation/Gamme-Config.template.html": "ef3bdda4e0333d544a747ab4b74acc349f31831b2fe9fb1060d3429dc5541635",
+    "Documentation/Dossier.template.html": "ef3bdda4e0333d544a747ab4b74acc349f31831b2fe9fb1060d3429dc5541635",
+    "CadBackend/step_render_mesh.py": "44075d8f0c32bd5295ee3ea6605c196841f7d421107281453f174db5a52b5a59",
+    "CadBackend/compose_cam_tools.py": "a860d879a2b9e9dddecd7a9424d0bf50f27c3e357270f09aa8dbc6bcf152d15f",
+    "Tests/Test-TurretDimensionPatch.js": "9b21f01f531a4938a7d5168935988386f3e8aab030854095cd89194b4c087eb0"
+  }
+}

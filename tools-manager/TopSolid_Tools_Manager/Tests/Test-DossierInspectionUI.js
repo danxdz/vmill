@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+for(const name of ['Dossier','Gamme-Config']){
+ const html=fs.readFileSync(path.join(__dirname,'../Documentation/'+name+'.template.html'),'utf8');
+ const source=html.slice(html.indexOf('function dossierInspection('),html.indexOf("let cfgTab='assets'"));
+ const node=(tag,text)=>({tag,text,children:[],style:{},append(...nodes){this.children.push(...nodes)},setAttribute(k,v){this[k]=v}});
+ const row={marker:'169',label:'3 < test',nominal:'3',unit:'mm',lower:'-.1',upper:'.1',minimum:'2.9',maximum:'3.1',effective_key:'key',tolerance_origin:'ISO m'};
+ const snapshot={schema:'tsm-dossier-inspection/1',cam_document_id:'cam',pn:'FICTIF',document:'test',revision:'rev',review_confirmed:true,rows:[row],cap_keys:['key'],cap_b64:'AQID',csv_b64:'BAU=',measurements:{}};
+ const ctx=vm.createContext({data:{cam_document_id:'cam',inspection:snapshot},el:node,button:(t,f)=>({tag:'button',text:t,onclick:f,children:[]}),pubEscape:s=>String(s??'').replace(/</g,'&lt;'),Uint8Array,atob,Blob,configDownload:(n,b)=>{ctx.download={n,b}}});vm.runInContext(source,ctx);
+ const root=node('div');ctx.renderInspectionPage(root);const all=n=>[n,...n.children.flatMap(all)],inputs=all(root).filter(n=>n.tag==='input');assert.equal(inputs.length,3);inputs[0].value='3,01';inputs[0].oninput();assert.equal(snapshot.measurements.key[0],'3,01');assert.ok(ctx.inspectionExcelRows(snapshot)[0].includes('3,01'));assert.ok(ctx.inspectionPublication(snapshot).includes('3 &lt; test'));assert.ok(ctx.inspectionPublication(snapshot).includes('3,01'));ctx.inspectionDownload(snapshot,'cap');assert.equal(ctx.download.n,'Controle-SPC.cap');assert.equal(ctx.download.b.size,3);ctx.data.cam_document_id='foreign';assert.equal(ctx.dossierInspection(),null);assert.ok(html.includes("appendCorrectorSheet(parts,'Contrôle cotes'"));assert.ok(html.includes("r.inspection?inspectionPublication(dossierInspection())"));assert.ok(html.includes("['inspection','Contrôle cotes']"));console.log('PASS '+name+' inspection UI, association, measurements, publication, download routing');
+}

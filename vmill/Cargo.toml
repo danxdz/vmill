@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/vmill-core",
+  "crates/vmill-stock",
+  "crates/vmill-geometry-api",
+  "crates/vmill-plugin-api",
+  "crates/vmill-machine",
+  "crates/vmill-nc",
+  "crates/vmill-controller",
+  "plugins/geometry-obj",
+  "plugins/machine-lathe",
+  "plugins/machine-mill",
+  "apps/vmill-cli",
+  "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+edition = "2021"
+version = "0.6.0"
+license = "LicenseRef-VMill-Prototype"
+
+# Removal runs at native speed even in the desktop development build.
+[profile.dev.package.vmill-stock]
+opt-level = 3
+[profile.test.package.vmill-stock]
+opt-level = 3

@@ -1,0 +1,131 @@
+{
+  "baseline": "TopSolid_Tools_Manager_v9_19_95_STEP_Preparation_TEST.zip",
+  "baseline_sha256": "b276e937e0a93adfe35c045a805ae7481aa34a1554613c368549b6062253f7de",
+  "files": [
+    {
+      "file": "Build-Workshop-Importer.ps1",
+      "merge": "v95"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "merge": "v95"
+    },
+    {
+      "file": "Create-Gamme-Config.js",
+      "merge": "v95"
+    },
+    {
+      "file": "Documentation/Dossier.template.html",
+      "merge": "v95"
+    },
+    {
+      "file": "Documentation/Gamme-Config.template.html",
+      "merge": "merged"
+    },
+    {
+      "file": "Documentation/VMILL-ZIP-Inspector.html",
+      "merge": "v95"
+    },
+    {
+      "file": "Documentation/Workshop-Import.template.html",
+      "merge": "v95"
+    },
+    {
+      "file": "Export-NativeToolMetadata.cmd",
+      "merge": "v96"
+    },
+    {
+      "file": "Export-NativeToolMetadata.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "LIRE-MOI-v95.txt",
+      "merge": "v95"
+    },
+    {
+      "file": "LIRE-MOI-v96.txt",
+      "merge": "v96"
+    },
+    {
+      "file": "Modules/Excel-Template-Export.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "Modules/Native-ToolMetadata.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "Modules/Spreadsheet-Export.ps1",
+      "merge": "merged"
+    },
+    {
+      "file": "Modules/Workshop-Documentation.ps1",
+      "merge": "resolved: version-only conflict to 9.19.97"
+    },
+    {
+      "file": "Modules/Workshop-ExcelBridge.ps1",
+      "merge": "v95"
+    },
+    {
+      "file": "NATIVE_METADATA_VALIDATION.txt",
+      "merge": "v96"
+    },
+    {
+      "file": "README.txt",
+      "merge": "v96"
+    },
+    {
+      "file": "Restore-Workshop-Excel.ps1",
+      "merge": "v95"
+    },
+    {
+      "file": "Test-Source.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "Tests/Test-LiveCamToolMetadata.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "Tests/Test-NativeToolMetadata.ps1",
+      "merge": "v96"
+    },
+    {
+      "file": "Tests/Test-OperationCorrectors.py",
+      "merge": "v95"
+    },
+    {
+      "file": "Tests/Test-SetupCards.py",
+      "merge": "v95"
+    },
+    {
+      "file": "Tests/Test-StepOnlyBrowser.py",
+      "merge": "v95"
+    },
+    {
+      "file": "Tests/Test-ToolSheetDefaults.js",
+      "merge": "v95"
+    },
+    {
+      "file": "Tests/Test-Workshop-Documentation.ps1",
+      "merge": "v95"
+    },
+    {
+      "file": "Tests/Test-WorkshopBrowser.py",
+      "merge": "v95"
+    },
+    {
+      "file": "TopSolid-Tools-Manager.ps1",
+      "merge": "resolved: version-only conflict to 9.19.97"
+    },
+    {
+      "file": "Upgrade-Workshop-Dossier.js",
+      "merge": "v95"
+    },
+    {
+      "file": "WORKSHOP_95_VALIDATION.txt",
+      "merge": "v95"
+    }
+  ],
+  "status": "offline checks passed; OP10 output validation pending"
+}

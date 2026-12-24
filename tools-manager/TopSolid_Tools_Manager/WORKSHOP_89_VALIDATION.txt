@@ -1,0 +1,7 @@
+PASS: nine existing Node JS regression suites; Test-DocumentCacheAndView.js (SHA-256, cache typed arrays, ghost-edge indices, mesh clipping, normals).
+PASS: syntax of both templates and Node adapter/converter.
+PASS: real B500 preconversion, 18 unique STEP sources. Browser harness: 18 cache hits, 0 conversions, 0 failures, OCCT not initialized, 17 tools, 10 operations, 3 holders, 5 station associations.
+PASS: group creation with SCHUNK assembly branches, opacity propagation, fit; no page errors.
+PASS: real part X section, 9874 triangles, reverse side, prepared HTML blob serialization with 18 cached meshes and section settings.
+PASS: disk cache fixture first export 1 conversion, second export 1 hit and 0 conversions.
+PENDING: actual browser file:// access restricted by harness; tests use set_content. GPU blocked, no actual visual verification. Live TopSolid Windows API, full Excel export and re-opening the saved blob as a file remain pending.

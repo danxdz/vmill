@@ -1,0 +1,29 @@
+export type Triple = [number,number,number];
+export type AxisConfig={letter:string;unit:Triple;pivot:Triple;min:number;max:number;home:number;physical_per_program:number;kind:"linear"|"rotary"};
+export type StationOrientation="axial"|"radial";
+export type TurretLayout={pocket_cut?:boolean;pocket_diameter?:number;pocket_depth?:number;radius:number;axial:number;phase_deg:number;body_radius:number;body_depth:number;station_width:number;orientation:StationOrientation;radial_radius:number|null;radial_axial:number;station_overrides:Record<string,StationOrientation>};
+export type MateInterface="generic"|"face"|"pin"|"socket"|"point"|"axis"|"plane";
+export type MatePoint={node:string;id:string;position:Triple;rotation_deg:Triple;interface:MateInterface};
+export type FixedMate={relation?:"rigid"|"planar"|"concentric"|"point";motion?:number[];roll_deg?:number;child:string;child_point:string;parent:string;parent_point:string;flip:boolean;offset_mm:number};
+export type StationMarker={number:number;position:Triple;rotation_deg:Triple};
+export type Axis = {letter:string;position:number;min:number;max:number;home:number;config:AxisConfig};
+export type ParametricBody={pocket_origin?:{position:Triple;rotation_deg:Triple}|null;constraints?:import('./shared/sketchConstraints.mjs').SketchConstraint[];profile?:[number,number][];kind:"box"|"cylinder"|"turret"|"prism";size:Triple;center:Triple;rotation_deg:Triple;count:number;layout:TurretLayout};
+export type Node = {body?:ParametricBody|null;color?:string|null;label:string;hidden:boolean;locked:boolean;id:string;parent:string|null;axis:string|null;geometry_uri:string|null;position:Triple;rotation_deg:Triple;world_position:Triple;world_rotation:[Triple,Triple,Triple]};
+export type Tip={id:string;point:Triple;direction:Triple;local_point:Triple;local_direction:Triple;active:boolean};
+export type CamTransfer={apt_playback_ready?:boolean;cam:string;tools:number;operations:number;assets:number;blockers:string[];simulation_ready:false};
+export type Snapshot={mounting_contacts?:[string,string][];cam_transfer?:CamTransfer|null;contract_version:6;profile:string;mate_points:MatePoint[];fixed_mates:FixedMate[];name:string;axes:Axis[];nodes:Node[];turret_count:number;turret_active:number;nc_moves:number;tips:Tip[];cut_path:Triple[];geometry_scale:number;turret_layout:TurretLayout;station_markers:StationMarker[]};
+export type NcMove={line:number;mode:'rapid'|'feed';from_x:number;from_z:number;to_x:number;to_z:number;feed:number};
+export type LoadedProgram={machine:Snapshot;moves:NcMove[]};
+export type Face={id:string;kind:string;center:Triple;origin:Triple|null;direction:Triple|null;radius:number|null;positions:Triple[];normals?:Triple[];color?:string|null;indices:number[]};
+export type Edge={id:string;kind:string;origin:Triple|null;direction:Triple|null;points:Triple[]};
+export type Vertex={id:string;point:Triple};
+export type CadAsset={schema:number;provider:string;faces:Face[];feature_edges?:Triple[];edges:Edge[];vertices:Vertex[];solid_count:number;warnings:string[]};
+export type Assets=Record<string,CadAsset>;
+export type PickMode='object'|'face'|'edge'|'vertex';
+export type Pick={id:string;ref:string};
+export type SurfacePick={id:string;point:Triple;normal:Triple;approximate:boolean;reference?:string};
+export type Gizmo='none'|'translate'|'rotate';
+
+export type ReferenceInfo={point:Triple;direction:Triple|null};
+
+export type ConnectionEndpoint={node:string;reference?:string;point?:Triple;direction?:Triple};

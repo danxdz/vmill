@@ -1,0 +1,469 @@
+{
+    "schema":  "tsm-native-setup/1",
+    "cam_document_id":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23",
+    "status":  "read",
+    "parts":  [
+                  {
+                      "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                      "name":  "Pièce CN 1",
+                      "type":  "TopSolid.Cam.NC.MillTurn.DB.Parts.Entities.MillTurnPartEntity",
+                      "creation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1669",
+                      "creation_type":  "TopSolid.Cam.NC.MillTurn.DB.Parts.Operations.MillTurnPartCreation",
+                      "setup_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1655",
+                      "parameters":  [
+                                         {
+                                             "name":  "$TopSolid.Kernel.TX.Properties.Name",
+                                             "localized_name":  "Nom",
+                                             "value":  "Pièce CN 1"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Kernel.DB.Properties.Icon",
+                                             "localized_name":  "Icône",
+                                             "value":  "PixelsCount 5569 - BitmapWidth 48 - BitmapHeight 48"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartName",
+                                             "localized_name":  "Pièce",
+                                             "value":  "Pièce CN 1"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartDescription",
+                                             "localized_name":  "DescriptionPièce",
+                                             "value":  "Empty string"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.Notes",
+                                             "localized_name":  "Notes",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PPComment",
+                                             "localized_name":  "CommentairePP",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartMaterial",
+                                             "localized_name":  "MatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.Description",
+                                             "localized_name":  "DescriptionMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.Name",
+                                             "localized_name":  "NomMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.PartNumber",
+                                             "localized_name":  "NuméroMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.ErpPartNumber",
+                                             "localized_name":  "RéférenceComplémentaireMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.Manufacturer",
+                                             "localized_name":  "FabricantMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.ManufacturerPartNumber",
+                                             "localized_name":  "NuméroFabricantMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.Code",
+                                             "localized_name":  "CodeMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.PartMaterial.DefinitionDocument.Comment",
+                                             "localized_name":  "CommentaireMatièrePièce",
+                                             "value":  ""
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartStock",
+                                             "localized_name":  "SolideDuBrut",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartInitialStockDimensions",
+                                             "localized_name":  "CotationDuBrutInitial",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartFinish",
+                                             "localized_name":  "SolidesDeLaPièceFinie",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23::1657"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartInitialStock",
+                                             "localized_name":  "SolideDuBrutInitial",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishXMin",
+                                             "localized_name":  "FiniXMin",
+                                             "value":  "-135,349512mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishYMin",
+                                             "localized_name":  "FiniYMin",
+                                             "value":  "-39,999999mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishZMin",
+                                             "localized_name":  "FiniZMin",
+                                             "value":  "232,85mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishXMax",
+                                             "localized_name":  "FiniXMax",
+                                             "value":  "135,350481mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishYMax",
+                                             "localized_name":  "FiniYMax",
+                                             "value":  "39,999999mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishZMax",
+                                             "localized_name":  "FiniZMax",
+                                             "value":  "272,850007mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockXMin",
+                                             "localized_name":  "BrutXMin",
+                                             "value":  "-136,349514mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockYMin",
+                                             "localized_name":  "BrutYMin",
+                                             "value":  "-41,000001mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockZMin",
+                                             "localized_name":  "BrutZMin",
+                                             "value":  "232,85mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockXMax",
+                                             "localized_name":  "BrutXMax",
+                                             "value":  "136,350483mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockYMax",
+                                             "localized_name":  "BrutYMax",
+                                             "value":  "41,000001mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockZMax",
+                                             "localized_name":  "BrutZMax",
+                                             "value":  "272,850007mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.ElectrodeGap",
+                                             "localized_name":  "GapElectrode",
+                                             "value":  "0mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.ElectrodeBaseHeight",
+                                             "localized_name":  "HauteurEmbaseElectrode",
+                                             "value":  "0mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishXMinLocal",
+                                             "localized_name":  "FiniXMinLocal",
+                                             "value":  "-135,350004mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishYMinLocal",
+                                             "localized_name":  "FiniYMinLocal",
+                                             "value":  "-39,999999mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishZMinLocal",
+                                             "localized_name":  "FiniZMinLocal",
+                                             "value":  "0,000002mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishXMaxLocal",
+                                             "localized_name":  "FiniXMaxLocal",
+                                             "value":  "135,349989mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishYMaxLocal",
+                                             "localized_name":  "FiniYMaxLocal",
+                                             "value":  "39,999999mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.FinishZMaxLocal",
+                                             "localized_name":  "FiniZMaxLocal",
+                                             "value":  "39,999999mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockXMinLocal",
+                                             "localized_name":  "BrutXMinLocal",
+                                             "value":  "-136,349993mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockYMinLocal",
+                                             "localized_name":  "BrutYMinLocal",
+                                             "value":  "-41,000001mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockZMinLocal",
+                                             "localized_name":  "BrutZMinLocal",
+                                             "value":  "0mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockXMaxLocal",
+                                             "localized_name":  "BrutXMaxLocal",
+                                             "value":  "136,350003mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockYMaxLocal",
+                                             "localized_name":  "BrutYMaxLocal",
+                                             "value":  "41,000001mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.StockZMaxLocal",
+                                             "localized_name":  "BrutZMaxLocal",
+                                             "value":  "40,000007mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$GlobalLength",
+                                             "localized_name":  "LongueurTotale",
+                                             "value":  "28389,875191mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$RapidLength",
+                                             "localized_name":  "LongueurRapide",
+                                             "value":  "15828,441284mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$FeedRateLength",
+                                             "localized_name":  "LongueurAvance",
+                                             "value":  "12561,433906mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$GlobalTime",
+                                             "localized_name":  "TempsTotal",
+                                             "value":  "528,147542s"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$RapidTime",
+                                             "localized_name":  "TempsRapide",
+                                             "value":  "103,505158s"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.$FeedRateTime",
+                                             "localized_name":  "TempsAvanceTravail",
+                                             "value":  "424,642384s"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.ProgramsPerPart",
+                                             "localized_name":  "Programmes par pièce",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Operations.NCOperation.Origin",
+                                             "localized_name":  "Origine",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23::1676"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Operations.NCOperation.WCSFrame",
+                                             "localized_name":  "RepèreDePosage",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23::2928"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Operations.NCOperation.OriginFrame",
+                                             "localized_name":  "RepèreDorigine",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23::2928"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.InitialStockForm",
+                                             "localized_name":  "FormeDuBrutInitial",
+                                             "value":  "Block"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.InitialStockFormLocalized",
+                                             "localized_name":  "FormeDuBrutInitialLocalisée",
+                                             "value":  "Bloc"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.InitialStockCylinderDiameter",
+                                             "localized_name":  "DiamètreDuBrutCylindrique",
+                                             "value":  "0mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.InitialStockCylinderLength",
+                                             "localized_name":  "LongueurDuBrutCylindrique",
+                                             "value":  "0mm"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartPdmId",
+                                             "localized_name":  "IdentifiantPdmDeLaPièce",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.PartSetUpDocumentId",
+                                             "localized_name":  "IdentifiantDuDocumentDePréparation",
+                                             "value":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266d_0_8"
+                                         },
+                                         {
+                                             "name":  "$TopSolid.Cam.NC.Kernel.DB.Entities.Part.UserStockPdmDocumentIds",
+                                             "localized_name":  "IdentifiantsDesDocumentsBrutsUtilisateur",
+                                             "value":  ""
+                                         }
+                                     ],
+                      "finish_shape_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1657",
+                      "initial_stock_shapes":  [
+                                                   {
+                                                       "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1662",
+                                                       "occurrence_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1661",
+                                                       "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                                                       "setup_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1655",
+                                                       "role":  "stock",
+                                                       "category":  "Exact",
+                                                       "face_count":  6,
+                                                       "evidence":  "Native StockOccurrenceEntity constituent in the PartFinish setup"
+                                                   }
+                                               ],
+                      "result_stock":  {
+                                           "owner_reference":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23:1671",
+                                           "geometry_status":  "not_exposed",
+                                           "shape_key":  ""
+                                       },
+                      "errors":  [
+
+                                 ]
+                  }
+              ],
+    "operations":  [
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2930",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2928",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2934",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2868",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2866",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2872",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3012",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3010",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3016",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3197",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3199",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3205",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2982",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2980",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#2986",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3171",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3173",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3177",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3341",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3339",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3345",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3691",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3693",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3697",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3393",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3395",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3401",
+                           "result_geometry_status":  "not_exposed"
+                       },
+                       {
+                           "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3669",
+                           "nc_operation_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3671",
+                           "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                           "up_to_date":  true,
+                           "stock_update_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#3675",
+                           "result_geometry_status":  "not_exposed"
+                       }
+                   ],
+    "role_shapes":  [
+                        {
+                            "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1657",
+                            "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                            "role":  "design",
+                            "evidence":  "CAM PartFinish explicit native shape reference"
+                        },
+                        {
+                            "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1662",
+                            "occurrence_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1661",
+                            "part_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1671",
+                            "setup_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#1655",
+                            "role":  "stock",
+                            "category":  "Exact",
+                            "face_count":  6,
+                            "evidence":  "Native StockOccurrenceEntity constituent in the PartFinish setup"
+                        }
+                    ],
+    "auxiliaries":  [
+                        {
+                            "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4537",
+                            "role":  "unclassified",
+                            "reason":  "Auxiliary type alone does not establish a fixture role"
+                        },
+                        {
+                            "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4538",
+                            "role":  "unclassified",
+                            "reason":  "Auxiliary type alone does not establish a fixture role"
+                        },
+                        {
+                            "native_key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4539",
+                            "role":  "unclassified",
+                            "reason":  "Auxiliary type alone does not establish a fixture role"
+                        }
+                    ],
+    "errors":  [
+
+               ],
+    "geometry_binding":  "native_only_no_step_face_mapping"
+}

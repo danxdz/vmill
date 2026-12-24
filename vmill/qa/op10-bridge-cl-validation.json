@@ -1,0 +1,140 @@
+{
+  "id": "20261221-014930-09d489e7",
+  "ok": true,
+  "result": {
+    "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+    "bridge_pid": 10816,
+    "topsolid_pid": 38004,
+    "dirty_before": true,
+    "records": 57,
+    "empty_cutting_points": 21,
+    "examples": [
+      {
+        "row": 5,
+        "coordinate_value": "",
+        "runtime_type": "str"
+      },
+      {
+        "row": 14,
+        "coordinate_value": "",
+        "runtime_type": "str"
+      },
+      {
+        "row": 15,
+        "coordinate_value": "",
+        "runtime_type": "str"
+      }
+    ],
+    "axes": [
+      {
+        "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#430",
+        "native_type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachinePrismaticJointDefinitionEntity",
+        "description": "Z"
+      },
+      {
+        "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#431",
+        "native_type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachinePrismaticJointDefinitionEntity",
+        "description": "X"
+      },
+      {
+        "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#432",
+        "native_type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRevoluteJointDefinitionEntity",
+        "description": "C"
+      },
+      {
+        "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#434",
+        "native_type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRevoluteJointDefinitionEntity",
+        "description": "Tourelle"
+      },
+      {
+        "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4910",
+        "native_type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachinePrismaticJointDefinitionEntity",
+        "description": "Z2"
+      }
+    ],
+    "exporters": [
+      {
+        "index": 1,
+        "name": "CSV",
+        "extensions": [
+          ".csv"
+        ],
+        "licensed": true,
+        "can_export_cam": false,
+        "options": [
+          {
+            "key": "ENCODING",
+            "value": "Unicode (UTF-8)"
+          },
+          {
+            "key": "SEPARATOR",
+            "value": ";"
+          },
+          {
+            "key": "ISINDENTED",
+            "value": "False"
+          },
+          {
+            "key": "ISINVARIANTCULTURE",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Texte",
+        "extensions": [
+          ".txt"
+        ],
+        "licensed": true,
+        "can_export_cam": false,
+        "options": [
+          {
+            "key": "ENCODING",
+            "value": "Unicode (UTF-8)"
+          },
+          {
+            "key": "SEPARATOR",
+            "value": ";"
+          },
+          {
+            "key": "ISINDENTED",
+            "value": "False"
+          },
+          {
+            "key": "ISINVARIANTCULTURE",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "index": 26,
+        "name": "OptiCoupe",
+        "extensions": [
+          ".csv"
+        ],
+        "licensed": true,
+        "can_export_cam": false,
+        "options": [
+          {
+            "key": "OUTPUT_ANGLE_RANGE",
+            "value": "0"
+          },
+          {
+            "key": "INVERTS_RIGHT_ANGLE",
+            "value": "False"
+          },
+          {
+            "key": "SHOWS_PROGRESS_BAR",
+            "value": "True"
+          }
+        ]
+      }
+    ],
+    "columns": 165,
+    "dirty_after": true
+  },
+  "request_file": "20261221-014930-09d489e7.json",
+  "started_at_utc": "2026-12-21T00:49:31.377918+00:00",
+  "finished_at_utc": "2026-12-21T00:49:31.503610+00:00"
+}

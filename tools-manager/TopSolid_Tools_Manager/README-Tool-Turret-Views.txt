@@ -1,0 +1,13 @@
+TOPSOLID TOOLS MANAGER 9.19.100 — ISO / DETAIL V2
+Patch incremental pour FULL_CLEAN_STARTUP_FIX + Dossier_Reliability + dernier patch SPC.
+Fermer l'application et extraire a la racine du dossier TopSolid_Tools_Manager.
+Aucun fichier SPC, runtime CAD, document TopSolid ou STEP source n'est modifie.
+
+1. Regenerer un dossier CAM : les anciens HTML sont autonomes et contiennent les anciennes vues.
+2. Outils : deux miniatures ISO / Detail sans cotes. La fiche outil comporte deux vues par defaut : ISO et Detail (profil), avec sortie CAM et points compatibles avec le repere source. Les cotes automatiques ne sont tracees que si leurs ancrages natifs sont valides. Une valeur sans ancrage reste textuelle.
+3. Les anciennes pages reconnaissables comme modeles intacts migrent automatiquement. Les vues personnalisees et cameras enregistrees sont conservees. Pour revenir aux deux vues partout : Outils > Tourelle / inventaire machine > Reinitialiser les vues de tous les outils. Confirmation : les cotes manuelles et vues de ces fiches seront remplacees; les pages d'operations restent intactes. Reprendre les vues outil pour mettre a jour une operation.
+4. Inventaire : cliquer une geometrie d'outil ou un bloc associe. La selection utilise l'identifiant d'occurrence, pas le numero T. Si plusieurs outils partagent un bloc, choisir l'occurrence. Un bloc sans association reste non attribue. Un apercu incomplet est indique comme partiel.
+5. Correction de la jointure XML Vericut : l'identifiant de ligne et le numero logique T sont distincts. T101 et T201 peuvent utiliser des lignes 1 et 2. Le libelle complet de station, les occurrences, les transformations et les blocs uniques doivent tous concorder. Ajout d'une recuperation de bloc candidat fondee sur une occurrence native unique et un bloc STEP nomme compatible; ambiguite = aucune attribution. Les blocs recuperes sont fantomes dans les vues outil compatibles; les autres outils restent separes. Les compositions restent documentaires, non certifiees pour l'usinage.
+6. Si un bloc manque encore : joindre Workshop-mounting.json et le diagnostic enrichi Outils > Tourelle / inventaire machine > Diagnostic montage & points de coupe > Exporter diagnostic JSON. La liste des composants STEP, cles de lignes, repere machine et associations sera disponible. Ne pas inventer des positions 101/201.
+
+Validation hors ligne : 31 suites JavaScript PASS; syntaxe des deux scripts HTML PASS; test Chromium des deux publications inspection PASS (Excel, HTML, CAP/CSV octet pour octet). Tests de stations 101/201 synthetiques; ancrages natifs sur fixtures existantes. Aucun test live de votre tourelle, de Windows ou de TopSolid dans cet environnement.

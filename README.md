@@ -1,3 +1,20 @@
+# VMill workspace
+
+Current applications:
+
+- [`vmill/`](vmill/): Rust/Tauri VMill desktop, controller, machine and stock-removal source. Start with `vmill/START-VMILL.cmd` on Windows after installing its development prerequisites.
+- [`tools-manager/`](tools-manager/): portable TopSolid Tools Manager, shared native exporter, DrawingCore and SPC Atelier. Start with `tools-manager/Run-Tools-Manager.cmd`.
+
+VMill uses `vmill/topsolid-import.json` to locate the shared exporter at `../tools-manager/TopSolid_Tools_Manager`. Keep these sibling folders together. No TopSolid add-in is required.
+
+The original web/Python project remains at the repository root with its history intact. It is the legacy implementation; the current desktop source lives in `vmill/`.
+
+This is a development snapshot, not production-qualified machining verification. The material-removal prototype is limited to fixed +Z flat cutters; imported turning and arbitrary five-axis removal are not validated.
+
+Local CAM imports, caches, audit output, build products, dependencies and machine-specific runtime state are excluded. The Tools Manager CAD Python runtime is also excluded from Git; retain the existing portable `TopSolid_Tools_Manager/CadBackend/runtime/` when updating an installation. Its manifest and license are retained in the source tree. A fresh clone alone is not the complete portable runtime distribution.
+
+## Original project documentation
+
 # VMill
 
 Browser CNC workshop suite with:

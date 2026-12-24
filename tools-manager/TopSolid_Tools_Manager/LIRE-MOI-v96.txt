@@ -1,0 +1,52 @@
+TopSolid Tools Manager v9.19.96 TEST - native tool metadata
+
+Run Run-TopSolid-Tools-Manager.cmd from this folder, then create a fresh workshop
+dossier. Old HTML exports cannot recover data omitted by an earlier exporter.
+
+Portable extraction: Windows PowerShell 5.1, built-in .NET and the installed
+TopSolid Automation DLLs. No add-in, bridge, Python, Node, cloud model or API key
+is needed for the new metadata collection. The existing STEP/browser rendering
+and optional XCAF appearance recovery have not been replaced.
+
+Native metadata retained:
+- Source-tool name, PDM reference, complementary reference, manufacturer,
+  manufacturer reference, description and comment, with individual read errors.
+- All returned CAM tool parameters: native/localized/simple names, parameter ID,
+  displayed/invariant values, type and individual getter errors.
+- Component-specific CAM attributes grouped by native Component path; conflicts
+  retain both source records and leave the disputed normalized value empty.
+- PDM assembly occurrences, including nested and repeated components, with source
+  identity, document properties, function/parameter text and geometry readback.
+  Maximum 128 returned occurrences and depth 8 per source tool; truncation,
+  cycles and read failures are reported. This is GetParts traversal evidence,
+  not a certified physical mounting hierarchy.
+- Document analysis retains cutting/shank/flute/overall lengths, offsets,
+  tooling system, handedness and all already-read published display values.
+
+Outputs:
+- Workshop-tool-metadata.json: one entry per inventory instance, with its asset,
+  native element and PDM identity. The same evidence is embedded in fresh HTML.
+- Structured Excel: complementary references and native parameter evidence;
+  component function rows use component supplier references.
+- Template reference cells retain all supplier-bearing components of each role,
+  including multiple inserts and adapters, instead of only the first one.
+- Source references and component descriptions remain visible in Gamme Config.
+
+Independent live diagnostic:
+Open one or more CAM documents, then run Export-NativeToolMetadata.cmd.
+It creates Native-tool-metadata-<timestamp>-<unique>.json in this folder.
+It attaches to the running application, reads open CAM inventories and metadata,
+and writes only the external diagnostic JSON. No native CAD/CAM writes, saves,
+document opens, add-in installation, STEP conversion or model are invoked.
+
+Validation on 2026-12-12:
+PowerShell source/behavioural checks, focused synthetic metadata service tests,
+Excel template tests, workshop documentation fixtures and JavaScript suites.
+See the accompanying validation report for exact results.
+
+Native CAM metadata readback and replay have now passed for 14 tools and 2345
+parameters on the user's other CAM. See NATIVE_METADATA_VALIDATION.txt. A fresh
+end-to-end PowerShell dossier export remains to be verified. Native physical turret
+transforms, exact P1/P2 association, detailed cutter representations, stock
+before/after machining and collision validity are not established by this change.
+No B500-specific placement rule was added.

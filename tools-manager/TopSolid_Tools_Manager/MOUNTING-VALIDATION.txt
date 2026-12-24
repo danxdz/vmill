@@ -1,0 +1,26 @@
+9.19.57 Native mounting evidence — TEST, not production release
+
+PASS: Node engine tests with all three original v0.8.2 relationship TSVs:
+DMU 70: 10 magazine tools, 10 pocket assignments, no preview candidate.
+MT2500: 8 magazine + 2 turret tools, 10 assignments, T3 is the only
+unique nonidentity comparison candidate; T5 identity is not accepted.
+G200: 4 turret tools, 4 assignments; no nonidentity tool preview candidate.
+G200 two separate workpiece source occurrences retained; definition Z values
+185.188426682038 and 544.411522733708 mm. Holder assignment is unresolved.
+PASS: rigid matrix validation, row-major transform, metre-to-mm conversion,
+reject identity, wrong source revision, foreign CAM, ambiguous occurrences,
+magazine storage and repeated tool sources.
+PASS: Chromium CPU rendering with real portable B500, CTX400, HX400G packages.
+ZIP parser, report generation, native mounting inventory and no initial source
+tools at origin. Browser test executed via set_content because file/http page
+navigation in the test environment is blocked by administrator policy.
+PASS: explicit comparison with real MT2500 T3 transform on a test mesh (not
+actual MT2500 tool geometry); source vertices unchanged, offset [0,0,0],
+non-verified scope visible. No claim of actual physical alignment.
+PASS: JavaScript syntax checks, original Excel template and Tool Sync files
+unchanged, archive integrity.
+PENDING: Windows PowerShell parser, native TopSolid queries, actual STL unit
+confirmation, actual mounted geometry comparison and hardware GPU rendering.
+The direct collector is bounded to 2000 selected CAM elements; a partial or
+missing occurrence result is possible. No CAD modifications or automatic
+physical mounts. The existing VMILL desktop importer has not been modified.

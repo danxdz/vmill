@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+for(const name of ['Gamme-Config','Dossier']){
+ const html=fs.readFileSync(path.join(__dirname,'../Documentation/'+name+'.template.html'),'utf8');
+ const fn=n=>{const a=html.indexOf('function '+n+'('),b=html.indexOf('\nfunction ',a+1);assert.ok(a>=0&&b>a,n);return html.slice(a,b)};
+ const mesh=(label)=>({v:new Float32Array([0,0,0,2,0,0,0,2,0]),n:new Float32Array([0,0,1,0,0,1,0,0,1]),f:new Uint32Array([0,1,2]),bounds:[[0,0,0],[2,2,0]],ranges:[{start:0,length:3,component:'body',componentLabel:label,native:true,color:'#123456'}],edge_positions:[0,0,0,2,0,0],edge_ranges:[{start:0,length:2,component:'body'}],colored:1,triangles:1});
+ const m1=mesh('Brut Ø130'),m2=mesh('Mors'),active=new Map([['a',m1],['b',m2]]),entries=new Map([['a',{id:'a',label:'Source',group:'Environment',step_parent:'env'}],['b',{id:'b',label:'Mors',step_parent:'env'}]]),cfg={pages:{}};
+ const ctx=vm.createContext({StepDocumentation:{active,record:(e,m)=>{active.set(e.id,m);e.mesh={bounds:m.bounds}}},entries,viewComposites:new Map(),meshCache:new Map(),MountingEngine:require('../Documentation/MountingEngine.js'),cfg,defaultToolComponents:()=>({})});
+ vm.runInContext(['viewAssemblyKey','sharedStepFrame','viewPartMatrix','viewAssemblyAsset','clearUnusedViewAssemblies','stockDisplayRange','defaultViewComponents','makeCamContextMesh','viewGroups'].map(fn).join('\n'),ctx);
+ assert.equal(ctx.sharedStepFrame(entries.get('a'),entries.get('b')),true);assert.equal(ctx.sharedStepFrame(entries.get('a'),{}),false);
+ assert.deepEqual(JSON.parse(JSON.stringify(ctx.defaultViewComponents('phase:1',{t:{asset:'a'}}))),{body:.25});
+ const d={asset:'a',added_parts:[{asset:'b',offset:[10,0,0],rotation:[0,0,90]}]};cfg.pages['phase:1']=[d];const id=ctx.viewAssemblyAsset(d),m=active.get(id);assert.equal(m.triangles,2);assert.equal(m.ranges[0].component,'body');assert.equal(m.ranges[1].component,'extra:b:body');assert.equal(m.edge_ranges[1].component,'extra:b:body');assert.equal(m.bounds[1][0],12);assert.deepEqual([...m1.v],[0,0,0,2,0,0,0,2,0]);assert.equal(ctx.viewAssemblyAsset(JSON.parse(JSON.stringify(d))),id);assert.equal(ctx.viewGroups('a',d).size,2);
+ const q=ctx.viewPartMatrix(m2,d.added_parts[0]);const a=ctx.MountingEngine.apply(q,[0,0,0]);assert.ok(Math.abs(a[0]-12)<1e-8&&Math.abs(a[1])<1e-8);d.added_parts[0].rotation=[0,0,0];const id2=ctx.viewAssemblyAsset(d);assert.notEqual(id,id2);ctx.clearUnusedViewAssemblies();assert.equal(active.has(id),false);assert.equal(active.has(id2),true);assert.ok(html.includes('Composition multi-STEP'));assert.ok(html.includes("d.added_parts=[];d.cad_view"));
+ console.log('PASS '+name+': stock ghost, separate source component IDs, rigid manual transforms, unchanged originals, configuration round trip and stale cache cleanup');
+}

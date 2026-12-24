@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CTX / Vericut Transfer Setup Generator V4</title>
+<style>
+:root{--bg:#0f172a;--panel:#ffffff;--muted:#64748b;--line:#d7dde7;--ok:#16a34a;--warn:#f97316;--bad:#dc2626;--ms:#43a047;--cs:#ff9800;--part:#1976d2;--cut:#ef4444;--grip:#4dd0e1;--raw:#9ca3af;--dark:#263238;}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:#eef2f7;color:#0f172a;overflow:hidden}.app{height:100vh;display:grid;grid-template-columns:360px minmax(560px,1fr) 500px;gap:0}.side,.code{background:var(--panel);overflow:auto;border-right:1px solid var(--line)}.code{border-right:0;border-left:1px solid var(--line)}.side{padding:16px}.canvasWrap{display:flex;flex-direction:column;min-width:0}.topbar{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}.title{font-size:18px;font-weight:800}.subtitle{font-size:12px;color:var(--muted)}.canvasBox{position:relative;flex:1;background:#f8fafc}canvas{width:100%;height:100%;display:block}h2{margin:0 0 12px;font-size:22px}h3{margin:16px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#334155}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{margin-bottom:8px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#334155;margin-bottom:4px}.field small{color:#94a3b8}input,select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:14px}input:focus,select:focus{outline:2px solid #bae6fd;border-color:#38bdf8}.card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0}.metric{display:grid;grid-template-columns:1.2fr .8fr;gap:8px;font-size:13px;margin:4px 0}.metric b{text-align:right}.pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700}.ok{background:#dcfce7;color:#166534}.warn{background:#ffedd5;color:#9a3412}.bad{background:#fee2e2;color:#991b1b}.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:#334155}.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.code{padding:16px}textarea{width:100%;height:calc(100vh - 155px);resize:none;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:Consolas,Monaco,monospace;font-size:13px;line-height:1.35;background:#0b1020;color:#e5e7eb}.buttons{display:flex;gap:8px;margin:10px 0 12px}button{border:0;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer;background:#0f172a;color:#fff}button.secondary{background:#e2e8f0;color:#0f172a}.note{font-size:12px;color:#64748b;line-height:1.4}.warnList{display:flex;flex-direction:column;gap:6px}.warnItem{padding:8px;border-radius:8px;font-size:13px;border:1px solid}.warnItem.ok{border-color:#86efac}.warnItem.warn{border-color:#fdba74}.warnItem.bad{border-color:#fca5a5}@media(max-width:1200px){.app{grid-template-columns:320px 1fr 420px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h2>Parameters</h2>
+    <div class="card"><b>Load Siemens setup file</b><div class="field" style="margin-top:8px"><input id="ncImport" type="file" accept=".mpf,.spf,.nc,.txt"></div><div id="importStatus" class="note">Reads I_R8[...] assignments and fills this prototype automatically. TopSolid Tools Manager reads the selected NC job folder directly.</div></div>
+    <div class="field"><label>Formula family</label><select id="mode"><option value="ctx">CTX production style: I_R8[20] / I_R8[21]</option><option value="classic">Classic transfer: I_R8[13] / ZMW direct</option></select></div>
+
+    <h3>BP / Main spindle</h3>
+    <div class="grid2">
+      <div class="field"><label>I_R8[01] <small>Pressure BP</small></label><input id="bpPressure" type="number" step="0.001" value="20"></div>
+      <div class="field"><label>I_R8[05] <small>LG mors BP</small></label><input id="bpJaw" type="number" step="0.001" value="42.9"></div>
+      <div class="field"><label>BP base A</label><input id="bpBaseA" type="number" step="0.001" value="110.8"></div>
+      <div class="field"><label>BP base B</label><input id="bpBaseB" type="number" step="0.001" value="41.5"></div>
+      <div class="field"><label>I_R8[06] <small>Retrait / alésage BP</small></label><input id="bpRetract" type="number" step="0.001" value="3"></div>
+      <div class="field"><label>Bar Ø <small>visual/check</small></label><input id="barDia" type="number" step="0.001" value="130"></div>
+    </div>
+
+    <h3>CB / Counter spindle</h3>
+    <div class="grid2">
+      <div class="field"><label>I_R8[03] <small>Pressure CB</small></label><input id="cbPressure" type="number" step="0.001" value="7"></div>
+      <div class="field"><label>I_R8[07] <small>LG pince CB</small></label><input id="cbCollet" type="number" step="0.001" value="14.5"></div>
+      <div class="field"><label>CB base A</label><input id="cbBaseA" type="number" step="0.001" value="49.5"></div>
+      <div class="field"><label>CB base B</label><input id="cbBaseB" type="number" step="0.001" value="114"></div>
+      <div class="field"><label>I_R8[18] <small>Origine CB adjust</small></label><input id="cbAdjust" type="number" step="0.001" value="0"></div>
+      <div class="field"><label>Machine gap <small>visual</small></label><input id="machineGap" type="number" step="0.001" value="1140"></div>
+    </div>
+
+    <h3>Part / Transfer</h3>
+    <div class="grid2">
+      <div class="field"><label>I_R8[08] <small>Brut / sortie pièce</small></label><input id="raw" type="number" step="0.001" value="22"></div>
+      <div class="field"><label>I_R8[09] <small>Blanchiment face ref</small></label><input id="face" type="number" step="0.001" value="-3"></div>
+      <div class="field"><label>I_R8[11] <small>LG pièce finie</small></label><input id="finished" type="number" step="0.001" value="16.5"></div>
+      <div class="field"><label>I_R8[14] <small>Prise transfert</small></label><input id="transfer" type="number" step="0.001" value="-14.5"></div>
+      <div class="field"><label>Cut width <small>visual / classic I_R8[10]</small></label><input id="cut" type="number" step="0.001" value="3"></div>
+      <div class="field"><label>Rear stock <small>classic I_R8[12]</small></label><input id="rear" type="number" step="0.001" value="0.5"></div>
+    </div>
+
+    <div class="card"><b>Presets from PDF</b><div class="buttons"><button class="secondary" onclick="presetMorsDurs()">BP Schunk + mors durs</button><button class="secondary" onclick="presetPince()">Mandrin pince</button></div><div class="note">Presets only change mechanical lengths. Check your real setup before posting to machine.</div></div>
+
+    <h3>Validation</h3>
+    <div id="warnings" class="warnList"></div>
+
+    <h3>Legend</h3>
+    <div class="legend">
+      <div><span class="sw" style="background:var(--ms)"></span>MS / BP</div><div><span class="sw" style="background:var(--cs)"></span>CS / CB</div>
+      <div><span class="sw" style="background:var(--part)"></span>Part</div><div><span class="sw" style="background:var(--cut)"></span>Cut zone</div>
+      <div><span class="sw" style="background:var(--grip)"></span>CB grip</div><div><span class="sw" style="background:var(--raw)"></span>Raw / stock</div>
+    </div>
+  </aside>
+
+  <main class="canvasWrap">
+    <div class="topbar"><div><div class="title">CTX Transfer Geometry — scaled like a real plan</div><div class="subtitle">Diameter-aware view · better section thickness · compressed machine gap</div></div><div id="status" class="pill ok">OK</div></div>
+    <div class="canvasBox"><canvas id="canvas"></canvas></div>
+  </main>
+
+  <aside class="code">
+    <h2>Generated Siemens Code</h2>
+    <div class="buttons"><button onclick="copyCode()">Copy code</button><button class="secondary" onclick="downloadMPF()">Download .MPF</button></div>
+    <textarea id="output" spellcheck="false"></textarea>
+  </aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id); const canvas=$('canvas'), ctx=canvas.getContext('2d'), out=$('output');
+const ids=['mode','bpPressure','bpJaw','bpBaseA','bpBaseB','bpRetract','barDia','cbPressure','cbCollet','cbBaseA','cbBaseB','cbAdjust','machineGap','raw','face','finished','transfer','cut','rear'];
+ids.forEach(id=>$(id).addEventListener('input',generate)); window.addEventListener('resize',resize); function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:0} function fmt(v){return (Math.round(v*10000)/10000).toString()}
+function evalR8(expr,vals){let x=(expr||'').trim().replaceAll(',','.');const refs=[...x.matchAll(/I_R8\[(\d+)\]/gi)];for(const m of refs){const k=Number(m[1]);if(!Number.isFinite(vals[k]))return null;x=x.replaceAll(m[0],String(vals[k]))}if(!/^[0-9eE.+\-*/()\s]+$/.test(x))return null;try{const v=Function('\"use strict\";return ('+x+')')();return Number.isFinite(Number(v))?Number(v):null}catch{return null}}
+function setv(id,v){if(Number.isFinite(v))$(id).value=String(Math.round(v*10000)/10000)}
+function importSiemensText(txt,name='NC file'){const raw={},vals={};for(const line0 of txt.split(/\r?\n/)){const line=line0.split(';')[0];const m=line.match(/^\s*(?:N\d+\s+|NN\d+:\s*)?I_R8\[(\d+)\]\s*=\s*(.+?)\s*$/i);if(m)raw[Number(m[1])]=m[2].trim()}for(let pass=0;pass<30;pass++){let changed=false;for(const k of Object.keys(raw).map(Number).sort((a,b)=>a-b)){if(Number.isFinite(vals[k]))continue;const v=evalR8(raw[k],vals);if(Number.isFinite(v)){vals[k]=v;changed=true}}if(!changed)break}const ctx=Object.hasOwn(raw,20)||Object.hasOwn(raw,21)||/ZMW_1\s*=\s*I_R8\[20\]/i.test(txt);$('mode').value=ctx?'ctx':'classic';if(ctx){setv('bpPressure',vals[1]);setv('bpJaw',vals[5]);if(Number.isFinite(vals[2])){setv('bpBaseA',vals[2]-(vals[5]||0));setv('bpBaseB',0)}setv('cbPressure',vals[3]);setv('cbCollet',vals[7]);if(Number.isFinite(vals[4])){setv('cbBaseA',vals[4]-(vals[7]||0));setv('cbBaseB',0)}setv('bpRetract',vals[6]);setv('raw',vals[8]);setv('face',vals[9]);setv('finished',vals[11]);setv('transfer',vals[14]);setv('cbAdjust',vals[18])}else{setv('bpPressure',vals[1]);if(Number.isFinite(vals[2])){setv('bpBaseA',vals[2]);setv('bpBaseB',0);setv('bpJaw',0)}setv('cbPressure',vals[3]);if(Number.isFinite(vals[4])){setv('cbBaseA',vals[4]);setv('cbBaseB',0);setv('cbCollet',0)}setv('barDia',vals[6]);setv('raw',vals[19]);setv('finished',vals[9]);setv('cut',vals[10]);setv('rear',vals[12]);setv('transfer',vals[14]);setv('cbAdjust',vals[18])}generate();$('importStatus').textContent=`${name}: ${Object.keys(vals).length}/${Object.keys(raw).length} I_R8 values resolved · ${ctx?'CTX production':'classic / partial'} mode`}
+$('ncImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{importSiemensText(await f.text(),f.name)}catch(err){$('importStatus').textContent='Import failed: '+err.message}})
+
+function data(){const d={mode:$('mode').value,bpP:num('bpPressure'),bpJaw:num('bpJaw'),bpA:num('bpBaseA'),bpB:num('bpBaseB'),bpRetr:num('bpRetract'),bar:num('barDia'),cbP:num('cbPressure'),cbCol:num('cbCollet'),cbA:num('cbBaseA'),cbB:num('cbBaseB'),cbAdj:num('cbAdjust'),gap:num('machineGap'),raw:num('raw'),face:num('face'),finished:num('finished'),transfer:num('transfer'),cut:num('cut'),rear:num('rear')};d.bpSys=d.bpA+d.bpB+d.bpJaw;d.cbSys=d.cbA+d.cbB+d.cbCol;d.grip=Math.abs(d.transfer);d.freeNose=d.finished+d.transfer;d.zmw1_ctx=d.bpSys-d.bpRetr+d.raw+d.face;d.zmw3_ctx=d.cbSys-d.cbCol+d.finished+d.cbAdj;d.classicSafety=d.raw-d.finished-d.cut-d.rear;d.zmw1_classic=d.bpSys+d.classicSafety+d.cut+d.rear+d.finished;d.zmw3_classic=d.cbSys+d.finished+d.transfer+d.cbAdj;return d}
+function resize(){canvas.width=canvas.offsetWidth*devicePixelRatio;canvas.height=canvas.offsetHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);generate()}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)} function text(t,x,y,size=13,align='center',color='#111'){ctx.fillStyle=color;ctx.font=`${size}px Arial`;ctx.textAlign=align;ctx.fillText(t,x,y)}
+function dim(x1,y,x2,label){ctx.strokeStyle='#0f172a';ctx.fillStyle='#0f172a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x1+7,y-4);ctx.lineTo(x1+7,y+4);ctx.fill();ctx.beginPath();ctx.moveTo(x2,y);ctx.lineTo(x2-7,y-4);ctx.lineTo(x2-7,y+4);ctx.fill();text(label,(x1+x2)/2,y-7,12)}
+
+function draw(d){
+    const w=canvas.offsetWidth,h=canvas.offsetHeight;
+    ctx.clearRect(0,0,w,h);
+
+    // PLAN-LIKE SCALING SYSTEM
+    // X axis = local transfer geometry with compressed machine gap.
+    // Y axis = bar diameter shown much more faithfully, so Ø130 no longer looks like a thin rod.
+    const padX=Math.max(36,Math.min(90,w*0.055));
+    const usableW=w-padX*2;
+    const top=Math.max(72,h*0.10);
+    const rowGap=Math.max(230,h*0.36);
+    const row1=Math.max(250,Math.min(h*0.40,top+185));
+    const row2=Math.min(h-180,row1+rowGap);
+    const axisLen=usableW;
+    const axisX=padX;
+
+    const msW=Math.max(105,Math.min(180,usableW*0.16));
+    const csW=msW;
+    const jaw=Math.max(14,Math.min(22,msW*0.13));
+    const chuckH=Math.max(130,Math.min(188,h*0.22));
+
+    const localMm=Math.max(1,d.cut+d.finished+Math.max(d.grip,1)+Math.max(d.raw,1)*0.35+8);
+    const leftFixed=msW+jaw;
+    const rightFixed=csW+jaw;
+    const compressedGapPx=Math.max(85,Math.min(220,usableW*0.17));
+    const availableForLocal=usableW-leftFixed-rightFixed-compressedGapPx-60;
+    const scaleX=Math.max(3.4,Math.min(18,availableForLocal/localMm));
+
+    // Vertical scale is driven by bar diameter so a Ø130 part reads like a real plan.
+    // We intentionally decouple Y from X to keep the whole drawing readable.
+    const maxBarH=Math.max(56,Math.min(112,chuckH*0.78));
+    const diaScale=maxBarH/Math.max(d.bar,1);
+    const partH=Math.max(18,Math.min(maxBarH,d.bar*diaScale));
+    const rawH=Math.max(14,partH*0.62);
+    const cutH=Math.max(partH+14,partH*1.18);
+
+    const cutW=Math.max(10,d.cut*scaleX);
+    const partW=Math.max(34,d.finished*scaleX);
+    const gripW=Math.max(10,d.grip*scaleX);
+    const rawW=Math.max(10,Math.abs(d.raw)*scaleX*.35);
+    const freeW=Math.max(0,(d.finished-d.grip)*scaleX);
+
+    const msX=axisX;
+    const jawX=msX+msW-jaw;
+    const cutX=msX+msW;
+    const partX=cutX+cutW;
+    const partEnd=partX+partW;
+    const rawEnd=partEnd+rawW;
+    const csX=Math.min(axisX+usableW-csW, rawEnd+compressedGapPx);
+    const finalEnd=csX;
+    const finalStart=finalEnd-partW;
+
+    function axis(y){ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(axisX,y);ctx.lineTo(axisX+axisLen,y);ctx.stroke()}
+    function module(x,y,wid,hei,color,label){
+        // chuck body
+        ctx.fillStyle=color;ctx.fillRect(x,y-hei/2,wid,hei);
+        // front ring / nose
+        ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(x+wid-jaw,y-hei/2-10,jaw,hei+20);
+        // subtle end plate
+        ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(x+8,y-hei/2,10,hei);
+        text(label,x+wid/2,y+10,Math.max(22,hei*.22),'center','#fff')
+    }
+    function jawRect(x,y,hei){rect(x,y-hei/2,jaw,hei,'#263238')}
+    function dashed(x1,y,x2){ctx.setLineDash([9,7]);ctx.strokeStyle='#64748b';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();ctx.setLineDash([])}
+    function cutLine(x,y){ctx.strokeStyle='#dc2626';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-chuckH*.78);ctx.lineTo(x,y+chuckH*.78);ctx.stroke()}
+    function dimSafe(x1,y,x2,label){ if(Math.abs(x2-x1)<14){x2=x1+(x2>=x1?14:-14)} dim(x1,y,x2,label) }
+    function vDim(x,y1,y2,label){
+        ctx.strokeStyle='#0f172a';ctx.fillStyle='#0f172a';ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x-4,y1+7);ctx.lineTo(x+4,y1+7);ctx.fill();
+        ctx.beginPath();ctx.moveTo(x,y2);ctx.lineTo(x-4,y2-7);ctx.lineTo(x+4,y2-7);ctx.fill();
+        ctx.save();ctx.translate(x-10,(y1+y2)/2);ctx.rotate(-Math.PI/2);text(label,0,0,12,'center','#0f172a');ctx.restore();
+    }
+    function centerMark(x,y,r=4){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#334155';ctx.stroke()}
+
+    axis(row1); axis(row2);
+
+    // Info strip
+    ctx.fillStyle='rgba(255,255,255,.90)';ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(axisX,18,Math.min(620,usableW),54,12);ctx.fill();ctx.stroke();
+    text('Plan-like canvas: X = transfer geometry scale · Y = Ø bar / thickness scale · machine gap compressed',axisX+16,41,13,'left','#334155');
+    text('Bar diameter shown as Ø'+fmt(d.bar),axisX+16,60,12,'left','#64748b');
+
+    // Row 1: before transfer
+    text('1  BEFORE TRANSFER — MS holds blank, CS grips finished side before cut-off',axisX,row1-chuckH/2-40,13,'left','#334155');
+    module(msX,row1,msW,chuckH,'#43a047','MS');
+    jawRect(jawX,row1,chuckH+24);
+
+    // local geometry: cut -> finished part -> raw/extra, with grip overlay on part near CS side
+    rect(cutX,row1-cutH/2,cutW,cutH,'#ef4444');
+    rect(partX,row1-partH/2,partW,partH,'#1976d2');
+    rect(partEnd,row1-rawH/2,rawW,rawH,'#9ca3af');
+    rect(partEnd-gripW,row1-partH/2,gripW,partH,'#4dd0e1');
+    cutLine(cutX+cutW/2,row1);
+    centerMark(cutX+cutW/2,row1);
+
+    dashed(rawEnd,row1,csX,row1);
+    module(csX,row1,csW,chuckH,'#ff9800','CS');
+    jawRect(csX,row1,chuckH+24);
+
+    dimSafe(cutX,row1-chuckH/2-22,cutX+cutW,fmt(d.cut)+' cut');
+    dimSafe(partX,row1-chuckH/2-52,partEnd,fmt(d.finished)+' finished');
+    dimSafe(partEnd-gripW,row1+chuckH/2+30,partEnd,fmt(d.grip)+' grip');
+    dimSafe(cutX,row1+chuckH/2+60,rawEnd,fmt(d.raw)+' brut / sortie');
+    dimSafe(rawEnd,row1+chuckH/2+92,csX,fmt(d.gap)+' machine gap compressed');
+    vDim(partX-26,row1-partH/2,row1+partH/2,'Ø'+fmt(d.bar));
+
+    // Row 2: after cut / final CB hold
+    text('2  AFTER CUT — finished part fully transferred in counter-spindle',axisX,row2-chuckH/2-40,13,'left','#334155');
+    module(msX,row2,msW,chuckH*.82,'#43a047','MS');
+    jawRect(jawX,row2,chuckH*.82+20);
+    rect(cutX,row2-cutH*.78/2,cutW,cutH*.78,'#ef4444');
+    cutLine(cutX+cutW/2,row2);
+
+    dashed(cutX+cutW,row2,finalStart-18,row2);
+    rect(finalStart,row2-partH/2,partW,partH,'#1976d2');
+    rect(finalEnd-gripW,row2-partH/2,gripW,partH,'#4dd0e1');
+    module(csX,row2,csW,chuckH,'#ff9800','CS');
+    jawRect(csX,row2,chuckH+24);
+
+    dimSafe(finalStart,row2-chuckH/2-22,finalEnd,fmt(d.finished)+' part');
+    if(freeW>6) dimSafe(finalStart,row2+chuckH/2+34,finalEnd-gripW,fmt(d.freeNose)+' free nose');
+    dimSafe(finalEnd-gripW,row2+chuckH/2+64,finalEnd,fmt(d.grip)+' grip in CS');
+    vDim(finalStart-26,row2-partH/2,row2+partH/2,'Ø'+fmt(d.bar));
+
+    // Results card
+    const boxW=Math.min(400,Math.max(300,usableW*.34));
+    const boxX=Math.max(axisX,Math.min(w-boxW-24,axisX+usableW-boxW));
+    const boxY=Math.max(18,row1-chuckH/2-132);
+    ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(boxX,boxY,boxW,168,12);ctx.fill();ctx.stroke();
+    text('Calculated values',boxX+16,boxY+26,14,'left','#0f172a');
+    text('BP system I_R8[02] = '+fmt(d.bpSys),boxX+16,boxY+54,13,'left','#334155');
+    text('CB system I_R8[04] = '+fmt(d.cbSys),boxX+16,boxY+78,13,'left','#334155');
+    text('Grip = ABS(I_R8[14]) = '+fmt(d.grip)+'  ·  Free nose = '+fmt(d.freeNose),boxX+16,boxY+102,13,'left','#334155');
+    text('ZMW_1 = '+fmt(d.mode==='ctx'?d.zmw1_ctx:d.zmw1_classic),boxX+16,boxY+126,13,'left','#334155');
+    text('ZMW_3 = '+fmt(d.mode==='ctx'?d.zmw3_ctx:d.zmw3_classic),boxX+16,boxY+150,13,'left','#334155');
+}
+function validate(d){const list=[];function add(cls,msg){list.push(`<div class="warnItem ${cls}">${msg}</div>`)} if(d.finished<=0)add('bad','Finished length must be positive.'); if(d.grip<=0)add('bad','Transfer grip is zero. I_R8[14] must create a real grip.'); if(d.grip>d.finished)add('bad','CB grip is longer than finished part. Impossible transfer.'); else if(d.grip>d.finished*.85)add('warn','CB grip is very long: almost the whole part is inside the counter spindle.'); if(d.freeNose<0)add('bad','Free nose after grip is negative: finished length + transfer position < 0.'); if(d.freeNose>=0&&d.freeNose<1)add('warn','Free nose after grip is extremely small.'); if(d.mode==='classic'&&d.classicSafety<0)add('bad','Classic safety is negative: raw < finished + cut + rear stock.'); if(d.mode==='classic'&&d.classicSafety>=0&&d.classicSafety<3)add('warn','Classic safety distance is very small.'); if(d.bpSys<=0||d.cbSys<=0)add('bad','System length is invalid. Check chuck/jaw lengths.'); if(!list.length)add('ok','Geometry looks coherent for the selected formula family.');$('warnings').innerHTML=list.join('');const bad=list.some(x=>x.includes('bad')), warn=list.some(x=>x.includes('warnItem warn'));$('status').className='pill '+(bad?'bad':warn?'warn':'ok');$('status').textContent=bad?'CHECK':warn?'WARNING':'OK'}
+function code(d){if(d.mode==='classic')return `;REGLAGE AUTO - CLASSIC TRANSFER\n\n;MACHINE\nI_R8[01]=${fmt(d.bpP)}           ;PRESSION BP\nI_R8[02]=${fmt(d.bpSys)}         ;LG SYSTEME SERRAGE BP\nI_R8[03]=${fmt(d.cbP)}           ;PRESSION CB\nI_R8[04]=${fmt(d.cbSys)}         ;LG SYSTEME SERRAGE CB\nI_R8[06]=${fmt(d.bar)}           ;DIAMETRE DE BARRE\n\n;PIECE / TRONCONNAGE\nI_R8[19]=${fmt(d.raw)}           ;LG BRUT / SORTIE\nI_R8[09]=${fmt(d.finished)}      ;LG PIECE FINIE\nI_R8[10]=${fmt(d.cut)}           ;LARGEUR COUPE\nI_R8[12]=${fmt(d.rear)}          ;SUREPAISSEUR AR\nI_R8[14]=${fmt(d.transfer)}      ;POSITION PRISE PIECE TRANSFERT\nI_R8[18]=${fmt(d.cbAdj)}         ;AJUSTEMENT ORIGINE CB\n\nSTOPRE\nI_R8[13]=I_R8[19]-I_R8[09]-I_R8[10]-I_R8[12] ;SECURITE\nI_R8[17]=-(I_R8[09]+I_R8[12])                   ;POSITION TRONCONNAGE\n\nSTOPRE\nZMW_1=I_R8[02]+I_R8[13]+I_R8[10]+I_R8[12]+I_R8[09]\nSTOPRE\nZMW_3=I_R8[04]+I_R8[09]+I_R8[14]+I_R8[18]\nSTOPRE\nM30`;
+return `;REGLAGE AUTO - CTX PRODUCTION STYLE\n\nI_R8[01]=${fmt(d.bpP)}           ;PRESSION BP\nI_R8[05]=${fmt(d.bpJaw)}         ;LG MORS BP\nI_R8[02]=${fmt(d.bpA)}+${fmt(d.bpB)}+I_R8[05]  ;LG SYSTEME SERRAGE BP\n\nI_R8[03]=${fmt(d.cbP)}           ;PRESSION CB\nI_R8[07]=${fmt(d.cbCol)}         ;LG PINCE CB\nI_R8[04]=${fmt(d.cbA)}+${fmt(d.cbB)}+I_R8[07]  ;LG SYSTEME SERRAGE CB\n\nI_R8[06]=${fmt(d.bpRetr)}        ;LG ALESAGE / RETRAIT MORS BP\nI_R8[08]=${fmt(d.raw)}           ;BRUT PIECE / SORTIE PIECE\nI_R8[09]=${fmt(d.face)}          ;BLANCHIMENT FACE DE REF\nSTOPRE\n\nI_R8[11]=${fmt(d.finished)}      ;LG PIECE FINIE\nI_R8[14]=${fmt(d.transfer)}      ;POSITION PRISE PIECE TRANSFERT\nI_R8[18]=${fmt(d.cbAdj)}         ;AJUSTEMENT ORIGINE CB\n\n;CALCULS MACHINE\nI_R8[20]=I_R8[02]-I_R8[06]+I_R8[08]+I_R8[09] ;ZMW_1\nI_R8[21]=I_R8[04]-I_R8[07]+I_R8[11]+I_R8[18] ;ZMW_3\n\n;LECTURE GEOMETRIE\n;BP_SYSTEM   = ${fmt(d.bpSys)}\n;CB_SYSTEM   = ${fmt(d.cbSys)}\n;CB_GRIP     = ABS(I_R8[14]) = ${fmt(d.grip)}\n;FREE_NOSE   = I_R8[11]+I_R8[14] = ${fmt(d.freeNose)}\n;ZMW_1_VALUE = ${fmt(d.zmw1_ctx)}\n;ZMW_3_VALUE = ${fmt(d.zmw3_ctx)}\n\nSTOPRE\n;I_R8[99]=I_R8[09]+I_R8[10]+I_R8[11]+I_R8[12] ;MACHINE VIRTUELLE / OPTIONAL\nCMW_1=0\nSTOPRE\nZMW_1=I_R8[20]\nSTOPRE\nZMW_3=I_R8[21]\nSTOPRE\nM30`}
+function generate(){const d=data();validate(d);draw(d);out.value=code(d)}
+function copyCode(){navigator.clipboard.writeText(out.value)} function downloadMPF(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='CTX_TRANSFER_SETUP.MPF';a.click();URL.revokeObjectURL(a.href)}
+function presetMorsDurs(){ $('bpBaseA').value=110.8;$('bpBaseB').value=41.5;$('bpJaw').value=42.9;generate()} function presetPince(){ $('bpBaseA').value=113;$('bpBaseB').value=87;$('bpJaw').value=10;$('cbBaseA').value=49.5;$('cbBaseB').value=114;generate()}
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.beginPath();this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
+resize();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+SPC Atelier 11.3.5 — diagnostic du plan uniquement
+Lire TopSolid : lecture normale, sans modèle 3D.
+Scan-Natif-Complet.cmd : diagnostic approfondi des éléments du plan, propriétés et annotations.
+Catalogue-Natif.cmd : inventaire des types natifs et des signatures API.
+Les valeurs manquantes restent non résolues; aucune mesure de la pièce 3D.
+Les tests PowerShell et la lecture réelle doivent être validés sur Windows.

@@ -1,0 +1,839 @@
+{
+  "active_cuts": null,
+  "assets": {},
+  "axes": [
+    {
+      "letter": "X",
+      "position": -46.0
+    },
+    {
+      "letter": "Y",
+      "position": -30.0
+    },
+    {
+      "letter": "Z",
+      "position": 8.0
+    }
+  ],
+  "axis_configs": [
+    {
+      "home": 0.0,
+      "kind": "linear",
+      "letter": "X",
+      "max": 300.0,
+      "min": -300.0,
+      "physical_per_program": 1.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "home": 0.0,
+      "kind": "linear",
+      "letter": "Y",
+      "max": 300.0,
+      "min": -300.0,
+      "physical_per_program": 1.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "home": 0.0,
+      "kind": "linear",
+      "letter": "Z",
+      "max": 300.0,
+      "min": -300.0,
+      "physical_per_program": 1.0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "controller_setup": {
+    "channels": [
+      {
+        "axes": [
+          {
+            "max": 300,
+            "min": -300,
+            "name": "X",
+            "position": -46,
+            "rotary": false,
+            "target": "X"
+          },
+          {
+            "max": 300,
+            "min": -300,
+            "name": "Y",
+            "position": -30,
+            "rotary": false,
+            "target": "Y"
+          },
+          {
+            "max": 300,
+            "min": -300,
+            "name": "Z",
+            "position": 8,
+            "rotary": false,
+            "target": "Z"
+          }
+        ],
+        "id": 1,
+        "offsets": {},
+        "source": "; BLANK 80 X 60, TOP Z0, BOTTOM Z-20\n; T1 D12 FLAT END MILL\nG21 G17 G90 G94\nT1\nS3000 M3\n; FACE TO Z-8\nG0 X-46 Y-30 Z8\nG1 Z-8 F600\nG1 X46 F2400\nG1 Y-20 F2400\nG1 X-46 F2400\nG1 Y-10 F2400\nG1 X46 F2400\nG1 Y0 F2400\nG1 X-46 F2400\nG1 Y10 F2400\nG1 X46 F2400\nG1 Y20 F2400\nG1 X-46 F2400\nG1 Y30 F2400\nG1 X46 F2400\n; HELICAL CENTRE HOLE D20, PITCH 2, THROUGH Z-20\nG0 Z8\nG0 X4 Y0\nG1 Z-8 F600\nG3 X4 Y0 Z-10 I-4 J0 F1200\nG3 X4 Y0 Z-12 I-4 J0 F1200\nG3 X4 Y0 Z-14 I-4 J0 F1200\nG3 X4 Y0 Z-16 I-4 J0 F1200\nG3 X4 Y0 Z-18 I-4 J0 F1200\nG3 X4 Y0 Z-20 I-4 J0 F1200\nG3 X4 Y0 Z-22 I-4 J0 F1200\n; CLEAN HOLE WALL\nG3 X4 Y0 I-4 J0\n; POCKET D44 AT Z-14\nG1 Z-14 F600\nG1 X8 Y0 F1800\nG3 X8 Y0 I-8 J0\nG1 X12 Y0 F1800\nG3 X12 Y0 I-12 J0\nG1 X16 Y0 F1800\nG3 X16 Y0 I-16 J0\n; TROCHOIDAL EXTENSION INTO REMAINING MATERIAL\nG1 X21 Y0 F1800\nG1 X21 Y0 F1800\nG3 X21 Y0 I-3 J0\nG1 X23 Y0 F1800\nG3 X23 Y0 I-3 J0\nG1 X25 Y0 F1800\nG3 X25 Y0 I-3 J0\nG1 X27 Y0 F1800\nG3 X27 Y0 I-3 J0\nG1 X29 Y0 F1800\nG3 X29 Y0 I-3 J0\nG0 Z8\nM5\nM30",
+        "tool_change": "direct",
+        "tools": [
+          {
+            "cut_length": 30,
+            "length": 0,
+            "radius": 6,
+            "slot": 1,
+            "tip": "tool-demo"
+          }
+        ]
+      }
+    ],
+    "continue_stops": false,
+    "files": {},
+    "macros": {},
+    "max_seconds": 120,
+    "schema": "vmill-controller/1"
+  },
+  "cuts": {
+    "tool-demo": {
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "point": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "fixed_mates": [],
+  "industrial": false,
+  "mate_points": [],
+  "mounts": [
+    {
+      "id": "base",
+      "parent": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "column",
+      "parent": "base",
+      "position": [
+        0.0,
+        85.0,
+        60.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "fixture",
+      "parent": "table",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "spindle",
+      "parent": "z-slide",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "table",
+      "parent": "base",
+      "position": [
+        0.0,
+        0.0,
+        -27.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "tool-demo",
+      "parent": "tool-mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "tool-mount",
+      "parent": "spindle",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "tool-tip",
+      "parent": "tool-mount",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "workpiece",
+      "parent": "fixture",
+      "position": [
+        0.0,
+        0.0,
+        27.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "x-slide",
+      "parent": "base",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "y-slide",
+      "parent": "x-slide",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "z-slide",
+      "parent": "y-slide",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "name": "Milling - material removal example",
+  "node_settings": {
+    "base": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          -40.0
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          160.0,
+          140.0,
+          12.0
+        ]
+      },
+      "color": "#687985",
+      "hidden": false,
+      "label": "Machine bed",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "column": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          100.0,
+          24.0,
+          140.0
+        ]
+      },
+      "color": "#9cabb4",
+      "hidden": false,
+      "label": "Column",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "fixture": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 8,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "color": null,
+      "hidden": false,
+      "label": "fixture",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "spindle": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          47.5
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "cylinder",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          28.0,
+          28.0,
+          35.0
+        ]
+      },
+      "color": "#7e919d",
+      "hidden": false,
+      "label": "Spindle",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "table": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          125.0,
+          95.0,
+          10.0
+        ]
+      },
+      "color": "#a4afb6",
+      "hidden": false,
+      "label": "Table",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "tool-demo": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "cylinder",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          12.0,
+          12.0,
+          30.0
+        ]
+      },
+      "color": "#c6ad58",
+      "hidden": false,
+      "label": "D12 flat end mill",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "tool-mount": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 8,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "color": null,
+      "hidden": false,
+      "label": "tool-mount",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "tool-tip": {
+      "body": null,
+      "color": null,
+      "hidden": true,
+      "label": "tool-tip",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "workpiece": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "constraints": [],
+        "count": 32,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          80.0,
+          60.0,
+          20.0
+        ]
+      },
+      "color": "#cbd2d7",
+      "hidden": false,
+      "label": "Workpiece",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "x-slide": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 8,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "color": null,
+      "hidden": false,
+      "label": "x-slide",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "y-slide": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 8,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "color": null,
+      "hidden": false,
+      "label": "y-slide",
+      "locked": false,
+      "pocket_offset": null
+    },
+    "z-slide": {
+      "body": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraints": [],
+        "count": 8,
+        "kind": "box",
+        "layout": {
+          "axial": 20.0,
+          "body_depth": 30.0,
+          "body_radius": 65.0,
+          "orientation": "axial",
+          "phase_deg": 0.0,
+          "pocket_cut": true,
+          "pocket_depth": 70.0,
+          "pocket_diameter": 30.0,
+          "radial_axial": 0.0,
+          "radial_radius": null,
+          "radius": 53.0,
+          "station_overrides": {},
+          "station_width": 24.0
+        },
+        "pocket_origin": null,
+        "profile": [],
+        "rotation_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "color": null,
+      "hidden": false,
+      "label": "z-slide",
+      "locked": false,
+      "pocket_offset": null
+    }
+  },
+  "profile": "mill-demo",
+  "schema": 7,
+  "stock_example": {
+    "cell": 0.25,
+    "center": [
+      0,
+      0,
+      -10
+    ],
+    "size": [
+      80,
+      60,
+      20
+    ]
+  },
+  "turret_active": 0,
+  "turret_count": 0,
+  "turret_layout": {
+    "axial": 20.0,
+    "body_depth": 30.0,
+    "body_radius": 65.0,
+    "orientation": "axial",
+    "phase_deg": 0.0,
+    "pocket_cut": true,
+    "pocket_depth": 70.0,
+    "pocket_diameter": 30.0,
+    "radial_axial": 0.0,
+    "radial_radius": null,
+    "radius": 53.0,
+    "station_overrides": {},
+    "station_width": 24.0
+  },
+  "turret_position": null
+}

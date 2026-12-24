@@ -1,0 +1,14 @@
+TopSolid Tools Manager / SPC Atelier
+
+Run-Tools-Manager.cmd : application complète.
+Run-SPC-Atelier.cmd : contrôle des cotes seul.
+
+Conserver DrawingCore, TopSolid_Tools_Manager et SPC_Atelier ensemble.
+Les deux applications utilisent le même lecteur de plan et convertisseur.
+Aucun add-in requis. Le standalone utilise Python avec Tkinter.
+
+Ouvrir le plan dans TopSolid et terminer la commande active, puis Lire le plan.
+Le DXF complémentaire est exporté automatiquement si nécessaire. Aucun PDF automatique.
+Les valeurs récupérées restent identifiées dans la grille et à vérifier sur le plan.
+
+Diagnostics/ contient les commandes de test et l'historique technique.

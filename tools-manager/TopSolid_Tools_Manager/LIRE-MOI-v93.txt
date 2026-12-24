@@ -1,0 +1,10 @@
+v9.19.93 — TOOL SHEET DEFAULTS TEST
+- Shared family-specific defaults for Gamme Config and HTML/PDF publication: mounted station + tool + cutting point detail, or two half-width views; rotary tools with points also get a side view and native stickout caption when present.
+- Default technical edges on new tool sheets. Explicit Afficher includes ghost outlines; automatic excludes ghost components; Masquer hides edges. Studio GPU verification pending.
+- Detail camera chooses a source-bounds-based exterior-facing direction and a more conservative zoom. Not a guaranteed unobstructed view.
+- All native tools are selected for publication by default; prepared Excel page images include all tool and phase templates, including unvisited pages. Legacy Excel source mappings unchanged.
+- Saved custom pages are not overwritten. Modèle par défaut resets only the current tool/holder page after confirmation.
+- No changes to native mounting or colors. P1/P2 focus is not inferred. Missing stickout is not invented.
+Validation: 12 JavaScript suites passed, JavaScript syntax checked, actual B500 DOM/browser test 17 tools, 17 selected for publication, 18 cache hits, zero conversions, no OCCT worker or page errors. File navigation blocked in test environment; HTML tested via set_content. Technical fallback used (no WebGL). Live TopSolid, full Excel/PDF export and GPU edges remain pending. Exact CAD annotation/portable CadQuery and nested STEP colors remain unresolved.
+
+Extraire dans un nouveau dossier. Conserver v92. Lancer Tools Manager comme avant. Pour le test autonome, ouvrir Gamme-Config.html sans installation.

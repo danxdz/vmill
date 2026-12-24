@@ -1,0 +1,122 @@
+﻿{
+  "master": [
+    {
+      "position": "T1-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3876fe1fa89a57b3&7_1\nIdentifiantPdmToutesVersions             = 19_a6bd5ab53c1998e8&7_1\nSortieQueueOutil                         = 35,003mm\nPot                                      = T1 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T7",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_b8d82bd7b9264667&7_1\nIdentifiantPdmToutesVersions             = 19_92979bf2b645c813&7_1\nSortieQueueOutil                         = 70,222349mm\nPot                                      = T7\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T12",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_6715f8743f4ddbb8&7_1\nIdentifiantPdmToutesVersions             = 19_b4f53eec609e5af8&7_1\nSortieQueueOutil                         = 48,226101mm\nPot                                      = T12\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T17",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3f74cf605090a06e&7_1\nIdentifiantPdmToutesVersions             = 19_5d40da1df0fefa13&7_1\nSortieQueueOutil                         = 48,5943mm\nPot                                      = T17\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T2-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_d77b2f08bec25463&7_1\nIdentifiantPdmToutesVersions             = 19_a5500e02dfddec80&7_1\nSortieQueueOutil                         = 40,999721mm\nPot                                      = T2 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T10",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_aff71d564c1d190b&7_1\nIdentifiantPdmToutesVersions             = 19_f20f34ac26eaafbc&7_1\nSortieQueueOutil                         = 38,077228mm\nPot                                      = T10\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T6",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_e26a7822152e25f3&7_1\nIdentifiantPdmToutesVersions             = 19_aab5c15f29a0677b&7_1\nSortieQueueOutil                         = 31,7mm\nPot                                      = T6\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T13",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_e4616d056cd81ace&7_1\nIdentifiantPdmToutesVersions             = 19_aefab72537713bf4&7_1\nSortieQueueOutil                         = 22mm\nPot                                      = T13\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T15",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_f88c4f26d78ab91a&7_1\nIdentifiantPdmToutesVersions             = 19_52d716e70ef31172&7_1\nSortieQueueOutil                         = 18mm\nPot                                      = T15\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T5",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_9bc73f5029f15abc&7_1\nIdentifiantPdmToutesVersions             = 19_f5b928dc28db7e0d&7_1\nSortieQueueOutil                         = 37mm\nPot                                      = T5\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T9",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3420043e7cf1b4b1&7_1\nIdentifiantPdmToutesVersions             = 19_45f2fd1708946369&7_1\nSortieQueueOutil                         = 19,6mm\nPot                                      = T9\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T14",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_542da5315b406a4e&7_1\nIdentifiantPdmToutesVersions             = 19_f705e6fb2be04360&7_1\nSortieQueueOutil                         = 20mm\nPot                                      = T14\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T1-P2",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3876fe1fa89a57b3&7_1\nIdentifiantPdmToutesVersions             = 19_a6bd5ab53c1998e8&7_1\nSortieQueueOutil                         = 35,003mm\nPot                                      = T1 - P2\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T11",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_aff71d564c1d190b&7_1\nIdentifiantPdmToutesVersions             = 19_f20f34ac26eaafbc&7_1\nSortieQueueOutil                         = 38,077228mm\nPot                                      = T11\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T2-P2",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_d77b2f08bec25463&7_1\nIdentifiantPdmToutesVersions             = 19_a5500e02dfddec80&7_1\nSortieQueueOutil                         = 40,999721mm\nPot                                      = T2 - P2\nElementMontageOutil                      = Tourelle"
+    }
+  ],
+  "target": [
+    {
+      "position": "T1-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3876fe1fa89a57b3&7_1\nIdentifiantPdmToutesVersions             = 19_a6bd5ab53c1998e8&7_1\nSortieQueueOutil                         = 35,003mm\nPot                                      = T1 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T7",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_19c4e4dbe44b4336&7_1\nIdentifiantPdmToutesVersions             = 19_1ba5b3a97ca26125&7_1\nSortieQueueOutil                         = 68,222349mm\nPot                                      = T7\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T3-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_703093c569c7834f&7_1\nIdentifiantPdmToutesVersions             = 19_abe702b0e2b8b061&7_1\nSortieQueueOutil                         = 72,712343mm\nPot                                      = T3 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T12",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_6715f8743f4ddbb8&7_1\nIdentifiantPdmToutesVersions             = 19_b4f53eec609e5af8&7_1\nSortieQueueOutil                         = 48,226101mm\nPot                                      = T12\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T2-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_d77b2f08bec25463&7_1\nIdentifiantPdmToutesVersions             = 19_a5500e02dfddec80&7_1\nSortieQueueOutil                         = 40,999721mm\nPot                                      = T2 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T10",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_aff71d564c1d190b&7_1\nIdentifiantPdmToutesVersions             = 19_f20f34ac26eaafbc&7_1\nSortieQueueOutil                         = 30,077228mm\nPot                                      = T10\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T4-P1",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_83359d21932cd3a2&7_1\nIdentifiantPdmToutesVersions             = 19_a8ede2d1293e0e42&7_1\nSortieQueueOutil                         = 66,924463mm\nPot                                      = T4 - P1\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T18",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_4a538f6f181297e2&7_1\nIdentifiantPdmToutesVersions             = 19_e535add254002746&7_1\nSortieQueueOutil                         = 47,985633mm\nPot                                      = T18\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T9",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_055d46a3f2789919&7_1\nIdentifiantPdmToutesVersions             = 19_bafd0c73bde32056&7_1\nSortieQueueOutil                         = 33mm\nPot                                      = T9\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T14",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3420043e7cf1b4b1&7_1\nIdentifiantPdmToutesVersions             = 19_45f2fd1708946369&7_1\nSortieQueueOutil                         = 16,083538mm\nPot                                      = T14\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T15",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_39b9c07da62e0ed0&7_1\nIdentifiantPdmToutesVersions             = 19_96efe623aa289055&7_1\nSortieQueueOutil                         = 0mm\nPot                                      = T15\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T17",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_3f74cf605090a06e&7_1\nIdentifiantPdmToutesVersions             = 19_5d40da1df0fefa13&7_1\nSortieQueueOutil                         = 48,5943mm\nPot                                      = T17\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T1-P2",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_94cc2e154275a807&7_1\nIdentifiantPdmToutesVersions             = 19_fdda32497b2cf754&7_1\nSortieQueueOutil                         = 35,003mm\nPot                                      = T1 - P2\nElementMontageOutil                      = Tourelle"
+    },
+    {
+      "position": "T2-P2",
+      "camParameters": "IdentifiantPdmVersionPrécise             = 19_5fd258f914bbf655&7_1\nIdentifiantPdmToutesVersions             = 19_ec6a104b7ab65858&7_1\nSortieQueueOutil                         = 40,999721mm\nPot                                      = T2 - P2\nElementMontageOutil                      = Tourelle"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+export function aptPreview(report:any,options?:{file?:number;frame?:string;tool?:string;cursor?:number}):{frames:{key:string;label:string}[];tools:number[];events:any[];segments:{from:number[];to:number[];mode:string;index:number}[];markers:{point:number[];kind:string;index:number}[];unresolved:number};

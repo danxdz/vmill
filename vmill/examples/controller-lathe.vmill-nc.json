@@ -1,0 +1,32 @@
+{
+  "schema": "vmill-controller/1",
+  "channels": [
+    {
+      "id": 1,
+      "source": "G21 G90\nG1 X20 Z10 F600\nG1 X5 Z-10\nG1 X0 Z0\nM30",
+      "axes": [
+        {
+          "name": "X",
+          "target": "X",
+          "min": -100,
+          "max": 100,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Z",
+          "target": "Z",
+          "min": -100,
+          "max": 100,
+          "position": 0,
+          "rotary": false
+        }
+      ],
+      "tools": [],
+      "offsets": {}
+    }
+  ],
+  "files": {},
+  "macros": {},
+  "max_seconds": 60
+}

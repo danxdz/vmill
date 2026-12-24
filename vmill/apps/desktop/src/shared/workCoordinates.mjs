@@ -1,0 +1,4 @@
+export const workFrames=['G54','G55','G56','G57','G58','G59'];
+export function offsetByTarget(setup,label){const out={};const channel=setup?.channels?.[0];for(const a of channel?.axes??[])if(a.target)out[a.target]=channel.offsets?.[label]?.[a.name]??0;return out;}
+export function setWorkOffset(setup,label,target,value){if(!workFrames.includes(label)||!Number.isFinite(value)||Math.abs(value)>100000)throw Error('Invalid work offset');const next=structuredClone(setup),channel=next.channels[0],axis=channel.axes.find(a=>a.target===target);if(!axis)throw Error('Axis is not bound to the first controller channel');channel.offsets={...channel.offsets,[label]:{...channel.offsets?.[label],[axis.name]:value}};return next;}
+export function workPosition(machinePosition,offset){return machinePosition-offset;}

@@ -1,0 +1,36 @@
+{
+  "baseline": "TopSolid_Tools_Manager_9.19.100_CLEAN_TEST(1).zip",
+  "patches_in_order": [
+    "TopSolid_Drafting_Control_Offline_TEST(1).zip",
+    "TopSolid_Tools_Manager_9.19.100_Drafting_Control_Main_Patch(1).zip",
+    "TopSolid_Drafting_DLL_Discovery_Patch(1).zip",
+    "TopSolid_Tools_Manager_9.19.100_Auto_Iso_Patch(1).zip",
+    "TopSolid_9.19.100_Drafting_Selection_Patch.zip",
+    "TopSolid_9.19.100_Drafting_DocumentId_Fix.zip",
+    "TopSolid_9.19.100_Workshop_Control_Patch.zip",
+    "TopSolid_9.19.100_Native_Dimensions_Patch.zip",
+    "TopSolid_9.19.100_CSV_CAP_Fix.zip",
+    "TopSolid_9.19.100_Inspection_Editor_Patch.zip"
+  ],
+  "runtime_files_verified_unchanged": 1988,
+  "test_fixture_updates": [
+    "Tests/Test-CadRender.js: supply browser timers in VM",
+    "Tests/Test-SingleViewer.js: check removal of both progress elements"
+  ],
+  "validation": {
+    "javascript": "28/28",
+    "drafting_python": "33/33",
+    "native_audit_simulated_iso_confirmation": "6 records x 77 fields, zero warnings/errors",
+    "powershell_static": "typographic quote and BOM scan passed",
+    "windows_powershell": "not executed",
+    "live_topsolid": "not executed",
+    "native_spc": "not executed"
+  },
+  "previous_clean_sha256": "b61d57fd431c101a20fba5dd4369746317bb9ea5041a5e7b4cf28f5814bc5b2f",
+  "inspection_patch_sha256": "171cf0ad882475ff1919836b511c2758a89498a8564cf04b64a554ccef35ee5d",
+  "startup_fix": {
+    "source": "Modules/Drafting-Control-UI.ps1: escaped typographic apostrophe",
+    "launcher": "visible preflight and error log",
+    "runtime_files_verified_unchanged": 1988
+  }
+}

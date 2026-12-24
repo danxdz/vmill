@@ -1,0 +1,5 @@
+v9.19.68 TEST
+PASS: Existing Node GLB, mounting, B500 holder and cutting-role tests.
+PASS: Archive comparison confirms only documentation module, version, tests and release notes changed.
+PENDING: Windows PowerShell test fixtures, native exporter inventory and actual .glb generation.
+STL remains reference for tool rendering; machine and environment GLB saved if supported but not automatically rendered. Header validation is not full GLB validation.

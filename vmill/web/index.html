@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMill Studio v0.7 — Lathe</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="branding"><span class="mark">V<span class="markDot">·</span></span><div><b>VMill <span>Studio</span></b><small>MACHINE BUILDER <span class="dividerDot">/</span> LATHE v0.7</small></div></div>
+    <div class="projectChip"><span class="liveDot"></span><b>Slant-bed lathe</b><span>2-axis · X/Z</span></div>
+    <div class="headButtons"><button id="btnUndo" title="Undo last change (Ctrl+Z)">↶</button><button id="btnRedo" title="Redo change (Ctrl+Y)">↷</button><button id="btnModules" title="Available plugin capabilities">Modules</button><button id="btnResetMachine" title="Restore default machine" class="quiet">Reset</button><button id="btnOpen">Open</button><button id="btnSave" class="strong">Save project</button></div>
+  </header>
+  <aside class="sidebar">
+    <div class="panelHead"><div><small>01 / MACHINE</small><strong>Structure</strong></div><span>CTX-inspired</span></div>
+    <div class="panelIntro">Select a part to edit its mounting position and orientation.</div>
+    <div id="tree" class="tree"></div>
+    <div class="panelSeparator"></div>
+    <div class="jogTitle"><div><small>02 / MOTION</small><strong>Manual jog</strong></div><span>mm</span></div>
+    <div id="jog"></div>
+    <button id="btnHome" class="block quiet">⌂ &nbsp; Home both axes</button>
+    <div class="sideFooter"><div class="helperBullet"></div><p><b>Machine setup ≠ NC movement.</b> Part transforms are local mounting values; the jog controls only move the X/Z axes.</p></div>
+  </aside>
+  <main class="workspace">
+    <div class="viewerTop"><div class="viewerName"><strong id="viewerTitle">Machine workspace</strong><span>45° inclined bed · simplified turning center</span></div><div class="viewButtons"><button id="btnMountMode" title="Show handles to reposition the selected machine part">✥ Move</button><span class="buttonDivider"></span><button data-view="iso" class="active">3D</button><button data-view="front">Front</button><button data-view="top">Top</button><button data-view="side">Side</button><button id="btnFit" title="Reset camera">Fit</button></div></div>
+    <div class="viewer"><canvas id="canvas" aria-label="Interactive machine view"></canvas>
+      <div class="readout" id="readout">X Ø 0.000\nZ 0.000\nT01</div>
+      <div class="renderMode" id="renderMode">VIEWPORT · INITIALIZING</div>
+      <div class="cornerLabel">DRAG TO ORBIT&nbsp; · &nbsp;SCROLL TO ZOOM&nbsp; · &nbsp;SELECT COMPONENT TO EDIT</div>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <div class="player"><div class="playerTitle"><small>03 / NC PREVIEW</small><strong>Toolpath motion <em>G0/G1 only</em></strong></div><button id="btnReset" title="Reset NC position" class="playerIcon">↺</button><button id="btnStep" title="Advance one move" class="playerIcon">⏭</button><button id="btnPlay" class="play" title="Play / Pause NC">▶</button><div class="timeline"><input id="seek" aria-label="Playback position" type="range" min="0" max="1000" value="0" step="1"><span id="timeLabel">0 / 0 moves</span></div><button id="btnNC" class="codeButton">NC editor <span id="ncArrow">⌃</span></button></div>
+    <section class="ncPanel" id="ncPanel" hidden><div class="ncHeader"><b>NC motion editor <span>Simulation preview only</span></b><div><button id="btnSample">Example</button><button id="btnOpenNC">Import .nc</button><button id="btnParse" class="strong">Validate & load</button></div></div><textarea id="nc" spellcheck="false" aria-label="G-code editor"></textarea><div class="smallHelp" id="ncStatus">Only G0/G1, X/Z, G20/G21, G90/G91, F and M2/M30. Unsupported codes are rejected.</div></section>
+  </main>
+  <aside class="inspector"><div class="panelHead"><div><small>04 / COMPONENT</small><strong>Properties</strong></div><span id="typeLabel">OBJECT</span></div><div id="properties"></div></aside>
+  <footer class="footer"><div><span class="liveDot"></span><span id="status">VISUAL SIMULATION · UNVERIFIED MACHINE</span></div><span>Offline demo · Geometry references are not exact CAD topology · No machine control</span></footer>
+</div>
+<dialog id="modulesDialog" class="modulesDialog"><div class="modulesHeader"><div><h2>Installed modules</h2><p>Versioned capabilities · v0.7 prototype</p></div><button id="btnCloseModules">Close</button></div><div class="modulesBody"><div class="field"><label>Display geometry provider</label><select id="geometrySelect"><option value="geometry.vmesh">Converted STEP mesh</option><option value="geometry.primitives">Schematic geometry</option></select></div><div id="moduleList"></div><p class="modulesNote">The Rust crates are included in source, but this offline UI runs JavaScript adapters. STEP face/edge selection, machining, collision verification and CNC controller support are not available.</p></div></dialog>
+<input id="openFile" type="file" accept=".json" hidden><input id="ncFile" type="file" accept=".nc,.txt,.tap,.mpf" hidden>
+<script type="module" src="./app.mjs"></script></body></html>

@@ -1,0 +1,57 @@
+{
+    "cam":  "OP10_Pièce TEST tournage",
+    "cam_document_id":  "19_2mmtsbog5jxurjznd2beasxqm4\u0026bf5_0_30",
+    "dirty_before":  false,
+    "dirty_after":  false,
+    "passes":  [
+                   {
+                       "pass":  1,
+                       "asset":  "machine",
+                       "milliseconds":  2322,
+                       "sha256":  "E63FF02EEE86427DC17A6DC4F32850DBFA197C4CDFFAA5B1CE8524D9C6DB87D4",
+                       "frames":  27,
+                       "appearance":  "no_direct_shapes",
+                       "cache_hits":  0,
+                       "native_exports":  1,
+                       "bypassed":  0,
+                       "bypass_reason":  null
+                   },
+                   {
+                       "pass":  1,
+                       "asset":  "tool",
+                       "milliseconds":  2803,
+                       "sha256":  "BFF1A20DAF8BBBA0325D28183201AC0AFD529FC89321466FA9862612317AC911",
+                       "frames":  3,
+                       "appearance":  "components_read",
+                       "cache_hits":  0,
+                       "native_exports":  2,
+                       "bypassed":  0,
+                       "bypass_reason":  null
+                   },
+                   {
+                       "pass":  2,
+                       "asset":  "machine",
+                       "milliseconds":  358,
+                       "sha256":  "E63FF02EEE86427DC17A6DC4F32850DBFA197C4CDFFAA5B1CE8524D9C6DB87D4",
+                       "frames":  27,
+                       "appearance":  "no_direct_shapes",
+                       "cache_hits":  1,
+                       "native_exports":  0,
+                       "bypassed":  0,
+                       "bypass_reason":  null
+                   },
+                   {
+                       "pass":  2,
+                       "asset":  "tool",
+                       "milliseconds":  797,
+                       "sha256":  "BFF1A20DAF8BBBA0325D28183201AC0AFD529FC89321466FA9862612317AC911",
+                       "frames":  3,
+                       "appearance":  "components_read",
+                       "cache_hits":  2,
+                       "native_exports":  0,
+                       "bypassed":  0,
+                       "bypass_reason":  null
+                   }
+               ],
+    "result":  "passed: 2 clean native source assets reused across independent export contexts; byte-identical STEP and fresh frame/appearance metadata"
+}

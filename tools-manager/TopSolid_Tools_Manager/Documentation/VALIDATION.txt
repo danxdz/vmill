@@ -1,0 +1,83 @@
+Development validation - 9.19.55 TEST
+PASS: JavaScript syntax, single viewer source embedded in regenerated ZIP loader.
+PASS: CPU Chromium with real CTX400 tool, mouse-event tests: hover groups 45
+      connected planar triangles; first face remains selected while left/middle
+      dragging, right panning and wheel zooming; second face gives 95 mesh mm;
+      two highlighted faces, dimension retained through orbit and zoom; PNG
+      capture succeeds; Escape clears selection but retains measurement.
+PASS: B500 (17 mesh components / 11 source tools), CTX400 (11 / 7), HX400G
+      (10 / 6) direct portable ZIP imports. All listed; unmounted source tools
+      hidden at startup and individually accessible. No invented transforms.
+PASS: CPU screenshot visually inspected; colored planar surface and dimension.
+PENDING: hardware WebGL (unavailable in test environment), Windows file opening,
+         PowerShell/native TopSolid and Excel runtime validation. No live CAD
+         test or machine mounting claim. Curved CAD faces not reconstructed;
+         picking groups connected coplanar triangles only. Large scenes may
+         still be slower on CPU. Existing STEP-only conversion limit unchanged.
+No CAD modifications, deployment or repository writes performed.
+
+Development validation - 9.19.54 TEST
+PASS: actual CTX400, B500, HX400G portable ZIP import into sole dossier renderer.
+PASS: 11/11, 17/18 and 10/10 available meshes initialized, respectively; 514043
+      triangles in HX400G combined scene. B500 environment remains unconverted.
+PASS: CTX400 per-object color and 35% opacity, snapshot and prepared HTML reload.
+PASS: show/hide all, CAM-only scene, zero offsets, material range state.
+PASS: interactive tool miniature backing canvas 334 x 179 matches CSS box
+      334 x 179; visually inspected proportional tool and transparent scene.
+PASS: CTX400 image pack contains seven tool PNGs and two captured views.
+PASS: Chromium CPU print/PDF generation; no JavaScript runtime errors.
+PASS: existing native Excel template engine and all template files unchanged.
+PENDING: PowerShell 5.1 parser/runtime tests, native TopSolid STL export, actual
+         prepared Excel injection test (included in Windows documentation tests),
+         Windows file:// / Edge and hardware WebGL. WebGL unavailable here even
+         with software renderer flags. No Windows pass is claimed.
+LIMIT: source geometry coordinates are preserved but separate document alignment
+       not established; source assemblies cannot be decomposed into independent
+       solids. Transparent sorting is approximate. Browser-only STEP tessellation
+       unavailable; unconverted STEP-only ZIPs require matching meshes or STL.
+No CAD modifications, deployment or repository writes performed.
+
+Development validation - 9.19.53 TEST
+PASS: actual B500, CTX400, HX400G portable ZIP imports and generated HTML
+      dossiers (17/18, 11/11, 10/10 source geometry previews).
+PASS: CTX400 main composition add, spread, translate/rotate state, clear,
+      saved view restore, real triangle picking, point and plane math,
+      nonparallel rejection, tool dimension labels, prepared HTML reopen,
+      miniature rotation, print snapshot and browser PDF generation.
+PASS: CAM operation test fixture verifies operation grouping, filtering,
+      radius, correction diameter, code fields and source tool link.
+PASS: both JavaScript syntax checks, original archive and module comparison.
+PENDING: Windows PowerShell/TopSolid native export and Excel runtime tests,
+         actual STL units, GPU rendering. Browser environment tested using CPU.
+LIMIT: transforms for presentation only, not verified machine alignment.
+       Measurements approximate tessellated surfaces (not BREP faces).
+       New STEP-only ZIPs need matching meshes or native STL. B500 environment
+       remains unavailable. ZIPs without operations cannot produce a real gamme.
+No CAD modifications, deployment or repository writes performed.
+
+Previous baseline validation:
+Development validation - 9.19.52 TEST
+PASS: JavaScript syntax for both HTML applications.
+PASS: B500 (17/18), CTX400 (11/11), HX400G (10/10) direct portable ZIP
+      import, source SHA256 mesh lookup, standalone HTML dossier download and
+      reload, all tool cards and thumbnails, free trackball pointer drag,
+      normalized quaternion, pan, top/bottom presets and reset, tool search.
+PASS: original CTX400 STEP-only ZIP initially shows no mesh, then renders after
+      loading the existing VMILL Portable cache. Unmatched sidecar hash rejected.
+PASS: direct ASCII STL in ZIP, binary STL parser with synthetic fixture.
+PASS: grouped operation/filter/source-tool linking in synthetic CAM report
+      fixture with real CTX400 geometry. No fabricated operations in real reports.
+PASS: CPU renderer browser automation (Chromium). Visual layout inspected.
+      Browser sandbox policy blocked file:// and WebGL here: HTML tested as
+      loaded content without external dependencies. Windows local-file opening
+      and WebGL renderer still require runtime confirmation.
+PASS: original source comparison; unrelated modules, Tool Sync and transfer
+      code, original templates, native STL reader unchanged. Main app only
+      version bumped; documentation module/template/inspector/tests updated.
+PENDING: Windows PowerShell parser, live TopSolid native STL export and license,
+         actual exported STL units/geometry, Excel picture embedding and Windows
+         regression tests; run the supplied launchers before replacing baseline.
+LIMIT: No generic STEP tessellation in browser. Previously unseen STEP-only ZIPs
+       require a converted cache or native STL. B500 environment remains missing.
+       Source mesh placement is not validated CAM mounting or collision evidence.
+No CAD modifications, production deployment or repository change performed.

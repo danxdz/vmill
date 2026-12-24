@@ -1,0 +1,18 @@
+{
+  "occt-import-js.wasm": {
+    "bytes": 7604031,
+    "sha256": "33391fc9d94ea5c869a6718488bf0a9a464222bac9bdc764dfe1690cef281952"
+  },
+  "occt-import-js.js": {
+    "bytes": 96871,
+    "sha256": "3fb44ce11d00611f9b3f3c5775d520ebab48930c1f08279b7b1316f05f0d3379"
+  },
+  "three.module.min.js": {
+    "bytes": 670681,
+    "sha256": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6"
+  },
+  "RoomEnvironment.js": {
+    "bytes": 3899,
+    "sha256": "0e08e5a8a5e29b574370a869f84916dc36a5caf479458556b4f9ef61f228874c"
+  }
+}

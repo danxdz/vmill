@@ -1,0 +1,77 @@
+[
+    {
+        "schema":  "tsm-operation-driven-points/1",
+        "document_id":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23",
+        "operation_element_id":  "3010",
+        "tool_element_id":  "4053",
+        "complete":  true,
+        "points":  [
+                       {
+                           "key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4055",
+                           "element_id":  "4055",
+                           "label":  "Point piloté 18 Bout",
+                           "tool_element_id":  "4053",
+                           "source":  "TopSolid stored toolpath OFFSET_NAME",
+                           "offset_indices":  [
+                                                  "1"
+                                              ],
+                           "motion_records":  16
+                       }
+                   ],
+        "errors":  [
+
+                   ],
+        "up_to_date":  true,
+        "index":  3
+    },
+    {
+        "schema":  "tsm-operation-driven-points/1",
+        "document_id":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23",
+        "operation_element_id":  "3339",
+        "tool_element_id":  "4053",
+        "complete":  true,
+        "points":  [
+                       {
+                           "key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4055",
+                           "element_id":  "4055",
+                           "label":  "Point piloté 18 Bout",
+                           "tool_element_id":  "4053",
+                           "source":  "TopSolid stored toolpath OFFSET_NAME",
+                           "offset_indices":  [
+                                                  "1"
+                                              ],
+                           "motion_records":  124
+                       }
+                   ],
+        "errors":  [
+
+                   ],
+        "up_to_date":  true,
+        "index":  7
+    },
+    {
+        "schema":  "tsm-operation-driven-points/1",
+        "document_id":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23",
+        "operation_element_id":  "3693",
+        "tool_element_id":  "4053",
+        "complete":  true,
+        "points":  [
+                       {
+                           "key":  "19_mvjzyvmevtbuzooec4cqxpdfdu\u00266e_0_23#4055",
+                           "element_id":  "4055",
+                           "label":  "Point piloté 18 Bout",
+                           "tool_element_id":  "4053",
+                           "source":  "TopSolid stored toolpath OFFSET_NAME",
+                           "offset_indices":  [
+                                                  "1"
+                                              ],
+                           "motion_records":  23
+                       }
+                   ],
+        "errors":  [
+
+                   ],
+        "up_to_date":  true,
+        "index":  8
+    }
+]

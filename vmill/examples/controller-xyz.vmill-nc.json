@@ -1,0 +1,48 @@
+{
+  "schema": "vmill-controller/1",
+  "channels": [
+    {
+      "id": 1,
+      "axes": [
+        {
+          "name": "X",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Y",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        },
+        {
+          "name": "Z",
+          "target": "",
+          "min": -200,
+          "max": 200,
+          "position": 0,
+          "rotary": false
+        }
+      ],
+      "tools": [
+        {
+          "slot": 1,
+          "radius": 3,
+          "length": 50,
+          "cut_length": 12
+        }
+      ],
+      "offsets": {},
+      "source": "G21 G90\nT1\nM6\nS1800 M3\nG43 H1\nG0 X-25 Y0 Z5\nG1 Z-5 F600\nG1 X25\nG0 Z5\nM5 M30"
+    }
+  ],
+  "files": {},
+  "macros": {},
+  "max_seconds": 60,
+  "continue_stops": false
+}

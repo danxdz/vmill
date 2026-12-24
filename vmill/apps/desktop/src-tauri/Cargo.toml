@@ -1,0 +1,22 @@
+[package]
+name = "vmill-desktop"
+version = "0.9.0"
+edition = "2021"
+build = "build.rs"
+license = "LicenseRef-VMill-Prototype"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+vmill-stock = { path = "../../../crates/vmill-stock" }
+vmill-core = { path = "../../../crates/vmill-core" }
+vmill-machine = { path = "../../../crates/vmill-machine" }
+vmill-machine-lathe = { path = "../../../plugins/machine-lathe" }
+vmill-machine-mill = { path = "../../../plugins/machine-mill" }
+vmill-nc = { path = "../../../crates/vmill-nc" }
+
+vmill-controller = { path = "../../../crates/vmill-controller" }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

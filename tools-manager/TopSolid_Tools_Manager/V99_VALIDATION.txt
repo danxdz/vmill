@@ -1,0 +1,41 @@
+TopSolid Tools Manager v9.19.99 TEST - native operation control points
+
+Portable; no add-in installed. Inherits v98 typed publication extraction,
+v96 native metadata and the true v95 STEP-only viewer baseline.
+
+Reads the existing stored TopSolid toolpath; does not execute/recalculate,
+postprocess or edit the CAM. Exact native NC operation and tool IDs gate
+the sparse path state; previous-operation header context is excluded.
+Each used OFFSET_NAME resolves to a native NCToolDrivenPointEntity and its
+public DrivenPoint property supplies the full label. Both points are kept
+when both occur on the current operation's motion records. Reads are bounded
+to 20000 records / 8 seconds per operation, with partial/errors visible.
+Up-to-date status is retained; stale paths are explicitly identified.
+
+Operation pages and tool details show the points and operations using them.
+Native usage is exported in HTML, documentation.json and the corrector audit.
+No D number is inferred from OFFSET_INDEX. Existing manual assignments remain.
+
+LIVE VERIFIED, read-only on 2026-12-12:
+OP1 - montage op2, tool T25 Foret a pointer avec allonge D8 SD8:
+operations 3, 7 and 8 all use Point pilote 18 Bout (native element 4055).
+All three paths were complete and up to date; no reader errors.
+The production module, not a substitute diagnostic reader, produced this result.
+
+PASS PowerShell parser/source checks; 156 behavioral tests.
+PASS 28 native metadata assertions; 45 typed-publication assertions.
+PASS 10 point assertions: three captured live paths plus synthetic multi-point,
+identity, motion and partial-read cases. Capture fixture included for portability.
+PASS all 12 JavaScript suites, including both native-point UI templates.
+PASS all five template JavaScript blocks syntax checks.
+PASS existing Windows documentation fixtures. Package ZIP integrity checked.
+
+LIMITS: actual two-point native operation not encountered in these three paths;
+multi-point behavior tested with synthetic path deltas. Full new OP10 export
+has not been validated. Native CAM point identity is verified; its association
+with the source STEP compensation marker is NOT verified. No automatic 3D
+marker highlight is claimed. Native points are highlighted in the usage lists.
+Existing turret transform / detailed cutter geometry limitations still apply.
+
+Start the application from this extracted folder for the next export.
+An application already running cannot adopt these changes mid-export.

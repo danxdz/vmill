@@ -1,0 +1,7 @@
+v9.19.75 TEST — Native Basic compensation geometry
+- Actual B500 diagnostic: 28/28 PointCompensation getters returned SmartPoint3D Basic with no ElementId; 28/28 descriptions read. 14 referenced cutting origins; 6 Basic origins remain unresolved. T6/T8 have no mounting candidates.
+- Direct Basic point XYZ is read from the native Geometry field, checked for missing/non-finite values, and converted from SI metres to mm. No invented ElementId, inherited-frame inference, or CNC coordinates.
+- Orange preview markers with question marks and explicit unverified alignment; referenced points retain blue. Separate native offset identities and labels retained. Diagnostic counters separate Basic previews from referenced points.
+- Five Node regression scripts and Chromium synthetic fixture passed, including independent Basic previews, foreign/inherited/non-finite rejection, color recovery, and existing mounting/point transforms. Windows PowerShell fixture tests added but not executable here; live TopSolid and B500 alignment pending.
+- Fresh export required: old files log the native type but do not contain Basic XYZ. Use the freshly generated Workshop-diagnostics.json and Workshop-cutting.json from the same dossier. Do not join unrelated exports by asset ordinal.
+- No changes to GLB color loader, mounting engine, Tool Sync or Excel template. No collision readiness claimed.

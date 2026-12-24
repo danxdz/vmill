@@ -1,0 +1,36 @@
+{
+  "schema": "vmill-native-approach-validation/1",
+  "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+  "native_capture": {
+    "origins": 1,
+    "setups": 3,
+    "operations": 7,
+    "source_state_preserved": true
+  },
+  "scope": "One drill approach endpoint, using native placed point, origin and slide-chain geometry; no complete operation or machine playback",
+  "fixture": "qa/native-motion-op10-fixture.json",
+  "separate_apt_export": "imports/OP10-motion-validation/export-validation.json",
+  "targets_mm": {
+    "X": 155,
+    "Z": 370.25
+  },
+  "tolerance_mm": 0.001,
+  "checks": {
+    "approach_tests_passed": 5,
+    "desktop_passed": 92,
+    "desktop_ignored": 5,
+    "typecheck": "passed",
+    "frontend_build": "passed",
+    "apt_regressions": "passed"
+  },
+  "playback_ready": false,
+  "remaining": [
+    "Rotary indexing and compensation frames for turning points",
+    "Complete operation trajectories including arcs and drilling cycles",
+    "Full native axis, tool, work-offset and controller mapping"
+  ],
+  "production_capture_exclusions": [
+    "Invalid WCS solution IDs",
+    "Unsupported machine-parameter providers"
+  ]
+}

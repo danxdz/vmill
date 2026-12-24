@@ -1,0 +1,11 @@
+import {ModuleRegistry} from './registry.mjs';
+import {machineLatheModule} from './machine-lathe.mjs';
+import {ncBasicModule} from './nc-basic.mjs';
+import {primitiveGeometryModule} from './geometry-primitives.mjs';
+import {vmeshGeometryModule} from './geometry-vmesh.mjs';
+export const modules=new ModuleRegistry();
+for(const module of [machineLatheModule,ncBasicModule,primitiveGeometryModule,vmeshGeometryModule])modules.register(module);
+modules.use('geometry','geometry.vmesh');
+export const machineModule=modules.activeModule('machine');
+export const ncModule=modules.activeModule('nc');
+export const displayAssets=assets=>modules.activeModule('geometry').assets(assets);

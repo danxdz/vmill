@@ -1,0 +1,11 @@
+9.19.61 TEST — Native cutting publication evidence
+
+PASS Node Test-CuttingRoles.js: closed mesh volume; unique native shape signature; reject open mesh, missing or wrong revision, ambiguous matches, conflicting roles, profile-only and wrong volume.
+PASS Node Test-MountingEngine.js: original regression suite.
+PASS Chromium CPU browser (actual B500 dossier HTML loaded with set_content): 17 native tool preview objects, 19 visible total; all unresolved regions neutral gray; manual orange override and reset; embedded Excel bundle present; no JS exceptions.
+The sandbox browser blocks file:// navigation, so browser verification used the actual HTML content. No Windows PowerShell or live TopSolid instance here. Windows source check, documentation tests and native function extraction remain pending.
+Existing source STEP/STL export and Excel template files are unchanged. Existing XLSX is present in legacy HTML; fresh XLSX image capture not retested for this change.
+
+New data: Workshop-cutting.json and per-asset native_cutting. Direct native shape references are matched to closed mesh regions by same-revision source-coordinate bounds and volume (display candidate only). Profiles retain references and sketch-local points where accessible. No automatic coloring of revolved cutting regions yet. No separate native cutting-solid STEP export yet; public document exporter only exports entire document. No collision/stock removal validation. No actual mounted chuck distance inferred from initial distance.
+
+Test: Run-Source-Check.cmd then Run-Documentation-Tests.cmd. Generate one fresh dossier from a CAM containing a turning insert and drill. Send Workshop-cutting.json plus relevant geometry or entire dossier ZIP. Do not send more screenshots. Existing tool sync and transfer not modified.

@@ -1,0 +1,25 @@
+{
+  "package": "C:\\Users\\user\\Downloads\\topsolid-harness\\app\\VMill-v014b-full-source\\imports\\OP10-CTX400-CAM.json",
+  "source_package": "C:\\Users\\user\\Downloads\\topsolid-harness\\app\\VMill-v014b-full-source\\imports\\Dossier-20261221-005439-0ae93bec\\VMill-CAM.json",
+  "sha256": "fbbbbfa6a87f5a80ca65a8d56e2206bbb535239deaaae35d38467e2b2390c515",
+  "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_30",
+  "tools_attached": 6,
+  "parts_attached": 1,
+  "superseded_assembly_members": 3,
+  "duplicate_solids_removed": 12,
+  "operations": 7,
+  "assets": 28,
+  "motion_regression": "passed: six tools follow X and turret; part follows spindle; save/reopen retained",
+  "native_import_unit_tests": 8,
+  "python_regressions": 12,
+  "typescript": "passed",
+  "frontend_build": "passed",
+  "simulation_ready": false,
+  "b500_live_validation": "not performed",
+  "limitations": [
+    "CL axis/channel/controller and work-offset mapping still pending",
+    "Initial/result stock native identities not resolved for this CAM",
+    "Source machine reused only when its initial pose is equivalent to the assembled CAM and machine-to-CAM document frame is explicitly identity; other poses fail with an explicit error",
+    "No visual review of the corrected running scene performed"
+  ]
+}

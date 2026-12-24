@@ -1,0 +1,8 @@
+v9.19.72 TEST — Workshop diagnostics
+- Adds per-tool mounting and cutting publication diagnostics, plus a downloadable Workshop-diagnostics.json. No new automatic placement rules.
+- Next live export records bounded occurrence-scan counts and rejected transforms; prior exports cannot recover omitted native evidence.
+- Compensation point labels retain the independent offset occurrence name; numeric reads no longer overwrite geometry or description status.
+- Upgrade an existing standalone dossier without re-export: node Upgrade-Workshop-Dossier.js "C:\path\Dossier.html" (creates a sibling HTML; never overwrites; preserves complete source payload and export version).
+- Tested: five Node regression scripts, JavaScript syntax, synthetic Chromium UI/JSON export, and non-destructive dossier upgrade. Browser test: Python + Playwright, CHROMIUM_PATH optional.
+- Actual B500 upload was an empty ZIP; T6/T8 and live left/right extraction remain unresolved. Windows PowerShell, native API and actual B500 validation pending. No Excel, Tool Sync or GLB engine changes.
+

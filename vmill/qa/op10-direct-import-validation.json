@@ -1,0 +1,100 @@
+{
+  "validated_at": "2026-12-20T18:36:24.010236+01:00",
+  "package": "C:\\Users\\user\\Downloads\\topsolid-harness\\app\\VMill-v014b-full-source\\imports\\TopSolid\\Dossier-20261220-183013-3ceda444\\VMill-CAM.json",
+  "cam": "OP10_Pièce TEST tournage",
+  "assets": 26,
+  "tools": 6,
+  "operations": 7,
+  "active_points_complete": true,
+  "native_stickout_values": 6,
+  "finished_part_selection": {
+    "schema": "tsm-native-solid-signature/1",
+    "status": "unique_native_signature_checked",
+    "source_shape_key": "19_2mmtsbog5jxurjznd2beasxqm4&bee_0_1#142",
+    "signature": {
+      "volume_mm3": 157749.46712629622,
+      "face_count": 15,
+      "bounds_mm": [
+        [
+          -1.0000000710542735e-07,
+          -28.6500001,
+          -28.6500001
+        ],
+        [
+          115.0000001,
+          28.6500001,
+          28.650000100000007
+        ]
+      ]
+    },
+    "source_shape_count": 2,
+    "matched_shapes": 1,
+    "unexported_native_shapes": [
+      "19_2mmtsbog5jxurjznd2beasxqm4&bee_0_1#144"
+    ]
+  },
+  "result_stock_status": "not_exposed",
+  "simulation_ready": false,
+  "topsolid_log_exceptions_since_export_started": {
+    "PDM background GetMessages cancellation": 500,
+    "Native provider-flag formatter (fixed after this export)": 20,
+    "WCF-dispatched null-reference log (formatter export window)": 40,
+    "Interleaved or empty exception log fragment": 85,
+    "WCF channel closed": 170
+  },
+  "parameter_formatter_followup": {
+    "cam": "OP10_Pièce TEST tournage",
+    "started": "2026-12-20T18:35:02.2486164+01:00",
+    "finished": "2026-12-20T18:35:08.3717794+01:00",
+    "dirty_before": false,
+    "dirty_after": false,
+    "tools": [
+      {
+        "tool_id": "999",
+        "parameters": 199,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      },
+      {
+        "tool_id": "1432",
+        "parameters": 169,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      },
+      {
+        "tool_id": "1857",
+        "parameters": 186,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      },
+      {
+        "tool_id": "2765",
+        "parameters": 194,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      },
+      {
+        "tool_id": "4173",
+        "parameters": 169,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      },
+      {
+        "tool_id": "6021",
+        "parameters": 209,
+        "read_errors": 0,
+        "unsupported_formatters": 1
+      }
+    ]
+  },
+  "import_save_reopen_test": "passed against this automatic export",
+  "blockers": [
+    "NC controller/channel mapping not validated",
+    "Tool and work-offset mapping not validated",
+    "Native machine pose comparison pending",
+    "No native posted NC available; isolated postprocessor output settings must be verified before automatic generation",
+    "Native CL axis identities must be bound to mechanism joints before trajectory playback"
+  ],
+  "log_count_note": "First-chance exception blocks, including repeated WCF propagation and interleaved fragments; not distinct failures.",
+  "null_reference_blocks_after_formatter_fix": 0
+}

@@ -1,0 +1,10 @@
+[package]
+name = "vmill-machine-mill"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vmill-core = { path = "../../crates/vmill-core" }
+vmill-machine = { path = "../../crates/vmill-machine" }
+vmill-plugin-api = { path = "../../crates/vmill-plugin-api" }

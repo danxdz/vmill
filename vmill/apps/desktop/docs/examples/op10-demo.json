@@ -1,0 +1,266 @@
+{
+  "schema": "vmill-docs-1",
+  "meta": {
+    "title": "Turning setup · OP10",
+    "reference": "DEMO-1428",
+    "revision": "A",
+    "author": "VMill Studio",
+    "units": "mm",
+    "source": "Illustrative example",
+    "note": "DEMO ONLY — all geometry, dimensions, tools and cutting values are illustrative. Replace with validated production CAM data. The chuck, stock and cutter are aligned for presentation. Contact and feeds are not validated against real CAM or machine geometry."
+  },
+  "parts": [
+    {
+      "id": "chuck",
+      "name": "Three-jaw chuck",
+      "category": "chuck",
+      "matrix": [
+        0,
+        0,
+        1,
+        -61,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "geometry": {
+        "type": "chuck",
+        "size": [
+          118,
+          118,
+          36
+        ]
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Aluminium billet Ø56",
+      "category": "workpiece",
+      "matrix": [
+        0,
+        0,
+        1,
+        7,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          56,
+          56,
+          110
+        ]
+      }
+    },
+    {
+      "id": "holder",
+      "name": "External turning holder",
+      "category": "holder",
+      "matrix": [
+        1,
+        0,
+        0,
+        121,
+        0,
+        1,
+        0,
+        -35,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "geometry": {
+        "type": "holder",
+        "size": [
+          89,
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "id": "tool",
+      "name": "Carbide insert · T0101",
+      "category": "tool",
+      "matrix": [
+        1,
+        0,
+        0,
+        72,
+        0,
+        1,
+        0,
+        -30,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "geometry": {
+        "type": "tool",
+        "size": [
+          21,
+          21,
+          19
+        ]
+      }
+    },
+    {
+      "id": "fixture",
+      "name": "Chuck backing plate",
+      "category": "fixture",
+      "matrix": [
+        0,
+        0,
+        1,
+        -87.5,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "geometry": {
+        "type": "fixture",
+        "size": [
+          126,
+          126,
+          17
+        ]
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "op10-01",
+      "setup": "OP10",
+      "sequence": 1,
+      "title": "Face the billet",
+      "method": "Facing",
+      "component": "tool",
+      "tool": "T0101",
+      "toolName": "External turning tool",
+      "controlPoint": "CP-A",
+      "diameterMm": 0.8,
+      "speed": "1200 rpm",
+      "feed": "0.18 mm/rev",
+      "note": "Reference front face. Check tool nose compensation and work offset."
+    },
+    {
+      "id": "op10-02",
+      "setup": "OP10",
+      "sequence": 2,
+      "title": "Rough outside diameter",
+      "method": "Longitudinal turning",
+      "component": "tool",
+      "tool": "T0101",
+      "toolName": "External turning tool",
+      "controlPoint": "CP-A",
+      "diameterMm": 0.8,
+      "speed": "1500 rpm",
+      "feed": "0.22 mm/rev",
+      "note": "Roughing path shown for documentation example only."
+    },
+    {
+      "id": "op10-03",
+      "setup": "OP10",
+      "sequence": 3,
+      "title": "Finish outside diameter",
+      "method": "Finishing",
+      "component": "tool",
+      "tool": "T0101",
+      "toolName": "External turning tool",
+      "controlPoint": "CP-A",
+      "diameterMm": 0.8,
+      "speed": "1750 rpm",
+      "feed": "0.10 mm/rev",
+      "note": "Measure final size after finishing."
+    },
+    {
+      "id": "op20-01",
+      "setup": "OP20",
+      "sequence": 1,
+      "title": "Inspect the second setup",
+      "method": "Setup inspection",
+      "component": "stock",
+      "tool": "—",
+      "toolName": "No cutting tool",
+      "controlPoint": "",
+      "diameterMm": null,
+      "speed": "—",
+      "feed": "—",
+      "note": "Separate setup illustration; no real OP20 geometry supplied."
+    }
+  ],
+  "controlPoints": [
+    {
+      "id": "CP-A",
+      "name": "CP-A · Nose reference",
+      "component": "tool",
+      "position": [
+        62,
+        -27,
+        0
+      ],
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "diameterMm": 0.8
+    }
+  ],
+  "axes": [
+    {
+      "name": "X",
+      "position": 0,
+      "unit": "mm"
+    },
+    {
+      "name": "Z",
+      "position": 0,
+      "unit": "mm"
+    },
+    {
+      "name": "C",
+      "position": 0,
+      "unit": "°"
+    }
+  ]
+}

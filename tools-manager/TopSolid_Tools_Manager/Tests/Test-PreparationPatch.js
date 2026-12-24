@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../Documentation/Gamme-Config.template.html'),'utf8');
+const f=n=>{const a=html.indexOf('function '+n+'('),b=html.indexOf('\nfunction ',a+1);assert.ok(a>=0&&b>a,n);return html.slice(a,b)};
+const mesh={bounds:[[0,0,0],[1,1,1]]};
+const nativePart={id:'native-finish',group:'FinishedPart',label:'Cible native',mesh,finished_part_evidence:{part_key:'CAM#1'}};
+const stock={id:'stock',group:'InitialStock',label:'Stock natif',mesh,initial_stock_evidence:{part_key:'CAM#1'}};
+const refs=[0,1,2,3].map(i=>({id:'j'+i,group:'References',step_parent:'r',step_path:[0,0,i],label:'Fixture component '+i,dimensions:[10,20,30],mesh}));
+refs.push({id:'bar',group:'References',step_parent:'r',step_path:[0,1],label:'64025',dimensions:[70,70,900],mesh},{id:'candidate',group:'References',step_parent:'r',step_path:[0,2],label:'64025',dimensions:[16,60,60],mesh});
+const env={id:'env',group:'Environment',label:'Montage',mesh};
+const data={cam:'CAM',operations:[{phase:'P',program:'P',part_key:'CAM#1'},{phase:'P',program:'P',part_key:'CAM#2'}],entries:[env,nativePart,stock]};
+const cfg={groups:[],notes:{}};const documentGroups=[];
+const ctx=vm.createContext({data,cfg,prepComponents:refs,nativeStockBoxes:[],documentGroups,camContext:null,nativeSetupForOperation:o=>o, cfgAssetTool:e=>({asset:e.id}),cfgRole:e=>e===nativePart?'piece':e===stock?'stock':'unclassified',nativeResultStocks:()=>[],makeDocumentGroup:g=>({id:g.id,label:g.name,members:g.members,mesh})});
+vm.runInContext(['roleHint','refreshDocumentGroups','phasePreparationPages'].map(f).join('\n'),ctx);
+ctx.refreshDocumentGroups();assert.equal(documentGroups.length,1);assert.equal(documentGroups[0].members.length,4);assert.ok(refs.slice(0,4).every(r=>r.auto_group_member));assert.ok(!refs[4].auto_group_member);
+let p=ctx.phasePreparationPages()[0];assert.ok(p.defaults.some(d=>d.t.asset==='native-finish'));assert.ok(p.defaults.some(d=>d.t.asset==='stock'));assert.ok(p.defaults.some(d=>d.t.asset===documentGroups[0].id));
+data.entries=[env];p=ctx.phasePreparationPages()[0];assert.ok(p.defaults.some(d=>d.t.asset==='bar'&&d.title.includes('à confirmer')));assert.ok(p.defaults.some(d=>d.t.asset==='candidate'&&d.title.includes('à confirmer')));assert.ok(p.lines.some(x=>x.includes('cible CAO non identifiée')));
+assert.ok(html.includes('Cote non ancrée à la géométrie'));assert.ok(html.includes('Point CAM identifié · marqueur non lié'));assert.ok(html.includes('box._viewCube.style.top=(c.offsetTop+14)'));
+console.log('PASS native part selection, grouped STEP siblings, probable roles not certified, native fallback labels and cube placement');

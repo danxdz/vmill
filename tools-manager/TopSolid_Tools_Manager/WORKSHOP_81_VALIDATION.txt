@@ -1,0 +1,12 @@
+9.19.81 — PARTVEO RENDER INTEGRATION PREVIEW (not a complete offline release)
+
+Open Gamme-Config.html in Edge/Chrome. No installation. The existing Technique mode is the original renderer and remains the default. Dossier.html is unchanged.
+
+To activate Studio, select both trusted files from the PartVeo branch feat/drawing-studio-one-app, generator-studio/static/vendor:
+  three.module.min.js
+  RoomEnvironment.js
+Use Charger moteur local. The adapter uses the PartVeo PBR, PMREM, ACES, VSM lighting parameters and preserves the existing orthographic camera/marker overlays. It is an adaptation, not a byte-for-byte copy of render3d.js.
+
+Optional STEP: select the matching occt-import-js.js and occt-import-js.wasm from the same OCCT release with Charger moteur local. Then select original STEP files from the same TopSolid export (geometry/tool-003.stp etc.) with Importer STEP source. Import runs in a lazy worker; no online service. Only exact source filenames and near-matching original bounds are accepted. Bounds alone do not prove frame alignment. Missing colors/normals retain original geometry where applicable. Only Studio uses the imported geometry. Saved HTML retains the imported mesh cache, camera state and requested style; the trusted local renderer files must be selected again when reopened. STEP files and vendor binaries are NOT included. Existing B500 source mesh is fallback.
+
+Validated: original B500 JSON payload unchanged; syntax checks; five existing JavaScript tests and new synthetic OCCT adapter test passed. Browser local-file navigation was blocked here. Actual OCCT WASM import, GPU rendering, camera/marker alignment and full Excel output are unverified. Do not use this preview as verified machining or collision documentation. Known upstream risk: STEP assembly face colors can be missing (occt-import-js issue 68).

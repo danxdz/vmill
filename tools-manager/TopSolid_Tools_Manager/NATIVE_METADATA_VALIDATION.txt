@@ -1,0 +1,39 @@
+v9.19.96 TEST - validation on 2026-12-12
+
+PASS Windows PowerShell 5.1 parser/feature checks and 156 existing behavioural tests.
+PASS 28 focused assertions against synthetic Automation services, exercising the
+     real collection, metadata normalization and report functions:
+     interleaved components, repeated translated labels, separate root supplier,
+     conflicting values, complementary-only properties, multiple inserts,
+     component-scoped function references, nested/repeated/cyclic assemblies,
+     partial reads, traversal limits, raw parameter identities/errors, no pocket
+     substitution for tool number, references and evidence through JSON/report rows.
+PASS six real Excel templates: valid workbook ZIP, tool/operation values,
+     images and original template bytes unchanged.
+PASS workshop documentation Windows fixtures, including native STEP output,
+     no generated GLB/STL geometry, Excel images and dossier identity checks.
+PASS all 12 JavaScript regression suites, including actual OCCT WASM fixture.
+PASS syntax of both templates' inline JavaScript blocks.
+
+Installed TopSolid 7.20 Automation DLL reflection confirmed the PDM property
+getters, CAM parameter getter signatures and ParameterId.ElementId/Name fields.
+Reflection verifies signatures only, not success on a live document.
+
+PASS live read-only bridge inspection of OP1 - montage op2 in project home:
+14 tools, 2345 parameters, complete inventories and zero reported getter errors.
+PASS replay of those captured native records through the actual PowerShell
+normalizers: 31 components and all 50 nonempty component names/references retained.
+DefinitionDocument.* and ErpPartNumber paths were corrected using this evidence.
+Explicit native PocketDescription T labels are retained as logical labels,
+with provenance; bare pocket numbers never become tool numbers.
+The seven bridge diagnostic tests and 17 existing function-inspection tests pass.
+
+This verifies CAM parameter/property reads and normalization on this document.
+Direct native execution of the complete PowerShell exporter and nested PDM
+assembly traversal remain unverified. All 14 carriers report Magazine; no B500
+turret or P1/P2 mounting evidence is established by this CAM. Representation
+detail, stock geometry, GPU appearance and full publication remain unverified.
+
+Collection is portable PowerShell/.NET with installed Automation DLLs. No add-in
+was installed or used. Tests use synthetic services and temporary external files;
+no native CAD/CAM writes were run. Existing optional XCAF recovery is unchanged.

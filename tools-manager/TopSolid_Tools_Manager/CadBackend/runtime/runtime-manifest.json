@@ -1,0 +1,38 @@
+{
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "packages": [
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "cadquery-ocp",
+      "version": "7.9.3.1.1"
+    },
+    {
+      "name": "cadquery-ocp-proxy",
+      "version": "7.9.3.1.1"
+    },
+    {
+      "name": "more-itertools",
+      "version": "11.2.1"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "vtk",
+      "version": "9.6.2"
+    }
+  ],
+  "inventory_note": "Reconciled with bundled dist-info metadata; Windows runtime not executed."
+}

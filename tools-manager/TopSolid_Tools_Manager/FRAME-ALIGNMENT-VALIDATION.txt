@@ -1,0 +1,8 @@
+v9.19.58 offline validation
+- Three actual portable ZIP imports: B500 (11 tools / 43 machine frames), CTX400 (7 / 27), HX400G (6 / 3). PASS in headless Chromium CPU rendering.
+- All 36 B500 station frame aliases matched exact revision, frame IDs and numeric matrices. PASS.
+- Real B500 source tool asset-1: manual source published frame to selected T17 frame; transformed mesh visible with machine islands, raw environment hidden. PASS for transform/display only; no physical orientation or insertion validation.
+- Captured rotated single-tool PNG equals the corresponding exported image JSON bytes. PASS.
+- Node mounting math tests and three probe inputs. PASS.
+- Original Excel templates and unrelated modules unchanged. Windows PowerShell, native TopSolid runtime and Excel execution pending; current 20-tool dataset not supplied in machine-readable form.
+- Actual mounted transforms, spindle attachment hierarchy and complete toolholder geometry unresolved. The old VERICUT vcproject references an external B500_75414.MCH not contained in NAS B500 V2.zip. Native verification project + machine model are the next evidence source.

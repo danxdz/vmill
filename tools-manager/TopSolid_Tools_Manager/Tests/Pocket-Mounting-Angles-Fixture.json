@@ -1,0 +1,107 @@
+﻿[
+  {
+    "position": "T1-P1",
+    "camParameters": "Pot                                      = T1 - P1\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T7",
+    "camParameters": "Pot                                      = T7\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T12",
+    "camParameters": "Pot                                      = T12\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T17",
+    "camParameters": "Pot                                      = T17\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T2-P1",
+    "camParameters": "Pot                                      = T2 - P1\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T10",
+    "camParameters": "Pot                                      = T10\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T6",
+    "camParameters": "Pot                                      = T6\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T13",
+    "camParameters": "Pot                                      = T13\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T15",
+    "camParameters": "Pot                                      = T15\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T5",
+    "camParameters": "Pot                                      = T5\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T9",
+    "camParameters": "Pot                                      = T9\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T14",
+    "camParameters": "Pot                                      = T14\nAngleIndexationOutil                     = 180°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 180.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T1-P2",
+    "camParameters": "Pot                                      = T1 - P2\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T11",
+    "camParameters": "Pot                                      = T11\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  },
+  {
+    "position": "T2-P2",
+    "camParameters": "Pot                                      = T2 - P2\nAngleIndexationOutil                     = 0°\nAngleInclinaisonOutil                    = 0°\nAngleOrientationOutil                    = 0°\nElementMontageOutil                      = Tourelle",
+    "indexationDeg": 0.0,
+    "orientationDeg": 0.0,
+    "inclinationDeg": 0.0
+  }
+]

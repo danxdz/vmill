@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const dir=path.join(__dirname,'../Documentation'),html=fs.readFileSync(path.join(dir,'Gamme-Config.template.html'),'utf8');
+assert.equal(html,fs.readFileSync(path.join(dir,'Dossier.template.html'),'utf8'));
+assert.ok(!html.includes('Technique (origine)'));
+assert.ok(!html.includes('Technique conservée'));
+assert.ok(!html.includes("ts.sort((a,b)=>a[3]-b[3])"));
+assert.ok(!html.includes('if(!studioPaint('));
+const events=[],g={clearRect(){events.push('clear')},fillText(){events.push('message')}};
+let fail=false;
+const ctx=vm.createContext({WorkshopStudio:{ready:()=>true,draw(){events.push('studio');if(fail)throw Error('GPU lost')}},StepDocumentation:{active:new Map()},studioState:{step:new Map(),strict:false},viewerOptions:()=>({}),studioStatus:()=>events.push('status')});
+vm.runInContext(html.slice(html.indexOf('function studioPaint('),html.indexOf('\nfunction studioInstall()')),ctx);
+assert.equal(ctx.studioPaint(g,10,10,[],[],[],[],1,1,[],[],{id:'one'}),true);
+assert.deepEqual(events,['studio']);events.length=0;fail=true;
+assert.equal(ctx.studioPaint(g,10,10,[],[],[],[],1,1,[],[],{id:'one'}),true);
+assert.deepEqual(events,['studio','clear','status','message']);
+ctx.studioState.strict=true;
+assert.throws(()=>ctx.studioPaint(g,10,10,[],[],[],[],1,1,[],[],{id:'one'}),/GPU lost/);
+// Boot may not create views or thumbnails until the single renderer is ready.
+events.length=0;
+Object.assign(ctx,{el:tag=>({style:{},remove(){events.push('remove:'+tag)}}),document:{body:{append(){}}},StepDocumentation:{ensureThree:async()=>events.push('ready'),load:async()=>events.push('load')},data:{},prepareComponents(){events.push('components')},refreshDocumentGroups(){},prepareStationViews(){},prepareHolderLibrary:()=>[],prepareCamContext(){},initGammeConfig(){events.push('views')},studioInstall(){events.push('controls')}});
+const a=html.indexOf('async function startStepGamme()'),b=html.indexOf('startStepGamme();',a);
+vm.runInContext(html.slice(a,b),ctx);
+ctx.startStepGamme().then(()=>{assert.deepEqual(events,['ready','load','components','views','controls','remove:div','remove:button','remove:button']);console.log('PASS unified HTML entry points, single renderer, no painter fallback, failed draw clears canvas, renderer ready before views');}).catch(e=>{console.error(e);process.exitCode=1});

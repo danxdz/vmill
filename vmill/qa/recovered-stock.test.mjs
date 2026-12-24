@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import Factory from '../apps/desktop/src/vendor/manifold/manifold.js';
+import {cutStock} from '../apps/desktop/src/workbenches/simulation/stockCore.mjs';
+const api=await Factory({locateFile:()=>fileURLToPath(new URL('../apps/desktop/src/vendor/manifold/manifold.wasm',import.meta.url))});api.setup();
+const stock={size:[30,30,10],center:[0,0,-5]};
+const a={tip:[-10,0,-5],tool:1,motion:1,radius:2,cut_length:10};
+const b={...a,tip:[10,0,-5]};
+test('known feed cutter removes material and returns a finite mesh',async()=>{const r=await cutStock(api,stock,[a,b]);assert.equal(r.before,9000);assert.ok(r.after>0&&r.after<r.before);assert.equal(r.operations,1);assert.ok(r.positions.every(Number.isFinite));assert.ok(r.indices.length>0);});
+test('rapid motion does not remove material',async()=>{const r=await cutStock(api,stock,[a,{...b,motion:0}]);assert.equal(r.after,r.before);assert.equal(r.operations,0);});
+test('tool changes do not create an artificial connecting cut',async()=>{const r=await cutStock(api,stock,[a,{...b,tool:2}]);assert.equal(r.after,r.before);});
+test('invalid stock configuration is rejected',async()=>{await assert.rejects(cutStock(api,{size:[0,10,10],center:[0,0,0]},[a,b]));});

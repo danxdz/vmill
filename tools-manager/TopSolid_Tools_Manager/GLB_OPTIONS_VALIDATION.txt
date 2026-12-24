@@ -1,0 +1,6 @@
+v9.19.69 TEST
+Live user probe, TopSolid 7.20.400.128: default Export writes no files; ExportWithOptions using GetExporterOptions writes a valid-header 876516-byte GLB, and glTF + BIN. Active document 64025 (Dérivé), not a cutting tool.
+Integrated identical call sequence without changing options or persisted settings.
+Offline: actual supplied glTF + BIN packed as GLB and decoded with existing NativeGlb.js: 32173 triangles, 17 primitive groups, 31933 opaque material triangles. 240 transparent triangles are not colored by existing loader.
+All four Node test scripts passed. Updated PowerShell mock enforces the returned options call; PowerShell 5.1 and live full dossier export not run here.
+Existing STL alignment gate retained; actual tool alignment and orange colors remain unverified. Machine/environment GLB files exported but not yet used by viewer.

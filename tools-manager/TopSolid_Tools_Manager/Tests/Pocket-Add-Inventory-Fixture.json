@@ -1,0 +1,1408 @@
+﻿{
+  "source": {
+    "schema": "tsm-tool-pocket-setup-v1",
+    "version": "9.19.36",
+    "capturedUtc": "2026-11-26T13:40:02.3758032Z",
+    "machine": "B500",
+    "cam": "source",
+    "camPdmId": "SOURCE",
+    "project": "source",
+    "pockets": [
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pocket 2",
+        "nativePocketKey": "433",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 101",
+        "nativePocketKey": "607",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 102",
+        "nativePocketKey": "609",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 103",
+        "nativePocketKey": "611",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 104",
+        "nativePocketKey": "613",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-1",
+        "toolName": "TOOL-1",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-1",
+            "toolName": "TOOL-1",
+            "nativeToolKey": "1342",
+            "logicalPosition": "T5",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-1-REV-16",
+            "stickoutMm": 37,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 105",
+        "nativePocketKey": "615",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-2",
+        "toolName": "TOOL-2",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-2",
+            "toolName": "TOOL-2",
+            "nativeToolKey": "1395",
+            "logicalPosition": "T6",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-2-REV-14",
+            "stickoutMm": 31.7,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 106",
+        "nativePocketKey": "617",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-3",
+        "toolName": "TOOL-3",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-3",
+            "toolName": "TOOL-3",
+            "nativeToolKey": "1448",
+            "logicalPosition": "T7",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-3-REV-21",
+            "stickoutMm": 70.222349,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 107",
+        "nativePocketKey": "619",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 108",
+        "nativePocketKey": "621",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-11",
+        "toolName": "TOOL-11",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-11",
+            "toolName": "TOOL-11",
+            "nativeToolKey": "11532",
+            "logicalPosition": "T9",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-11-REV-15",
+            "stickoutMm": 19.6,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 109",
+        "nativePocketKey": "623",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-4",
+            "toolName": "TOOL-4",
+            "nativeToolKey": "1564",
+            "logicalPosition": "T10",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-4-REV-48",
+            "stickoutMm": 38.077228,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 110",
+        "nativePocketKey": "625",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-4",
+            "toolName": "TOOL-4",
+            "nativeToolKey": "1628",
+            "logicalPosition": "T11",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-4-REV-48",
+            "stickoutMm": 38.077228,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 111",
+        "nativePocketKey": "627",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-5",
+        "toolName": "TOOL-5",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-5",
+            "toolName": "TOOL-5",
+            "nativeToolKey": "1691",
+            "logicalPosition": "T12",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-5-REV-29",
+            "stickoutMm": 48.226101,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 112",
+        "nativePocketKey": "629",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-12",
+        "toolName": "TOOL-12",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-12",
+            "toolName": "TOOL-12",
+            "nativeToolKey": "19834",
+            "logicalPosition": "T13",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-12-REV-14",
+            "stickoutMm": 22,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 113",
+        "nativePocketKey": "631",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-6",
+        "toolName": "TOOL-6",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-6",
+            "toolName": "TOOL-6",
+            "nativeToolKey": "1795",
+            "logicalPosition": "T14",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-6-REV-22",
+            "stickoutMm": 20,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 114",
+        "nativePocketKey": "633",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-10",
+        "toolName": "TOOL-10",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-10",
+            "toolName": "TOOL-10",
+            "nativeToolKey": "4548",
+            "logicalPosition": "T15",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-10-REV-10",
+            "stickoutMm": 18,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 115",
+        "nativePocketKey": "635",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 116",
+        "nativePocketKey": "637",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-7",
+        "toolName": "TOOL-7",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-7",
+            "toolName": "TOOL-7",
+            "nativeToolKey": "1863",
+            "logicalPosition": "T17",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-7-REV-4",
+            "stickoutMm": 48.5943,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 117",
+        "nativePocketKey": "639",
+        "nativeCarrierKey": "431",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      }
+    ],
+    "unlocatedTools": [
+      {
+        "nativeToolKey": "2017",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "logicalPosition": "T1-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2065",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "logicalPosition": "T1-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2174",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "logicalPosition": "T2-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2222",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "logicalPosition": "T2-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      }
+    ],
+    "inventoryCoverage": "Complete",
+    "mountedAndUsedCount": 15,
+    "camInventory": [
+      {
+        "nativeToolKey": "1342",
+        "toolPdmId": "TOOL-1",
+        "toolName": "TOOL-1",
+        "toolNumber": "5",
+        "ownerTrace": [
+          {
+            "nativeKey": "1342",
+            "name": "Fonction outil 1",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T5",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-1-REV-16",
+        "stickoutMm": 37,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1395",
+        "toolPdmId": "TOOL-2",
+        "toolName": "TOOL-2",
+        "toolNumber": "6",
+        "ownerTrace": [
+          {
+            "nativeKey": "1395",
+            "name": "Fonction outil 2",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T6",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-2-REV-14",
+        "stickoutMm": 31.7,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1448",
+        "toolPdmId": "TOOL-3",
+        "toolName": "TOOL-3",
+        "toolNumber": "7",
+        "ownerTrace": [
+          {
+            "nativeKey": "1448",
+            "name": "Fonction outil 3",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T7",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-3-REV-21",
+        "stickoutMm": 70.222349,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1564",
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "10",
+        "ownerTrace": [
+          {
+            "nativeKey": "1564",
+            "name": "Fonction outil 5",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T10",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-4-REV-48",
+        "stickoutMm": 38.077228,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1628",
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "11",
+        "ownerTrace": [
+          {
+            "nativeKey": "1628",
+            "name": "Fonction outil 6",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T11",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-4-REV-48",
+        "stickoutMm": 38.077228,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1691",
+        "toolPdmId": "TOOL-5",
+        "toolName": "TOOL-5",
+        "toolNumber": "12",
+        "ownerTrace": [
+          {
+            "nativeKey": "1691",
+            "name": "Fonction outil 7",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T12",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-5-REV-29",
+        "stickoutMm": 48.226101,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1795",
+        "toolPdmId": "TOOL-6",
+        "toolName": "TOOL-6",
+        "toolNumber": "14",
+        "ownerTrace": [
+          {
+            "nativeKey": "1795",
+            "name": "Fonction outil 9",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T14",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-6-REV-22",
+        "stickoutMm": 20,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1863",
+        "toolPdmId": "TOOL-7",
+        "toolName": "TOOL-7",
+        "toolNumber": "17",
+        "ownerTrace": [
+          {
+            "nativeKey": "1863",
+            "name": "Fonction outil 10",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T17",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-7-REV-4",
+        "stickoutMm": 48.5943,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2017",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "ownerTrace": [
+          {
+            "nativeKey": "2017",
+            "name": "Fonction outil 11",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T1-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2065",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "ownerTrace": [
+          {
+            "nativeKey": "2065",
+            "name": "Fonction outil 12",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T1-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2174",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "ownerTrace": [
+          {
+            "nativeKey": "2174",
+            "name": "Fonction outil 14",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T2-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "2222",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "ownerTrace": [
+          {
+            "nativeKey": "2222",
+            "name": "Fonction outil 15",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T2-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "4548",
+        "toolPdmId": "TOOL-10",
+        "toolName": "TOOL-10",
+        "toolNumber": "15",
+        "ownerTrace": [
+          {
+            "nativeKey": "4548",
+            "name": "Fonction outil 16",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T15",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-10-REV-10",
+        "stickoutMm": 18,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "11532",
+        "toolPdmId": "TOOL-11",
+        "toolName": "TOOL-11",
+        "toolNumber": "9",
+        "ownerTrace": [
+          {
+            "nativeKey": "11532",
+            "name": "Fonction outil 17",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T9",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-11-REV-15",
+        "stickoutMm": 19.6,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "19834",
+        "toolPdmId": "TOOL-12",
+        "toolName": "TOOL-12",
+        "toolNumber": "13",
+        "ownerTrace": [
+          {
+            "nativeKey": "19834",
+            "name": "Fonction outil 18",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T13",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-12-REV-14",
+        "stickoutMm": 22,
+        "identityOrigin": "Typed PDM"
+      }
+    ],
+    "inventoryReadFailures": [],
+    "virtualInventoryStatus": "Enumerated"
+  },
+  "destination": {
+    "schema": "tsm-tool-pocket-setup-v1",
+    "version": "9.19.36",
+    "capturedUtc": "2026-11-26T13:40:04.9515654Z",
+    "machine": "B500",
+    "cam": "destination",
+    "camPdmId": "DESTINATION",
+    "project": "destination",
+    "pockets": [
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pocket 2",
+        "nativePocketKey": "442",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 101",
+        "nativePocketKey": "639",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 102",
+        "nativePocketKey": "641",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 103",
+        "nativePocketKey": "643",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 104",
+        "nativePocketKey": "645",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 105",
+        "nativePocketKey": "647",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 106",
+        "nativePocketKey": "649",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-13",
+        "toolName": "TOOL-13",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-13",
+            "toolName": "TOOL-13",
+            "nativeToolKey": "1281",
+            "logicalPosition": "T7",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-13-REV-24",
+            "stickoutMm": 68.222349,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 107",
+        "nativePocketKey": "651",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 108",
+        "nativePocketKey": "653",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-17",
+        "toolName": "TOOL-17",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-17",
+            "toolName": "TOOL-17",
+            "nativeToolKey": "21982",
+            "logicalPosition": "T9",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-17-REV-13",
+            "stickoutMm": 33,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 109",
+        "nativePocketKey": "655",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-4",
+            "toolName": "TOOL-4",
+            "nativeToolKey": "1395",
+            "logicalPosition": "T10",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-4-REV-48",
+            "stickoutMm": 30.077228,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 110",
+        "nativePocketKey": "657",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-4",
+            "toolName": "TOOL-4",
+            "nativeToolKey": "54942",
+            "logicalPosition": "T11",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-4-REV-48",
+            "stickoutMm": 38.077228,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 111",
+        "nativePocketKey": "659",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-5",
+        "toolName": "TOOL-5",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-5",
+            "toolName": "TOOL-5",
+            "nativeToolKey": "1520",
+            "logicalPosition": "T12",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-5-REV-29",
+            "stickoutMm": 48.226101,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 112",
+        "nativePocketKey": "661",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 113",
+        "nativePocketKey": "663",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-11",
+        "toolName": "TOOL-11",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-11",
+            "toolName": "TOOL-11",
+            "nativeToolKey": "23811",
+            "logicalPosition": "T14",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-11-REV-15",
+            "stickoutMm": 16.083538,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 114",
+        "nativePocketKey": "665",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-15",
+        "toolName": "TOOL-15",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-15",
+            "toolName": "TOOL-15",
+            "nativeToolKey": "8165",
+            "logicalPosition": "T15",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-15-REV-39",
+            "stickoutMm": 0,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 115",
+        "nativePocketKey": "667",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 0,
+        "toolPdmId": "",
+        "toolName": "",
+        "toolNumber": "",
+        "tools": []
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 116",
+        "nativePocketKey": "669",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-7",
+        "toolName": "TOOL-7",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-7",
+            "toolName": "TOOL-7",
+            "nativeToolKey": "1692",
+            "logicalPosition": "T17",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-7-REV-4",
+            "stickoutMm": 48.5943,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      },
+      {
+        "carrier": "Élément de machine 6",
+        "carrierKind": "toolholder",
+        "pocket": "Pot 117",
+        "nativePocketKey": "671",
+        "nativeCarrierKey": "440",
+        "pocketAmbiguous": false,
+        "toolCount": 1,
+        "toolPdmId": "TOOL-18",
+        "toolName": "TOOL-18",
+        "toolNumber": "",
+        "tools": [
+          {
+            "toolPdmId": "TOOL-18",
+            "toolName": "TOOL-18",
+            "nativeToolKey": "26973",
+            "logicalPosition": "T18",
+            "logicalCarrier": "TOURELLE",
+            "precisePdmId": "TOOL-18-REV-34",
+            "stickoutMm": 47.985633,
+            "identityOrigin": "Typed PDM"
+          }
+        ]
+      }
+    ],
+    "unlocatedTools": [
+      {
+        "nativeToolKey": "1743",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "logicalPosition": "T1-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1840",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "logicalPosition": "T2-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1947",
+        "toolPdmId": "TOOL-14",
+        "toolName": "TOOL-14",
+        "toolNumber": "3",
+        "logicalPosition": "T3-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-14-REV-16",
+        "stickoutMm": 72.712343,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "8853",
+        "toolPdmId": "TOOL-16",
+        "toolName": "TOOL-16",
+        "toolNumber": "4",
+        "logicalPosition": "T4-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-16-REV-16",
+        "stickoutMm": 66.924463,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "48764",
+        "toolPdmId": "TOOL-19",
+        "toolName": "TOOL-19",
+        "toolNumber": "1",
+        "logicalPosition": "T1-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-19-REV-21",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "49069",
+        "toolPdmId": "TOOL-20",
+        "toolName": "TOOL-20",
+        "toolNumber": "2",
+        "logicalPosition": "T2-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-20-REV-24",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      }
+    ],
+    "inventoryCoverage": "Complete",
+    "mountedAndUsedCount": 15,
+    "camInventory": [
+      {
+        "nativeToolKey": "1281",
+        "toolPdmId": "TOOL-13",
+        "toolName": "TOOL-13",
+        "toolNumber": "7",
+        "ownerTrace": [
+          {
+            "nativeKey": "1281",
+            "name": "Fonction outil 3",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T7",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-13-REV-24",
+        "stickoutMm": 68.222349,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1395",
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "10",
+        "ownerTrace": [
+          {
+            "nativeKey": "1395",
+            "name": "Fonction outil 5",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T10",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-4-REV-48",
+        "stickoutMm": 30.077228,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1520",
+        "toolPdmId": "TOOL-5",
+        "toolName": "TOOL-5",
+        "toolNumber": "12",
+        "ownerTrace": [
+          {
+            "nativeKey": "1520",
+            "name": "Fonction outil 7",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T12",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-5-REV-29",
+        "stickoutMm": 48.226101,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1692",
+        "toolPdmId": "TOOL-7",
+        "toolName": "TOOL-7",
+        "toolNumber": "17",
+        "ownerTrace": [
+          {
+            "nativeKey": "1692",
+            "name": "Fonction outil 10",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T17",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-7-REV-4",
+        "stickoutMm": 48.5943,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1743",
+        "toolPdmId": "TOOL-8",
+        "toolName": "TOOL-8",
+        "toolNumber": "1",
+        "ownerTrace": [
+          {
+            "nativeKey": "1743",
+            "name": "Fonction outil 11",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T1-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-8-REV-24",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1840",
+        "toolPdmId": "TOOL-9",
+        "toolName": "TOOL-9",
+        "toolNumber": "2",
+        "ownerTrace": [
+          {
+            "nativeKey": "1840",
+            "name": "Fonction outil 13",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T2-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-9-REV-26",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "1947",
+        "toolPdmId": "TOOL-14",
+        "toolName": "TOOL-14",
+        "toolNumber": "3",
+        "ownerTrace": [
+          {
+            "nativeKey": "1947",
+            "name": "Fonction outil 15",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T3-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-14-REV-16",
+        "stickoutMm": 72.712343,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "8165",
+        "toolPdmId": "TOOL-15",
+        "toolName": "TOOL-15",
+        "toolNumber": "15",
+        "ownerTrace": [
+          {
+            "nativeKey": "8165",
+            "name": "Fonction outil 17",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T15",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-15-REV-39",
+        "stickoutMm": 0,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "8853",
+        "toolPdmId": "TOOL-16",
+        "toolName": "TOOL-16",
+        "toolNumber": "4",
+        "ownerTrace": [
+          {
+            "nativeKey": "8853",
+            "name": "Fonction outil 18",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T4-P1",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-16-REV-16",
+        "stickoutMm": 66.924463,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "21982",
+        "toolPdmId": "TOOL-17",
+        "toolName": "TOOL-17",
+        "toolNumber": "9",
+        "ownerTrace": [
+          {
+            "nativeKey": "21982",
+            "name": "Fonction outil 21",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T9",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-17-REV-13",
+        "stickoutMm": 33,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "23811",
+        "toolPdmId": "TOOL-11",
+        "toolName": "TOOL-11",
+        "toolNumber": "14",
+        "ownerTrace": [
+          {
+            "nativeKey": "23811",
+            "name": "Fonction outil 22",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T14",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-11-REV-15",
+        "stickoutMm": 16.083538,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "26973",
+        "toolPdmId": "TOOL-18",
+        "toolName": "TOOL-18",
+        "toolNumber": "18",
+        "ownerTrace": [
+          {
+            "nativeKey": "26973",
+            "name": "Fonction outil 23",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T18",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-18-REV-34",
+        "stickoutMm": 47.985633,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "48764",
+        "toolPdmId": "TOOL-19",
+        "toolName": "TOOL-19",
+        "toolNumber": "1",
+        "ownerTrace": [
+          {
+            "nativeKey": "48764",
+            "name": "Fonction outil 24",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T1-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-19-REV-21",
+        "stickoutMm": 35.003,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "49069",
+        "toolPdmId": "TOOL-20",
+        "toolName": "TOOL-20",
+        "toolNumber": "2",
+        "ownerTrace": [
+          {
+            "nativeKey": "49069",
+            "name": "Fonction outil 25",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T2-P2",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-20-REV-24",
+        "stickoutMm": 40.999721,
+        "identityOrigin": "Typed PDM"
+      },
+      {
+        "nativeToolKey": "54942",
+        "toolPdmId": "TOOL-4",
+        "toolName": "TOOL-4",
+        "toolNumber": "11",
+        "ownerTrace": [
+          {
+            "nativeKey": "54942",
+            "name": "Fonction outil 26",
+            "isPocket": false,
+            "error": ""
+          }
+        ],
+        "logicalPosition": "T11",
+        "logicalCarrier": "TOURELLE",
+        "precisePdmId": "TOOL-4-REV-48",
+        "stickoutMm": 38.077228,
+        "identityOrigin": "Typed PDM"
+      }
+    ],
+    "inventoryReadFailures": [],
+    "virtualInventoryStatus": "Enumerated"
+  }
+}

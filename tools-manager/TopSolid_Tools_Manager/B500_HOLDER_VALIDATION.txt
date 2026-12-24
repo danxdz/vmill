@@ -1,0 +1,6 @@
+9.19.64
+Base: 9.19.63 Cutting Resolver.
+Actual previous B500 dossier (CAM revision 0_18): Chromium offline content test showed 18 tool candidates + 3 holder-shaped environment islands + 2 machine islands, zero offsets, no JS errors.
+Native tool holder hierarchy not established; preview is limited to matching triangle counts and bounds, machine frame evidence and exact CAM revision. No transformations added to environment geometry.
+Node syntax, mounting, cutting role, B500 holder selector tests passed. Static required source markers present. CMD BOM removed. Windows PowerShell checks not executed here.
+Cutting geometry stays gray until native shape match exists; latest uploaded mounting JSON identical to previous mounting JSON, no new cutting evidence.

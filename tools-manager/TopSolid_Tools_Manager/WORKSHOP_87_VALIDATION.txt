@@ -1,0 +1,7 @@
+9.19.87 TEST — visible machine blocks and Studio options
+PASS: nine existing Node regression suites; generated Dossier and Gamme JS syntax.
+PASS: actual B500 v86 dossier in offline in-memory Chromium (17 tools, 10 operations).
+PASS: 3 separate holder blocks, 5 station associations, T1 complete station at top of tool detail; all 3 blocks remain visible when station map is cleared and rebuilt without associations.
+PASS: both HTML pages have edge/shadow option controls; state updates; original source payload unchanged.
+PENDING: actual WebGL pixel comparison (WebGL context unavailable), saved HTML reopen verification, live TopSolid fresh export and Excel validation.
+Edges are mesh-derived sharp edges (30 degrees), not exact CAD edges. Studio options do not change the separate technical scene renderer. Candidate station associations are not certified physical P1/P2 assignments.

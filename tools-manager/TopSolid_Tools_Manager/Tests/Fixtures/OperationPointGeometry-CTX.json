@@ -1,0 +1,487 @@
+﻿{
+  "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+  "candidates": [
+    {
+      "asset": "tool-001",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1432",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&be8_0_14",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&be8_0_14#277",
+      "source_xyz_mm": [
+        0,
+        0,
+        -204.5
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1401",
+      "cam_xyz_mm": [
+        216.99999999877005,
+        0,
+        584.500000000589
+      ],
+      "transform": [
+        1,
+        0,
+        6.123031769111886e-17,
+        216.99999999877005,
+        0,
+        1,
+        0,
+        0,
+        -6.123031769111886e-17,
+        0,
+        1,
+        789.000000000589,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "asset": "tool-002",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#999",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf4_0_13",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf4_0_13#295",
+      "source_xyz_mm": [
+        -72.32907594353343,
+        0.29094817919361055,
+        -44.685551087159034
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#973",
+      "cam_xyz_mm": [
+        372.29094817785824,
+        257.32907594361717,
+        689.3144489137238
+      ],
+      "transform": [
+        -6.661338147750939e-16,
+        1,
+        1.1522675600123734e-12,
+        371.9999999987161,
+        -1,
+        -6.66133814008534e-16,
+        -6.652619859516177e-13,
+        185.00000000005397,
+        -6.65261985951617e-13,
+        -1.1522675600123738e-12,
+        1,
+        734.0000000008351,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "asset": "tool-003",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#6021",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&be4_2_24",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&be4_2_24#632",
+      "source_xyz_mm": [
+        -68.33124999999973,
+        0.10707304470267703,
+        -44.68176175978937
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#6003",
+      "cam_xyz_mm": [
+        595.3312499987697,
+        -0.10707304447587085,
+        689.3182382407992
+      ],
+      "transform": [
+        -1,
+        -1.2246005380384702e-16,
+        -5.5244575756244e-17,
+        526.99999999877,
+        1.2246005328780515e-16,
+        -1,
+        -2.6610475975519243e-12,
+        1.0791425715360663e-10,
+        -4.136655141279654e-17,
+        -2.6610484649136623e-12,
+        1.0000000000000002,
+        734.000000000589,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "asset": "tool-004",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1857",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bd9_0_13",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&bd9_0_13#376",
+      "source_xyz_mm": [
+        12.09680164846039,
+        0.08764884763122613,
+        -87.44280224698393
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1833",
+      "cam_xyz_mm": [
+        521.6947377429943,
+        -86.52750530406624,
+        634.8071977534979
+      ],
+      "transform": [
+        -0.8660254037844386,
+        -0.4999999999999999,
+        -3.9898639947466563e-17,
+        532.2146996989181,
+        0.5,
+        -0.8660254037844386,
+        -2.6610953024475137e-12,
+        -92.49999999986805,
+        1.3304960432003465e-12,
+        -2.304581872558664e-12,
+        0.9999999999999999,
+        722.2500000004659,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "asset": "tool-005",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#2765",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bec_0_15",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&bec_0_15#844",
+      "source_xyz_mm": [
+        8.499655024702902,
+        0.05577681050704431,
+        -107.53641247805979
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#2747",
+      "cam_xyz_mm": [
+        371.9442231884408,
+        -176.50034497502858,
+        626.4635875223001
+      ],
+      "transform": [
+        1.1102230246251557e-16,
+        -1,
+        -1.152267560012373e-12,
+        371.9999999988239,
+        1,
+        1.1102230476219498e-16,
+        -1.9957859578548497e-12,
+        -184.99999999994608,
+        1.9957859578548497e-12,
+        -1.1522675600123728e-12,
+        1,
+        734.000000000343,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "asset": "tool-006",
+      "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4173",
+      "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bde_0_1",
+      "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&bde_0_1#332",
+      "source_xyz_mm": [
+        3.0814879110195774e-30,
+        -3.0814879110195774e-30,
+        -117.50000000000001
+      ],
+      "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4143",
+      "cam_xyz_mm": [
+        294.49999999895215,
+        -134.23393758648277,
+        616.5000000004103
+      ],
+      "transform": [
+        0.5000000000000001,
+        -0.8660254037844386,
+        -1.1522369448535268e-12,
+        294.49999999881675,
+        0.8660254037844386,
+        0.5000000000000001,
+        -6.652089589410144e-13,
+        -134.23393758656093,
+        1.1522063296946814e-12,
+        -6.652619859516161e-13,
+        1,
+        734.0000000004103,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "index": "1",
+      "asset": "tool-002",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "3184",
+        "tool_element_id": "999",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1001",
+            "element_id": "1001",
+            "label": "Point piloté 1 Centre Auto",
+            "tool_element_id": "999",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 19,
+            "compensation_mm": [
+              257.3290759440759,
+              -372.29094817706385,
+              -689.3144489139817
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "2",
+      "asset": "tool-002",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "1138",
+        "tool_element_id": "999",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1001",
+            "element_id": "1001",
+            "label": "Point piloté 1 Centre Auto",
+            "tool_element_id": "999",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 6,
+            "compensation_mm": [
+              257.3290759440759,
+              -372.29094817706385,
+              -689.3144489139817
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "3",
+      "asset": "tool-001",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "1703",
+        "tool_element_id": "1432",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1434",
+            "element_id": "1434",
+            "label": "Point piloté 2 Bout",
+            "tool_element_id": "1432",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 3,
+            "compensation_mm": [
+              -216.99999999877008,
+              0,
+              -584.500000000589
+            ],
+            "geometry": {
+              "schema": "tsm-driven-point-geometry/1",
+              "status": "native_geometry_checked",
+              "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+              "point_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1434",
+              "tool_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1432",
+              "asset": "tool-001",
+              "source_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&be8_0_14",
+              "source_point_key": "19_2mmtsbog5jxurjznd2beasxqm4&be8_0_14#277",
+              "source_xyz_mm": [
+                0,
+                0,
+                -204.5
+              ],
+              "cam_occurrence_key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1401",
+              "cam_xyz_mm": [
+                216.99999999877005,
+                0,
+                584.500000000589
+              ],
+              "compensation_mm": [
+                -216.99999999877008,
+                0,
+                -584.500000000589
+              ],
+              "transform": [
+                1,
+                0,
+                6.123031769111886e-17,
+                216.99999999877005,
+                0,
+                1,
+                0,
+                0,
+                -6.123031769111886e-17,
+                0,
+                1,
+                789.000000000589,
+                0,
+                0,
+                0,
+                1
+              ],
+              "units": "mm",
+              "tolerance_mm": 0.001,
+              "method": "Exact source publication identity; rigid source-to-CAM projection; negative compensation equals native CAM point position"
+            }
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "4",
+      "asset": "tool-005",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "2856",
+        "tool_element_id": "2765",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#2767",
+            "element_id": "2767",
+            "label": "Point piloté 6 Centre Auto",
+            "tool_element_id": "2765",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 71,
+            "compensation_mm": [
+              176.50034497377828,
+              371.9442231891627,
+              -626.4635875222237
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "5",
+      "asset": "tool-006",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "4564",
+        "tool_element_id": "4173",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4175",
+            "element_id": "4175",
+            "label": "Point piloté 11 Bas",
+            "tool_element_id": "4173",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 4,
+            "compensation_mm": [
+              -31.000000000277613,
+              322.1614502072613,
+              -616.5000000001603
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "6",
+      "asset": "tool-004",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "4734",
+        "tool_element_id": "1857",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1859",
+            "element_id": "1859",
+            "label": "Point piloté 3 Centre Auto",
+            "tool_element_id": "1857",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 7,
+            "compensation_mm": [
+              495.064648557282,
+              185.91235115354598,
+              -634.8071977537281
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    },
+    {
+      "index": "7",
+      "asset": "tool-003",
+      "native_point_usage": {
+        "schema": "tsm-operation-driven-points/1",
+        "document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+        "operation_element_id": "3324",
+        "tool_element_id": "6021",
+        "complete": true,
+        "points": [
+          {
+            "key": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#6023",
+            "element_id": "6023",
+            "label": "Point piloté 13 Centre Auto",
+            "tool_element_id": "6021",
+            "source": "TopSolid stored toolpath OFFSET_NAME",
+            "offset_indices": [
+              "1"
+            ],
+            "motion_records": 10,
+            "compensation_mm": [
+              595.3312499987697,
+              -0.10707304264148906,
+              -689.3182382407995
+            ],
+            "geometry": null
+          }
+        ],
+        "errors": [],
+        "up_to_date": true
+      }
+    }
+  ]
+}

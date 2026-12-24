@@ -1,0 +1,61 @@
+# Dependencies and reproducible build output
+**/node_modules/
+/target/
+/apps/desktop/dist/
+/apps/desktop/.build-temp/
+/apps/desktop/src-tauri/gen/
+*.tsbuildinfo
+
+# Local CAD tessellation cache, CAM exports and WebView2 profiles
+/apps/desktop/cad/cache/
+/imports/
+/runtime/
+
+# Python and test runtime output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Logs and temporary editor files
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Local credentials and agent state
+.env
+.env.*
+!.env.example
+.codex/
+.agents/
+.aws/
+
+# Generated documentation and local reference archive
+/VMill-Docs-Demo.html
+/vericut.zip
+
+# Generated QA results (keep tests and their input fixtures)
+/qa/feed-calibration-results.csv
+/qa/ctx400-native-collision-report.json
+/qa/ctx400-controller-collision-result.json
+/qa/preview-move-handles.png
+/qa/preview-ui.png
+/qa/saved-project.json
+/qa/screenshot-full.png
+
+# Keep lockfiles, vendored runtime code/WASM, examples and test fixtures.
+# Do not blanket-ignore JSON, CAD assets, tests, or the legacy web runtime:
+# several are loaded by the application, build, documentation and tests.
+
+# Local full CAM capture and generated native audit
+/examples/ctx400-op10.vmill.json
+/qa/ctx400-native-example-audit.json

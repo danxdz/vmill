@@ -1,0 +1,10 @@
+v9.19.84 TEST — Focused preparation
+
+PASS: seven existing Node regression suites.
+PASS: full real B500 v83 dossier loaded offline via Chromium set_content, 17 tools and 7 operations.
+PASS: three reference branches isolated by STEP hierarchy; four CAM environment branches, including combined reference.
+PASS: INDEX 10105290 holder metadata recovered by matching asset in existing native CAM rows.
+PASS: manual holder selection by tool asset, independent across tools, individual preview.
+PASS: stock role confirmation independent of other branch roles.
+PASS: JavaScript syntax.
+LIMITS: actual file:// navigation blocked by test environment; GPU disabled; Windows/TopSolid live export and Excel rendering untested. No automatic physical holder mapping, no certified mount or composite render. Holder exports are separate views.

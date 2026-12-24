@@ -1,0 +1,4 @@
+v9.19.78 TEST
+Five Node regression scripts passed.
+Chromium focused test: 21 tool records, actual T3 mesh, separate camera views, roll/zoom/pan, independent detail state, HTML download with camera payload, coincident points, editable Excel text cells and 42 separate image anchors, valid workbook XML.
+Other tool meshes omitted from focused browser test. Windows TopSolid and Excel print preview pending. No new native T/D assignments.

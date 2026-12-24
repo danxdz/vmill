@@ -1,0 +1,32 @@
+TopSolid Tools Manager v9.19.98 TEST - typed publication reads
+
+Fixes an extraction defect observed in TopSolid.log on 2026-12-12:
+Try-GetPublishingValue tried incompatible getters sequentially to discover
+each publication's type. TopSolid logs full first-chance exception traces for
+these calls even when the application catches them. This affected both CAM
+exploration and documentation export.
+
+The function now reads IElements.GetTypeFullName once and dispatches only
+the corresponding getter. Unknown types and genuine read failures remain
+visible in the function report. Scalar values, references and geometry
+targets are retained. Section/profile publications are handled explicitly.
+No fallback probes, suppression of TopSolid logging, or CAD writes added.
+
+Portable; no add-in installed. Full v95 STEP-only viewer plus v96 native
+metadata improvements from v97 are preserved.
+
+PASS 156 existing behavioral tests and PowerShell parser/feature checks.
+PASS 28 existing native metadata assertions.
+PASS 45 new focused typed-publication assertions using synthetic services:
+     14 supported types, value/target retention, unknown types, native type
+     lookup failure and matching getter failure without cross-type retries.
+PASS workshop documentation Windows fixtures.
+PASS replay of captured OP1 data: 14 tools, 2345 parameters,
+     50 nonempty component identities/references preserved.
+API signatures checked against the installed TopSolid 7.20 Automation DLL.
+
+Live export timing and complete OP10 output have NOT been verified on v98.
+The user's ongoing v97 export is unchanged and cannot adopt this patch.
+Open v98 after the current run finishes to use the fix on a new export.
+See V97_VALIDATION.txt for inherited viewer and Excel checks.
+Exact turret transforms, P1/P2 and detailed cutter geometry remain unverified.

@@ -1,0 +1,31 @@
+{
+  "validation": "Offline reprocessing of captured live OP10 native source STEP; no TopSolid edits",
+  "cam": "OP10_Pi\u00e8ce TEST tournage",
+  "assets": 26,
+  "selection": {
+    "schema": "tsm-native-solid-signature/1",
+    "status": "unique_native_signature_checked",
+    "source_shape_key": "19_2mmtsbog5jxurjznd2beasxqm4&bee_0_1#142",
+    "signature": {
+      "volume_mm3": 157749.46712629622,
+      "face_count": 15,
+      "bounds_mm": [
+        [
+          -1.0000000710542735e-07,
+          -28.6500001,
+          -28.6500001
+        ],
+        [
+          115.0000001,
+          28.6500001,
+          28.650000100000007
+        ]
+      ]
+    },
+    "source_shape_count": 2,
+    "matched_shapes": 1,
+    "unexported_native_shapes": [
+      "19_2mmtsbog5jxurjznd2beasxqm4&bee_0_1#144"
+    ]
+  }
+}

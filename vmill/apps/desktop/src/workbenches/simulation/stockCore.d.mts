@@ -1,0 +1,1 @@
+export function cutStock(api:unknown,stock:{size:number[];center:number[]},points:unknown[],progress?:(p:number)=>void):Promise<{positions:number[];indices:number[];before:number;after:number;operations:number}>;

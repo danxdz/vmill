@@ -1,0 +1,9 @@
+Third-party render dependencies (user-supplied original files, unmodified).
+Three.js r160 and RoomEnvironment: MIT. https://github.com/mrdoob/three.js/tree/r160
+PartVeo renderer reference: https://github.com/danxdz/partveo/blob/feat/drawing-studio-one-app/generator-studio/static/render3d.js
+occt-import-js: LGPL-2.1. https://github.com/kovacsv/occt-import-js
+Open CASCADE Technology: LGPL-2.1 with OCCT exception. https://github.com/Open-Cascade-SAS/OCCT
+Upstream release referred to by user download instructions: https://github.com/kovacsv/occt-import-js/tree/0.0.23
+License and source links: https://github.com/kovacsv/occt-import-js/blob/0.0.23/LICENSE.md
+OCCT exception: https://github.com/Open-Cascade-SAS/OCCT/blob/master/OCCT_LGPL_EXCEPTION.txt
+The uploaded WASM and JS were verified to work together; precise upstream binary provenance has not been independently verified. For internal testing; verify corresponding source and redistribution obligations before public redistribution. Vendor files can be replaced and the HTML regenerated using Create-Gamme-Config.js or the native exporter.

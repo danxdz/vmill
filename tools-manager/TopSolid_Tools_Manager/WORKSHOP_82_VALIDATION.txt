@@ -1,0 +1,17 @@
+TopSolid Tools Manager v9.19.82 — OFFLINE RENDER BUNDLE (TEST)
+
+Extract the full ZIP into a new folder. Keep your existing working version.
+Run Run-TopSolid-Tools-Manager.cmd as before. The existing PowerShell/TopSolid requirements are unchanged.
+For the portable B500 ZIP, just open Gamme-Config.html in Edge/Chrome (WebGL must be allowed).
+No Python, Node, separate CAD library, or Internet is needed to open generated HTML.
+
+1. In Gamme Config, select Studio PartVeo in Rendu documentation.
+2. Click Importer STEP source and select the original matching TopSolid STEP files. OCCT starts lazily in an embedded worker; no manual loading of JS/WASM.
+3. Original geometry remains available in Technique. STEP matching uses exact exported filename, source bounding-box tolerance 0.15 mm, normals, and a color coverage guard. The bounding-box check is NOT proof of orientation or revision identity. Verify cutting points and colors in TopSolid.
+4. Save the prepared HTML to retain the selected views and imported meshes. Export Excel from the existing interface.
+
+Scope: Gamme Config renderer only; Dossier.html, machining extraction and Tool Sync are unchanged. Existing TopSolid export still uses GLB for legacy color/geometry; direct TS API appearance extraction has not been added. Native STEP colors are read, and color-space conversion is corrected. Incomplete colored STEP imports keep original meshes. No native TS STEP files from B500 were supplied; the portable B500 contains existing meshes and no newly imported STEP geometry.
+
+Validated: seven JS suites, real OCCT WASM with flange (4744 triangles) and generated colored assembly (344 triangles, normals, two colors); embedded worker runs offline in Chromium; payload retains 21 tools and 59 operations. WebGL context creation is disabled in this environment; full B500 UI render test timed out. Native Windows/TopSolid, exact STEP alignment, full Excel export and visual parity remain pending. file:// navigation was restricted by the test environment; embedded worker validated in offline browser document, not local-file launch.
+
+Vendor files and notices: Documentation/RenderVendor. This is a private test bundle, not a public release.

@@ -1,0 +1,50 @@
+{
+  "schema": "vmill-controller/1",
+  "continue_stops": false,
+  "channels": [
+    {
+      "id": 1,
+      "source": "; BLANK 80 X 60, TOP Z0, BOTTOM Z-20\n; T1 D12 FLAT END MILL\nG21 G17 G90 G94\nT1\nS3000 M3\n; FACE TO Z-8\nG0 X-46 Y-30 Z8\nG1 Z-8 F600\nG1 X46 F2400\nG1 Y-20 F2400\nG1 X-46 F2400\nG1 Y-10 F2400\nG1 X46 F2400\nG1 Y0 F2400\nG1 X-46 F2400\nG1 Y10 F2400\nG1 X46 F2400\nG1 Y20 F2400\nG1 X-46 F2400\nG1 Y30 F2400\nG1 X46 F2400\n; HELICAL CENTRE HOLE D20, PITCH 2, THROUGH Z-20\nG0 Z8\nG0 X4 Y0\nG1 Z-8 F600\nG3 X4 Y0 Z-10 I-4 J0 F1200\nG3 X4 Y0 Z-12 I-4 J0 F1200\nG3 X4 Y0 Z-14 I-4 J0 F1200\nG3 X4 Y0 Z-16 I-4 J0 F1200\nG3 X4 Y0 Z-18 I-4 J0 F1200\nG3 X4 Y0 Z-20 I-4 J0 F1200\nG3 X4 Y0 Z-22 I-4 J0 F1200\n; CLEAN HOLE WALL\nG3 X4 Y0 I-4 J0\n; POCKET D44 AT Z-14\nG1 Z-14 F600\nG1 X8 Y0 F1800\nG3 X8 Y0 I-8 J0\nG1 X12 Y0 F1800\nG3 X12 Y0 I-12 J0\nG1 X16 Y0 F1800\nG3 X16 Y0 I-16 J0\n; TROCHOIDAL EXTENSION INTO REMAINING MATERIAL\nG1 X21 Y0 F1800\nG1 X21 Y0 F1800\nG3 X21 Y0 I-3 J0\nG1 X23 Y0 F1800\nG3 X23 Y0 I-3 J0\nG1 X25 Y0 F1800\nG3 X25 Y0 I-3 J0\nG1 X27 Y0 F1800\nG3 X27 Y0 I-3 J0\nG1 X29 Y0 F1800\nG3 X29 Y0 I-3 J0\nG0 Z8\nM5\nM30",
+      "axes": [
+        {
+          "name": "X",
+          "target": "X",
+          "min": -300,
+          "max": 300,
+          "position": -46,
+          "rotary": false
+        },
+        {
+          "name": "Y",
+          "target": "Y",
+          "min": -300,
+          "max": 300,
+          "position": -30,
+          "rotary": false
+        },
+        {
+          "name": "Z",
+          "target": "Z",
+          "min": -300,
+          "max": 300,
+          "position": 8,
+          "rotary": false
+        }
+      ],
+      "tools": [
+        {
+          "slot": 1,
+          "radius": 6,
+          "length": 0,
+          "cut_length": 30,
+          "tip": "tool-demo"
+        }
+      ],
+      "offsets": {},
+      "tool_change": "direct"
+    }
+  ],
+  "files": {},
+  "macros": {},
+  "max_seconds": 120
+}

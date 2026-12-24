@@ -1,0 +1,32 @@
+{
+  "schema": "vmill-native-apt/1",
+  "status": "exported",
+  "cam_document_id": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31",
+  "files": [
+    {
+      "path": "NativeAPT/OP10_Pièce TEST tournage.apt",
+      "bytes": 9479,
+      "sha256": "14d5557297e544b1b814ee673f04f461a7fd53c7f54e4112fd418cef7a1ad272",
+      "goto_records": 138,
+      "circle_definitions": 7
+    }
+  ],
+  "messages": [],
+  "source_state_preserved": true,
+  "playback_ready": false,
+  "coordinate_frame": "exporter_native_unmapped",
+  "units": "exporter_defined",
+  "operation_keys": [
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#3182",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1140",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#1705",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#2858",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4562",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#4736",
+    "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_31#3326"
+  ],
+  "exporter": "C:\\Program Files\\TOPSOLID\\TopSolid 7.20\\bin\\PostProcessors\\TopSolid\\TopSolid_Apt_IBMmillturn.ini",
+  "seconds": 1.2833752999999999,
+  "validation_scope": "Production PowerShell APT export only; no full geometry re-export or APT playback validation",
+  "offline_checks": "Parser syntax, raw arc/cycle and original-byte preservation, path escape and empty-file guards; actual seven-operation APT fixture"
+}

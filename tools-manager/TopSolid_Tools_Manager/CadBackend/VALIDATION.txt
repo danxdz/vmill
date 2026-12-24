@@ -1,0 +1,23 @@
+Current drawing editor validation — 12 December 2026
+
+PASS portable runtime imports CadQuery 2.8 from its own directories, without user-site.
+PASS real montage environment and T25 STEP: 8 generated CAD views, 1717 CAD vertices.
+PASS ring bore retained in both section directions at 4.25 mm, exact area/radii.
+PASS XYZ HLR projections and unchanged original STEP.
+PASS loopback HTTP generation; foreign origins/hosts and filesystem paths rejected.
+PASS six dimension types, picking, place/drag/delete/undo/redo, per-view state and SVG.
+PASS 3D dimension placement and exact CAD vertex provenance; no numeric change on drag.
+PASS all 16 JavaScript suites, 156 PowerShell behavior checks and documentation fixtures.
+PENDING browser/GPU interaction review and a user-produced workbook containing new cuts.
+
+Older CAD preview validation (historical):
+
+CAD preview based on Tools Manager v9.19.90. No native TopSolid or deployment changes.
+PASS: CadQuery imported original B500 tool-002 (T6), tool-004 (T8), tool-005 (T12).
+PASS: 18 derived views (9 orthographic projections and 9 planar B-Rep cross-sections), analytic solid/face inventory.
+PASS: ring fixture: 339.2920065877 mm2 section area, retained inner loop, exact diameters 12/24 mm.
+PASS: SHA-256 correspondence of all three prepared source STEP files with embedded HTML sources.
+PASS: all 11 existing JavaScript test scripts, generated script syntax.
+PASS: offline Chromium B500 page selected T8 CAD section and generated configured-page image, no JS errors; 18 cache hits, 0 STEP conversions.
+PENDING: full Excel workbook, editable saved HTML round trip, arbitrary plane generation from GUI, direct 3D analytic face picking, Windows portable runtime packaging and live TopSolid use.
+No attempt to fix missing nested component colors, publish-only HTML or stickout anchor selection in this scoped CAD preview.

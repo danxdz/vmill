@@ -1,0 +1,44 @@
+TopSolid Tools Manager v9.19.100 TEST - one viewer, complete montage points
+
+Portable, no add-ins. Preserves native metadata extraction, typed getter
+dispatch and STEP-only documentation from v99.
+
+Removes Technique (origine) selection and its triangle-sorting painter.
+Studio PartVeo is initialized before any view or thumbnail is created.
+There is no Technique fallback on a Studio error; failed drawing clears
+the target and reports an unavailable preview. Both Dossier.html and
+Gamme-Config.html now use the same modern interface. The old Dossier
+navigation link is removed. Historical app packages are not deleted.
+
+LIVE read-only verification, 2026-12-12, OP1 - montage op2:
+Operation 1: Point pilote 14 Bout
+Operation 2: Point pilote 14 Bout
+Operation 3: Point pilote 18 Bout
+Operation 4: Point pilote 20 Bout
+Operation 5: Point pilote 8 Bout
+Operation 6: Point pilote 8 Bout
+Operation 7: Point pilote 18 Bout
+Operation 8: Point pilote 18 Bout
+Operation 9: Point pilote 22 Bas
+Operation 10: Point pilote 14 Bout
+All 10 paths complete, up to date, no point reader errors.
+Native identities and full labels are in V100_NATIVE_POINT_VALIDATION.json.
+No recalculation, postprocessing or CAM changes were performed.
+
+Checks: all 13 JavaScript suites pass, including the new single-viewer test
+(same entry points, no painter fallback, failed draw clears target, strict
+export failure propagation, renderer initialized before views).
+Five embedded JavaScript blocks pass syntax checks.
+Windows documentation fixtures pass. ZIP integrity passes.
+Inherited v99 checks: 156 behavioral, 28 metadata, 45 typed-publication,
+10 point assertions; no reader changes in this version.
+
+Limitations: GPU/browser rendering has not been visually revalidated here.
+Native point linkage to source STEP 3D markers remains unverified; active
+points are identified in the tool/operation lists. NC D numbers are not
+inferred from OFFSET_INDEX. Multi-point native path not observed in these
+10 operations; multi-point parsing is covered by synthetic tests.
+No full fresh OP10 export validated. Other native geometry limits remain.
+
+Start this extracted version for the next export. Existing exported HTML
+and an app already running cannot automatically adopt this update.

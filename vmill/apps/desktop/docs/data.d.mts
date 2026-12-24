@@ -1,0 +1,1 @@
+export function fromSnapshot(machine: unknown, assets?: unknown, options?: {title?:string;reference?:string;revision?:string;author?:string;operations?:unknown[]}): {schema:string;meta:Record<string,unknown>;parts:unknown[];operations:unknown[];controlPoints:unknown[];axes:unknown[]};

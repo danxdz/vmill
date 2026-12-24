@@ -1,0 +1,50 @@
+{
+  "bundle": "9.19.100 consolidated 2026-12-17",
+  "baseline": {
+    "file": "TopSolid_Tools_Manager_9.19.100_FULL_CLEAN_STARTUP_FIX.zip",
+    "sha256": "4a166dfcef635450f965778d7632673ba0a8a29a60f203edb17dcd3d84888714"
+  },
+  "overlays_in_order": [
+    {
+      "file": "TopSolid_9.19.100_Dossier_Reliability_Patch.zip",
+      "sha256": "fb0825d7aace50dde3833ceee53fbcb82612c3f08bdbd284f4b81f8ee4290709"
+    },
+    {
+      "file": "TopSolid_9.19.100_SPC_Fits_Angles_Zones_Patch.zip",
+      "sha256": "2fc0850ef22d60c424db671b8de2326bb92d2eac588b5a497467f4ff744e5630"
+    },
+    {
+      "file": "TopSolid_9.19.100_Turret_TwoViews_Patch.zip",
+      "sha256": "acaea48f6ad108c39b03175c8639fb79d7eef59f6731e3408e628784a3a2019a"
+    }
+  ],
+  "standalone_separate": {
+    "file": "SPC_Atelier_11.2.3_FULL_Standalone.zip",
+    "sha256": "b358df5fc4bb48c7b0598b8a494ab6946bc96f54d66c8040401a66219620ae2b",
+    "files_verified_byte_identical": 31
+  },
+  "runtime_files_verified_byte_identical": 1988,
+  "main_test_only_changes": [
+    "Tests/Test-DraftingNativeFallback.py: unsupported h7 instead of supported H7; explicit H7 test added",
+    "Tests/Test-DraftingIso.py: assert supported H7 review limits, retain all other blocking assertions"
+  ],
+  "validation": {
+    "viewer_js_suites": "31/31 passed",
+    "main_drafting_and_dossier_python_unittest_cases": "46/46 passed",
+    "browser_publication": "Dossier and Gamme-Config passed",
+    "actual_P606455_audit": "19 rows, 8 explicit and 5 ISO proposals, 6 unresolved",
+    "actual_PEIGNE_audit_main": "6 linear rows; standalone adds unresolved chamfer",
+    "windows_powershell_parser": "not run here",
+    "native_topsolid_live": "not run here",
+    "native_spc_import": "not run here",
+    "standalone_tests": "previous 59/59 result, package byte-identical; not repeated"
+  },
+  "local_changes": [
+    {
+      "date": "2026-12-20",
+      "file": "TopSolid_Tools_Manager/Modules/VMill-Machine.ps1",
+      "purpose": "Preserve native setup, geometry identities, result-stock/appearance/tool evidence in portable VMill packages",
+      "sha256": "a14027253c28c3c3e6f4dbbe9b792ce70c2d1fcb87263de83b2ec5a6e152e841"
+    }
+  ]
+}

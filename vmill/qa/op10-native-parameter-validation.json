@@ -1,0 +1,45 @@
+﻿{
+    "cam":  "OP10_Pièce TEST tournage",
+    "started":  "2026-12-20T18:35:02.2486164+01:00",
+    "finished":  "2026-12-20T18:35:08.3717794+01:00",
+    "dirty_before":  false,
+    "dirty_after":  false,
+    "tools":  [
+                  {
+                      "tool_id":  "999",
+                      "parameters":  199,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  },
+                  {
+                      "tool_id":  "1432",
+                      "parameters":  169,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  },
+                  {
+                      "tool_id":  "1857",
+                      "parameters":  186,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  },
+                  {
+                      "tool_id":  "2765",
+                      "parameters":  194,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  },
+                  {
+                      "tool_id":  "4173",
+                      "parameters":  169,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  },
+                  {
+                      "tool_id":  "6021",
+                      "parameters":  209,
+                      "read_errors":  0,
+                      "unsupported_formatters":  1
+                  }
+              ]
+}

@@ -1,0 +1,12 @@
+[package]
+name = "vmill-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+vmill-plugin-api = { path = "../../crates/vmill-plugin-api" }
+vmill-geometry-obj = { path = "../../plugins/geometry-obj" }
+vmill-machine-lathe = { path = "../../plugins/machine-lathe" }
+vmill-nc = { path = "../../crates/vmill-nc" }
+vmill-machine = { path = "../../crates/vmill-machine" }

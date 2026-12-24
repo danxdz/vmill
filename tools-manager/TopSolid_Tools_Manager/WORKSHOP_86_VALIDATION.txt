@@ -1,0 +1,9 @@
+v9.19.86 TEST — actual B500 64139 station preview
+PASS: eight existing JS test scripts, new Vericut metadata/station regression.
+PASS: real OCCT WASM import of 17 environment meshes after render-copy normalization.
+PASS: three station candidate previews / five linked tool rows; actual source transforms; no individual P1/P2 assignment.
+PASS: portable Gamme Config browser rendering (technical fallback), 17 tools, 10 operations, zero page errors.
+PASS: Dossier station hydration. Full Dossier browser initialization timed out; GPU and full Excel output pending.
+PASS: both HTML scripts syntax, original portable STEP/JSON/XLSX data unchanged.
+Pending: Windows PowerShell, live TopSolid CAD Design host/native holder read, GPU rendering.
+Candidate station component links rely on native Vericut station name/type plus unique geometry-envelope compatibility, not certified attachment or collision data. No automatic Excel assignment.

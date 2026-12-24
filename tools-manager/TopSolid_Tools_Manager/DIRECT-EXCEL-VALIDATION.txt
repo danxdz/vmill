@@ -1,0 +1,9 @@
+v9.19.59 — Direct HTML Excel export / restoration
+
+- Native dossier generation uses selected compatible Excel template, or Atelier Pro v5.3 when no compatible template is selected.
+- Exporter Excel at the top of the HTML downloads a new XLSX with the current prepared tool images. The original workbook cells, formulas, template layout and non-generated images are preserved; generated drawing sizes are fitted uniformly.
+- Images Excel remains for prepared montage PNGs and legacy Windows workflow. Native dossier requires original template-generated workbook for direct export; portable ZIP-only reports have no such workbook.
+- Existing native dossier recovery: extract original dossier ZIP; run Restore-Workshop-Excel.cmd and choose its folder. New workbook and HTML are written beside original; no TopSolid API or connection. The restore defaults to Atelier Pro v5.3. You can specify -TemplatePath and -DossierFolder using Restore-Workshop-Excel.ps1 directly. It does not import unsaved browser edits; save prepared HTML first if needed.
+- No mounting logic or physical tool/spindle transformations changed. Latest B500 evidence: 20 tools, 19 turret, 14 resolved pocket associations, zero verified transforms. Two part occurrences still have unresolved holder associations.
+
+Validation: JS syntax, existing mounting engine tests, real B500 HTML display, direct ZIP writer using a small test fixture, exact PNG replacement and drawing aspect ratio passed in Chromium with CPU rendering. PowerShell syntax/runtime, template bundle generation, restore command and actual Excel opening require Windows validation.

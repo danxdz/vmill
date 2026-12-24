@@ -1,0 +1,11 @@
+9.19.56 — Assembly scene separation (TEST)
+
+Browser verification (Chromium, CPU rendering, local HTML content):
+- Actual B500 native dossier: environment-001 split into 15 edge-connected mesh islands, all 34,578 triangles preserved. Machine reference-002 split into seven islands, all 6,900 triangles preserved.
+- Ten redundant reference mesh entries excluded from default scene catalogue. Eight logical tool rows and ten operation rows retained.
+- Independent visibility, parent open/add without duplicate geometry, zero offsets, source tool isolation, baseline reset, saved views, color and opacity round-trip: PASS.
+- B500, CTX400, HX400G portable ZIP import and isolated tool preview: PASS.
+- JavaScript syntax checked.
+
+Windows / TopSolid native export and Excel runtime: NOT TESTED HERE. Existing launchers and template engine preserved. Native PDM key and exact STL SHA256 checks must be verified on work PC.
+Mesh islands are not authoritative CAD occurrences: touching bodies may remain merged; disconnected shells within one CAD body may split. No mapping to main/sub spindle, stock/finish or mounted turret frames inferred. Large meshes or >100 regions remain unsplit. Native mounting probe v0.8.1 results needed. Do not use for collision validation.

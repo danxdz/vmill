@@ -1,0 +1,14 @@
+9.19.62 TEST — Unified Excel export
+
+Input regression: user Gamme-Atelier (3).xlsx and Workshop-images (2).json.
+Original workbook: 9 embedded tool PNGs for 9 used-tool rows; 8 exact matches with supplied JSON, T1 view differs; one prepared montage PNG absent from workbook.
+Browser test (Chromium, CPU rendering, existing B500 v9.19.61 HTML geometry):
+PASS: main Exporter Excel visible, duplicate image and initial workbook controls hidden.
+PASS: 17 original B500 native candidates remain visible (older preview dataset).
+PASS: real workbook fixture (mapping reconstructed from its nine existing row anchors) — 9/9 exact PNG replacements and 1/1 montage PNG.
+PASS: Outils and Operations worksheet XML, styles, theme and shared strings byte-identical.
+PASS: Montages sheet added; all XML/relationships parse and ZIP CRC valid.
+PASS: native static PNG fallback, no JavaScript errors.
+PASS: all original template files and native mounting/cutting modules unchanged.
+
+Pending: Windows PowerShell template anchor generation, Excel desktop opening/print layout, actual native TopSolid export. Windows test added for missing source preview slots. Recovery legacy flow retains separate montage files; normal HTML workflow embeds montage views in XLSX. The report lists operation-linked tools only, not the complete turret inventory. Cutter colors not changed; need Workshop-cutting.json to investigate current native extraction. This release does not certify mounting or machining safety.

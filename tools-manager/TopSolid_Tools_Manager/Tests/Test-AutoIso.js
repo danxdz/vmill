@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+for(const name of ['Gamme-Config','Dossier']){
+ const html=fs.readFileSync(path.join(__dirname,'../Documentation/'+name+'.template.html'),'utf8');
+ const entry={id:'tool',group:'Tools',mesh:{bounds:[[-20,-10,-10],[20,10,10]]}},machine={group:'Machine',frames:[{name:'Repère broche principale',matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},{name:'Repère contre broche',matrix:[1,0,0,0,0,1,0,0,0,0,1,1124,0,0,0,1]},{name:'Repère piloté',matrix:[1,0,0,290,0,1,0,0,0,0,1,900,0,0,0,1]}]},ctx=vm.createContext({data:{entries:[machine]},entries:new Map([['tool',entry],['context',{group:'CamContext'}]]),nativeFrames:e=>e.frames,nativeStickoutDimension:t=>t.points?{points:t.points.map(point=>({point}))}:null,nativeCutPoints:()=>[],cutPointUnits:()=>true,V:(a,b)=>a.map((v,i)=>v-b[i])});
+ for(const fn of ['qnorm','qmul','qaxis','viewQuat','matrixFor'])vm.runInContext(html.match(new RegExp('function '+fn+'\\([^\\n]+'))[0],ctx);
+ const a=html.indexOf('function isoDirectionCandidates('),b=html.indexOf('// Text axes',a);vm.runInContext(html.slice(a,b),ctx);
+ const candidates=ctx.isoDirectionCandidates();assert.equal(candidates.length,32);for(const q of candidates){const r=ctx.matrixFor(q);for(const i of [2,5,8])assert.ok(Math.abs(Math.abs(r[i])-1/Math.sqrt(3))<1e-8);assert.ok(Math.abs(Math.hypot(...q)-1)<1e-10)}
+ for(const dir of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){const t={asset:'tool',points:[dir.map(x=>x*20),[0,0,0]]},q=ctx.autoIsoView(t),p=ctx.isoProjection(q,dir);assert.ok(p[0]<-.1&&p[2]>.5);const next=ctx.nextIsoView(t,q);assert.ok(Math.abs(q.reduce((sum,x,i)=>sum+x*next[i],0))<.99999);}
+ const q=ctx.autoIsoView({asset:'context'}),d=ctx.isoProjection(q,[0,0,1]);assert.ok(d[0]>.7);assert.ok(Math.abs(d[1])<.01);assert.ok(html.includes('saved=spec&&setupCameraStates'));assert.ok(html.includes("preview_thumbnail:true},k,{q,z:defaultFitZoom"));assert.ok(html.includes('Iso suivante'));assert.ok(html.includes('b500PositioningCandidates(t,e,evidence,machine,frames)'));
+ console.log('PASS '+name+': 32 true ISO cameras, six cutting directions, cycle, MS-left native frame orientation and clean thumbnail path');
+}

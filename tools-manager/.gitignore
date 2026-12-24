@@ -1,0 +1,22 @@
+# Local native exports, drawing audits and diagnostics
+**/Cache/
+**/Drafting-audit-*/
+**/Draft-API-test-*/
+/Diagnostics/
+/DrawingCore/Validation/
+/TopSolid_Tools_Manager/Data/ResultStock-bindings.json
+/TopSolid_Tools_Manager/Drafting-reader-validation/
+/TopSolid_Tools_Manager/CadBackend/work/
+# Portable runtime is distributed separately; retain its inventory below.
+/TopSolid_Tools_Manager/CadBackend/runtime/*
+!/TopSolid_Tools_Manager/CadBackend/runtime/runtime-manifest.json
+!/TopSolid_Tools_Manager/CadBackend/runtime/LICENSE.txt
+**/__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+!.env.example
+/TopSolid_Tools_Manager/Documentation/VMILL-ZIP-Inspector.html

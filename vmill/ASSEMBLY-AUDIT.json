@@ -1,0 +1,76 @@
+[
+  {
+    "version": "0.7",
+    "applied": 46
+  },
+  {
+    "version": "0.8",
+    "applied": 19
+  },
+  {
+    "version": "0.9",
+    "applied": 14
+  },
+  {
+    "version": "0.9.1",
+    "applied": 5
+  },
+  {
+    "version": "0.10",
+    "applied": 7
+  },
+  {
+    "version": "0.11",
+    "applied": 23,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.12a",
+    "applied": 10,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.12b1",
+    "applied": 19,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.12c",
+    "applied": 16,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.12d",
+    "applied": 9,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.12e",
+    "applied": 3,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.13beta3",
+    "applied": 15,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.14",
+    "applied": 9,
+    "mismatches": [],
+    "source_bad": []
+  },
+  {
+    "version": "0.14b",
+    "applied": 8,
+    "mismatches": [],
+    "source_bad": []
+  }
+]

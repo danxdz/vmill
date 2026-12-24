@@ -1,0 +1,2202 @@
+{
+  "date": "2026-12-20",
+  "package": {
+    "path": "C:\\Users\\user\\Downloads\\topsolid-harness\\app\\VMill-v014b-full-source\\examples\\CTX400.TopPkg",
+    "bytes": 1861318,
+    "sha256": "2627062f26005186f2a4087265f680def1c0e4dc71c830af4d12af635f7f74d7"
+  },
+  "package_content_status": "Native binary package recorded, not independently imported or decoded. Already-loaded CTX model measured through live identities and matching previously exported native STEP revisions. Package-to-PDM content equivalence remains unverified.",
+  "native_documents": [
+    {
+      "name": "CTX400",
+      "id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+      "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Documents.NCMachineDocument",
+      "dirty": false
+    },
+    {
+      "name": "CTX 400e",
+      "id": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3",
+      "type": "TopSolid.Cad.Design.DB.Documents.AssemblyDocument",
+      "dirty": false
+    }
+  ],
+  "live_inventory": {
+    "read_only": true,
+    "active_command": "",
+    "cams": [
+      {
+        "name": "Piece contour Arnaut",
+        "revision": "19_2mmtsbog5jxurjznd2beasxqm4&e9c_0_5",
+        "dirty_before": false,
+        "machine_documents": [
+          {
+            "name": "CTX400",
+            "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+            "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Documents.NCMachineDocument",
+            "groups": [
+              {
+                "id": 127,
+                "name": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+                "constituents": [
+                  {
+                    "id": 144,
+                    "name": "$TopSolid.Cam.NC.Kernel.DB.Machines.ElementName.Ground",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 1460,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3",
+                      "document_name": "CTX 400e"
+                    }
+                  },
+                  {
+                    "id": 1518,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_553_0_0",
+                      "document_name": "Tailstock"
+                    }
+                  },
+                  {
+                    "id": 1529,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_554_0_0",
+                      "document_name": "Tailstock Z element"
+                    }
+                  },
+                  {
+                    "id": 1536,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_552_0_0",
+                      "document_name": "bati"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 209,
+                "name": "Spindel",
+                "constituents": [
+                  {
+                    "id": 1506,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_546_0_0",
+                      "document_name": "main_spindle"
+                    }
+                  },
+                  {
+                    "id": 68,
+                    "name": "$TopSolid.Kernel.DB.D3.Documents.ElementName.AbsoluteFrame",
+                    "type": "TopSolid.Kernel.DB.D3.Frames.FrameEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 422,
+                    "name": "Broche",
+                    "type": "TopSolid.Kernel.DB.D3.Frames.FrameEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 208,
+                    "name": "NC-Maschinenelement 1",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 222,
+                "name": "X-Achse",
+                "constituents": [
+                  {
+                    "id": 1500,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_545_0_0",
+                      "document_name": "X"
+                    }
+                  },
+                  {
+                    "id": 221,
+                    "name": "NC-Maschinenelement 3",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 230,
+                "name": "Z-Achse",
+                "constituents": [
+                  {
+                    "id": 229,
+                    "name": "NC-Maschinenelement 4",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 239,
+                "name": "Reitstock",
+                "constituents": [
+                  {
+                    "id": 1564,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_551_0_0",
+                      "document_name": "046__54_TAILSTOCK_VM"
+                    }
+                  },
+                  {
+                    "id": 1550,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_549_0_0",
+                      "document_name": "046__54_BUSH_BUIL-IN_LI_CENT_VM"
+                    }
+                  },
+                  {
+                    "id": 1544,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_548_0_0",
+                      "document_name": "2706131_VM"
+                    }
+                  },
+                  {
+                    "id": 1556,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_550_0_0",
+                      "document_name": "2706130_VM"
+                    }
+                  },
+                  {
+                    "id": 238,
+                    "name": "NC-Maschinenelement 5",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 2170,
+                "name": "Tourelle",
+                "constituents": [
+                  {
+                    "id": 1512,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_547_0_3",
+                      "document_name": "Tourelle"
+                    }
+                  },
+                  {
+                    "id": 2169,
+                    "name": "Élément de machine 1",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              }
+            ],
+            "joints": [
+              {
+                "id": 251,
+                "name": "X",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  230,
+                  222
+                ],
+                "definition": [
+                  {
+                    "element_id": 230,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 222,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 1.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 60,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.372,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.152,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.372,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 279,
+                "name": "Z",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  230
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 230,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 1.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.757,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.122,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.757,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 385,
+                "name": "Z2",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  239
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 239,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 1.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.855,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.855,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 426,
+                "name": "Drehen 2",
+                "type": "Revolute",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.RevoluteJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  209
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 209,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartAxis3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartAxis3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Axis3D",
+                      "Origin": {
+                        "type": "TopSolid.Kernel.Automating.Point3D",
+                        "X": 0.0,
+                        "Y": 0.0,
+                        "Z": 0.0
+                      },
+                      "Direction": {
+                        "type": "TopSolid.Kernel.Automating.Direction3D",
+                        "X": 0.0,
+                        "Y": 0.0,
+                        "Z": -1.0
+                      }
+                    },
+                    "ExtentMin": -0.075,
+                    "ExtentMax": 0.075,
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": true
+                  },
+                  null,
+                  true,
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": -6283.185307179587,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 6283.185307179587,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 2573,
+                "name": "Pivot 1",
+                "type": "Revolute",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.RevoluteJointDefinitionEntity",
+                "rigid_groups": [
+                  222,
+                  2170
+                ],
+                "definition": [
+                  {
+                    "element_id": 222,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 2170,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartAxis3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartAxis3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Axis3D",
+                      "Origin": {
+                        "type": "TopSolid.Kernel.Automating.Point3D",
+                        "X": 0.37199999999877004,
+                        "Y": -6.311938037176274e-14,
+                        "Z": 0.822000000000589
+                      },
+                      "Direction": {
+                        "type": "TopSolid.Kernel.Automating.Direction3D",
+                        "X": 0.0,
+                        "Y": 1.3305239719032334e-12,
+                        "Z": -1.0
+                      }
+                    },
+                    "ExtentMin": -0.19,
+                    "ExtentMax": 0.19,
+                    "ElementId": {
+                      "element_id": 424,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  null,
+                  true,
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": -6.283185307179586,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 6.283185307179586,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "is_mechanism": true,
+            "ground_id": 127
+          }
+        ],
+        "machine": {
+          "id": 204,
+          "name": "Gildemeister CTX400 "
+        },
+        "postprocessor": "C:\\Users\\user\\AppData\\Local\\Temp\\PostProcessorBase.ini",
+        "dirty_after": false
+      },
+      {
+        "name": "OP10_Pièce TEST tournage",
+        "revision": "19_2mmtsbog5jxurjznd2beasxqm4&bf5_0_30",
+        "dirty_before": true,
+        "machine_documents": [
+          {
+            "name": "CTX400",
+            "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+            "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Documents.NCMachineDocument",
+            "groups": [
+              {
+                "id": 127,
+                "name": "$TopSolid.Cad.Design.DB.Documents.ElementName.GroundRigidGroup",
+                "constituents": [
+                  {
+                    "id": 144,
+                    "name": "$TopSolid.Cam.NC.Kernel.DB.Machines.ElementName.Ground",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 1460,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3",
+                      "document_name": "CTX 400e"
+                    }
+                  },
+                  {
+                    "id": 1518,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_553_0_0",
+                      "document_name": "Tailstock"
+                    }
+                  },
+                  {
+                    "id": 1529,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.AssemblyEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_554_0_0",
+                      "document_name": "Tailstock Z element"
+                    }
+                  },
+                  {
+                    "id": 1536,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_552_0_0",
+                      "document_name": "bati"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 209,
+                "name": "Spindel",
+                "constituents": [
+                  {
+                    "id": 1506,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_546_0_0",
+                      "document_name": "main_spindle"
+                    }
+                  },
+                  {
+                    "id": 68,
+                    "name": "$TopSolid.Kernel.DB.D3.Documents.ElementName.AbsoluteFrame",
+                    "type": "TopSolid.Kernel.DB.D3.Frames.FrameEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 422,
+                    "name": "Broche",
+                    "type": "TopSolid.Kernel.DB.D3.Frames.FrameEntity",
+                    "occurrence": false
+                  },
+                  {
+                    "id": 208,
+                    "name": "NC-Maschinenelement 1",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 222,
+                "name": "X-Achse",
+                "constituents": [
+                  {
+                    "id": 1500,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_545_0_0",
+                      "document_name": "X"
+                    }
+                  },
+                  {
+                    "id": 221,
+                    "name": "NC-Maschinenelement 3",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 230,
+                "name": "Z-Achse",
+                "constituents": [
+                  {
+                    "id": 229,
+                    "name": "NC-Maschinenelement 4",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 239,
+                "name": "Reitstock",
+                "constituents": [
+                  {
+                    "id": 1564,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_551_0_0",
+                      "document_name": "046__54_TAILSTOCK_VM"
+                    }
+                  },
+                  {
+                    "id": 1550,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_549_0_0",
+                      "document_name": "046__54_BUSH_BUIL-IN_LI_CENT_VM"
+                    }
+                  },
+                  {
+                    "id": 1544,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_548_0_0",
+                      "document_name": "2706131_VM"
+                    }
+                  },
+                  {
+                    "id": 1556,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_550_0_0",
+                      "document_name": "2706130_VM"
+                    }
+                  },
+                  {
+                    "id": 238,
+                    "name": "NC-Maschinenelement 5",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              },
+              {
+                "id": 2170,
+                "name": "Tourelle",
+                "constituents": [
+                  {
+                    "id": 1512,
+                    "name": "None",
+                    "type": "TopSolid.Cad.Design.DB.PartEntity",
+                    "occurrence": true,
+                    "definition": {
+                      "id": 32,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_547_0_3",
+                      "document_name": "Tourelle"
+                    }
+                  },
+                  {
+                    "id": 2169,
+                    "name": "Élément de machine 1",
+                    "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Entities.NCMachineRigidGroupDefinitionEntity",
+                    "occurrence": false
+                  }
+                ]
+              }
+            ],
+            "joints": [
+              {
+                "id": 251,
+                "name": "X",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  230,
+                  222
+                ],
+                "definition": [
+                  {
+                    "element_id": 230,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 222,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 1.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 60,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.372,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.152,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.372,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 279,
+                "name": "Z",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  230
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 230,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 1.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.757,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.122,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.757,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 385,
+                "name": "Z2",
+                "type": "Prismatic",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.PrismaticJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  239
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 239,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartDirection3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartDirection3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Direction3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 1.0
+                    },
+                    "HelpPoint": {
+                      "type": "TopSolid.Kernel.Automating.Point3D",
+                      "X": 0.0,
+                      "Y": 0.0,
+                      "Z": 0.0
+                    },
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.855,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 3
+                    },
+                    "UnitSymbol": "mm",
+                    "Value": 0.855,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 426,
+                "name": "Drehen 2",
+                "type": "Revolute",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.RevoluteJointDefinitionEntity",
+                "rigid_groups": [
+                  127,
+                  209
+                ],
+                "definition": [
+                  {
+                    "element_id": 127,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 209,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartAxis3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartAxis3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Axis3D",
+                      "Origin": {
+                        "type": "TopSolid.Kernel.Automating.Point3D",
+                        "X": 0.0,
+                        "Y": 0.0,
+                        "Z": 0.0
+                      },
+                      "Direction": {
+                        "type": "TopSolid.Kernel.Automating.Direction3D",
+                        "X": 0.0,
+                        "Y": 0.0,
+                        "Z": -1.0
+                      }
+                    },
+                    "ExtentMin": -0.075,
+                    "ExtentMax": 0.075,
+                    "ElementId": {
+                      "element_id": 62,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": true
+                  },
+                  null,
+                  true,
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": -6283.185307179587,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 6283.185307179587,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              },
+              {
+                "id": 2573,
+                "name": "Pivot 1",
+                "type": "Revolute",
+                "native_type": "TopSolid.Cad.Design.DB.Joints.RevoluteJointDefinitionEntity",
+                "rigid_groups": [
+                  222,
+                  2170
+                ],
+                "definition": [
+                  {
+                    "element_id": 222,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "element_id": 2170,
+                    "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                    "empty": false
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartAxis3D",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartAxis3DType",
+                      "value__": 2
+                    },
+                    "Geometry": {
+                      "type": "TopSolid.Kernel.Automating.Axis3D",
+                      "Origin": {
+                        "type": "TopSolid.Kernel.Automating.Point3D",
+                        "X": 0.37199999999877004,
+                        "Y": -6.311938037176274e-14,
+                        "Z": 0.822000000000589
+                      },
+                      "Direction": {
+                        "type": "TopSolid.Kernel.Automating.Direction3D",
+                        "X": 0.0,
+                        "Y": 1.3305239719032334e-12,
+                        "Z": -1.0
+                      }
+                    },
+                    "ExtentMin": -0.19,
+                    "ExtentMax": 0.19,
+                    "ElementId": {
+                      "element_id": 424,
+                      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16",
+                      "empty": false
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "IsReversed": false
+                  },
+                  null,
+                  true,
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 0.0,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": -6.283185307179586,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  },
+                  {
+                    "type": "TopSolid.Kernel.Automating.SmartReal",
+                    "Type": {
+                      "type": "TopSolid.Kernel.Automating.SmartRealType",
+                      "value__": 1
+                    },
+                    "UnitType": {
+                      "type": "TopSolid.Kernel.Automating.UnitType",
+                      "value__": 2
+                    },
+                    "UnitSymbol": "°",
+                    "Value": 6.283185307179586,
+                    "ElementId": {
+                      "element_id": 0,
+                      "revision": "None",
+                      "empty": true
+                    },
+                    "ItemLabel": {
+                      "type": "TopSolid.Kernel.Automating.ItemLabel",
+                      "Type": 0,
+                      "Id": 0,
+                      "Moniker": "",
+                      "Name": null,
+                      "IsEmpty": true
+                    },
+                    "Formula": null,
+                    "Tolerance": null,
+                    "ScriptType": {
+                      "type": "TopSolid.Kernel.Automating.ScriptType",
+                      "value__": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "is_mechanism": true,
+            "ground_id": 127
+          }
+        ],
+        "machine": {
+          "id": 204,
+          "name": "Gildemeister CTX400 "
+        },
+        "postprocessor": "C:\\Users\\user\\AppData\\Local\\Temp\\PostProcessorBase.ini",
+        "dirty_after": true
+      }
+    ],
+    "edited_document": {
+      "name": "CTX400",
+      "type": "TopSolid.Cam.NC.Kernel.DB.Machines.Documents.NCMachineDocument",
+      "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_9_1_16"
+    }
+  },
+  "live_source_parameters": {
+    "read_only": true,
+    "sources": [
+      {
+        "name": "CTX 400e",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_555_0_3",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 2,
+          "Integer": 1
+        },
+        "parameter_count": 16,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "Tailstock",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_553_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 2,
+          "Integer": 1
+        },
+        "parameter_count": 16,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "Tailstock Z element",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_554_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 2,
+          "Integer": 1
+        },
+        "parameter_count": 16,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "bati",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_552_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "main_spindle",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_546_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "X",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_545_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "046__54_TAILSTOCK_VM",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_551_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "046__54_BUSH_BUIL-IN_LI_CENT_VM",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_549_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "2706131_VM",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_548_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "2706130_VM",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_550_0_0",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      },
+      {
+        "name": "Tourelle",
+        "revision": "19_60c59ef6-f11e-4d2b-8a75-599be3b4bd54&2_547_0_3",
+        "dirty_before": false,
+        "real_parameters": [],
+        "parameter_types": {
+          "DateTime": 2,
+          "Text": 11,
+          "Enumeration": 1
+        },
+        "parameter_count": 14,
+        "parameters_truncated": false,
+        "dirty_after": false
+      }
+    ],
+    "parameter_unit_api": [
+      "Void GetRealUnit(TopSolid.Kernel.Automating.ElementId, TopSolid.Kernel.Automating.UnitType ByRef, System.String ByRef)",
+      "Void SetRealUnit(TopSolid.Kernel.Automating.ElementId, TopSolid.Kernel.Automating.UnitType, System.String)",
+      "Void SetSmartRealParameterCreationUnitAuto(TopSolid.Kernel.Automating.ElementId, Boolean)",
+      "Boolean IsSmartRealParameterCreationUnitAuto(TopSolid.Kernel.Automating.ElementId)",
+      "TopSolid.Kernel.Automating.UnitType GetToleranceUnit(TopSolid.Kernel.Automating.ElementId)"
+    ]
+  },
+  "dimensions": "ctx400-native-dimensions.json",
+  "source_revisions_match": true,
+  "source_dirty_flags_unchanged": true
+}

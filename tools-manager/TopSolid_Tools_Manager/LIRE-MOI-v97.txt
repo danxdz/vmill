@@ -1,0 +1,13 @@
+v9.19.97 TEST - consolidation v95 + v96
+
+Full v95 source ZIP is the baseline, not the recovered B500 HTML.
+Preserves STEP-only documentation, B500 candidate preparation, camera,
+ghosted secondary tools, edges on and shadows off.
+Adds native PDM/supplier/complementary references, component traversal,
+raw native parameter evidence and standalone read-only diagnostics.
+No add-in; portable operation retained.
+
+B500 placements remain documentary candidates. Exact turret transforms,
+P1/P2 assignments and detailed cutter geometry remain unverified.
+OP1 metadata validation does not validate OP10 or B500 mounting.
+See V97_VALIDATION.txt for current checks.
