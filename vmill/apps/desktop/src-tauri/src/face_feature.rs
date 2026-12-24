@@ -17,9 +17,7 @@ fn validate(f:&Feature)->Result<(),String>{
 }
 fn runtime()->Result<(PathBuf,PathBuf),String>{
  let exe=std::env::current_exe().map_err(|e|e.to_string())?;let root=exe.ancestors().map(|p|p.join("apps/desktop/cad")).find(|p|p.join("face_feature.py").is_file()).unwrap_or_else(||PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../cad"));
- let mut candidates=Vec::new();if let Some(v)=std::env::var_os("VMILL_CAD_PYTHON"){candidates.push(PathBuf::from(v));}candidates.push(root.join(".venv/Scripts/python.exe"));candidates.push(root.join("runtime/python.exe"));
- for parent in exe.ancestors(){if let Ok(entries)=std::fs::read_dir(parent){for entry in entries.flatten(){if entry.file_name().to_string_lossy().starts_with("TopSolid_Tools_Manager"){for suffix in ["TopSolid_Tools_Manager/CadBackend/runtime/python.exe","CadBackend/runtime/python.exe"]{candidates.push(entry.path().join(suffix));}}}}}
- Ok((candidates.into_iter().find(|p|p.is_file()).ok_or("Portable OCCT runtime unavailable")?,root))
+ Ok((super::cad::python_runtime(&exe,&root)?,root))
 }
 fn generate(request:serde_json::Value)->Result<Asset,String>{
  let(python,root)=runtime()?;let mut command=Command::new(python);command.arg(root.join("face_feature.py")).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());

@@ -3,8 +3,9 @@ use std::{path::{Path,PathBuf},process::{Command,Stdio},io::{BufRead,BufReader,R
 fn manager_folder(path:PathBuf)->Option<PathBuf>{
  if path.join("Export-VMillCAM.ps1").is_file(){Some(path)}else{let nested=path.join("TopSolid_Tools_Manager");nested.join("Export-VMillCAM.ps1").is_file().then_some(nested)}
 }
-fn manager()->Result<PathBuf,String>{
- let exe=std::env::current_exe().map_err(|e|e.to_string())?;
+fn manager()->Result<PathBuf,String>{manager_for(&std::env::current_exe().map_err(|e|e.to_string())?)}
+/// The one Tools Manager lookup: exporter and CAD runtime must use the same folder.
+pub(super) fn manager_for(exe:&Path)->Result<PathBuf,String>{
  if let Some(path)=std::env::var_os("VMILL_TOOLS_MANAGER"){return manager_folder(PathBuf::from(path)).ok_or("VMILL_TOOLS_MANAGER has no Export-VMillCAM.ps1".into());}
  for root in exe.ancestors(){let config=root.join("topsolid-import.json");if config.is_file(){
   let value:serde_json::Value=serde_json::from_slice(&std::fs::read(&config).map_err(|e|e.to_string())?).map_err(|e|format!("TopSolid import configuration: {e}"))?;

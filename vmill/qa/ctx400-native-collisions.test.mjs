@@ -1,9 +1,12 @@
-import {readFile,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';import {existsSync} from 'node:fs';import assert from 'node:assert/strict';
 const root=new URL('../',import.meta.url);
+const local=new URL(root+'qa/ctx400-native-example-audit.json');
+// The generated native audit stays local (it is excluded from Git).
+if(!existsSync(local)){console.log('SKIPPED: qa/ctx400-native-example-audit.json is missing');process.exit(0);}
 const {initPocketEngine}=await import(root+'apps/desktop/src/shared/pocketBoolean.mjs');
 const {CollisionScene}=await import(root+'apps/desktop/src/shared/collisionGeometry.mjs');
 await initPocketEngine(await readFile(new URL(root+'apps/desktop/src/vendor/manifold/manifold.wasm')));
-const data=JSON.parse(await readFile(new URL(root+'qa/ctx400-native-example-audit.json'),'utf8'));
+const data=JSON.parse(await readFile(local,'utf8'));
 const scene=new CollisionScene(),reports=[];
 try{
  for(const [i,m] of data.poses.entries()){

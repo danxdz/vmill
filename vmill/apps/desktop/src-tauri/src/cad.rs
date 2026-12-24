@@ -1,6 +1,6 @@
 //! Versioned native CAD-provider bridge. Only a fixed, bundled script is executed.
 use serde::{Deserialize,Serialize};
-use std::{io::Write, path::PathBuf,process::{Command,Stdio}};
+use std::{io::Write, path::{Path,PathBuf},process::{Command,Stdio}};
 use vmill_core::{Mat3,Pose,Vec3};
 pub type Triple=[f64;3];
 #[derive(Clone,Serialize,Deserialize)] pub struct Face {pub id:String,pub kind:String,pub center:Triple,pub origin:Option<Triple>,pub direction:Option<Triple>,pub radius:Option<f64>,pub positions:Vec<Triple>,#[serde(default)] pub normals:Vec<Triple>,#[serde(default)] pub color:Option<String>,pub indices:Vec<u32>}
@@ -12,6 +12,22 @@ pub type Triple=[f64;3];
 /// A kernel-independent rich selection snapshot. Future SolidCore adapter implements this trait.
 pub trait CadProvider {fn import(&self,source:&Source)->Result<Display,String>;}
 #[derive(Serialize,Deserialize)] struct CachedDisplay {step:String,display:Display}
+/// Portable Python with OCCT, shared by STEP import and sketch features.
+/// `topsolid-import.json` names the Tools Manager folder that contains it.
+pub(super) fn python_runtime(exe:&Path,root:&Path)->Result<PathBuf,String>{
+  let mut candidates=Vec::new();
+  if let Some(p)=std::env::var_os("VMILL_CAD_PYTHON"){candidates.push(PathBuf::from(p));}
+  candidates.push(root.join(if cfg!(windows){".venv/Scripts/python.exe"}else{".venv/bin/python"}));
+  candidates.push(root.join("runtime/python.exe"));
+  if let Ok(manager)=super::topsolid_export::manager_for(exe){candidates.push(manager.join("CadBackend/runtime/python.exe"));}
+  if cfg!(windows){for parent in exe.ancestors(){if let Ok(entries)=std::fs::read_dir(parent){for entry in entries.flatten(){
+      if entry.file_name().to_string_lossy().starts_with("TopSolid_Tools_Manager"){
+          candidates.push(entry.path().join("TopSolid_Tools_Manager/CadBackend/runtime/python.exe"));
+          candidates.push(entry.path().join("CadBackend/runtime/python.exe"));
+      }
+  }}}}
+  candidates.into_iter().find(|p|p.is_file()).ok_or("Portable STEP runtime unavailable. Install CadBackend/runtime in the Tools Manager folder named by topsolid-import.json, or set VMILL_CAD_PYTHON.".into())
+}
 pub struct OcctProvider;
 impl CadProvider for OcctProvider {
  fn import(&self,source:&Source)->Result<Display,String>{
@@ -20,17 +36,7 @@ impl CadProvider for OcctProvider {
   let exe=std::env::current_exe().map_err(|e|e.to_string())?;
   let root=exe.ancestors().map(|p|p.join("apps/desktop/cad")).find(|p|p.join("step_provider.py").is_file())
       .unwrap_or_else(||PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("cad"));
-  let mut candidates=Vec::new();
-  if let Some(p)=std::env::var_os("VMILL_CAD_PYTHON"){candidates.push(PathBuf::from(p));}
-  candidates.push(root.join(if cfg!(windows){".venv/Scripts/python.exe"}else{".venv/bin/python"}));
-  candidates.push(root.join("runtime/python.exe"));
-  if cfg!(windows){for parent in exe.ancestors(){if let Ok(entries)=std::fs::read_dir(parent){for entry in entries.flatten(){
-      if entry.file_name().to_string_lossy().starts_with("TopSolid_Tools_Manager"){
-          candidates.push(entry.path().join("TopSolid_Tools_Manager/CadBackend/runtime/python.exe"));
-          candidates.push(entry.path().join("CadBackend/runtime/python.exe"));
-      }
-  }}}}
-  let python=candidates.into_iter().find(|p|p.is_file()).ok_or("Portable STEP runtime unavailable. Set VMILL_CAD_PYTHON or place the existing Tools Manager bundle beside VMill.")?;
+  let python=python_runtime(&exe,&root)?;
   // Exact-source checked cache avoids re-tessellating STEP on each Open/Save.
   use std::hash::{Hash,Hasher};
   let mut hash=std::collections::hash_map::DefaultHasher::new();
@@ -98,4 +104,21 @@ pub fn align(old:Pose,source:Reference,target:Reference,reverse:bool,roll:f64)->
 #[cfg(test)]mod tests{use super::*;
  #[test]fn snap_point_and_axis(){let s=Reference{point:Vec3(2.,0.,0.),direction:Some(Vec3(1.,0.,0.))};let t=Reference{point:Vec3(4.,5.,6.),direction:Some(Vec3(0.,0.,1.))};let p=align(Pose::ID,s,t,false,0.).unwrap();assert!((p.transform(s.point)-t.point).len()<1e-9);assert!((p.rotation.apply(s.direction.unwrap())-t.direction.unwrap()).len()<1e-9);}
  #[test]fn opposite_alignment(){let s=Reference{point:Vec3::ZERO,direction:Some(Vec3(0.,0.,1.))};let p=align(Pose::ID,s,s,true,0.).unwrap();assert!((p.rotation.apply(Vec3(0.,0.,1.))-Vec3(0.,0.,-1.)).len()<1e-9);}
+}
+
+#[cfg(test)] mod runtime_tests{
+ use super::*;
+ #[test]fn runtime_is_found_through_the_configured_tools_manager(){
+  if std::env::var_os("VMILL_CAD_PYTHON").is_some()||std::env::var_os("VMILL_TOOLS_MANAGER").is_some(){return;}
+  let base=std::env::temp_dir().join(format!("vmill-runtime-{}",std::process::id()));
+  let manager=base.join("tools-manager/TopSolid_Tools_Manager");let runtime=manager.join("CadBackend/runtime");
+  std::fs::create_dir_all(&runtime).unwrap();std::fs::create_dir_all(base.join("vmill/target/debug")).unwrap();
+  std::fs::write(manager.join("Export-VMillCAM.ps1"),"").unwrap();
+  std::fs::write(base.join("vmill/topsolid-import.json"),r#"{"tools_manager":"../tools-manager/TopSolid_Tools_Manager"}"#).unwrap();
+  let exe=base.join("vmill/target/debug/vmill-desktop");let root=base.join("vmill/apps/desktop/cad");
+  let missing=python_runtime(&exe,&root);std::fs::write(runtime.join("python.exe"),"").unwrap();let found=python_runtime(&exe,&root);
+  let expected=std::fs::canonicalize(runtime.join("python.exe")).unwrap();let actual=found.and_then(|p|std::fs::canonicalize(p).map_err(|e|e.to_string()));
+  std::fs::remove_dir_all(&base).unwrap();
+  assert!(missing.unwrap_err().contains("topsolid-import.json"));assert_eq!(actual.unwrap(),expected);
+ }
 }
