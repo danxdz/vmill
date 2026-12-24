@@ -430,19 +430,57 @@ ZMW_3=I_R8[21]
     Assert-Equal $whatIf.Mode 'ctx' 'formula family preserved'
     Assert-Equal $whatIf.Zmw1 211.2 'CTX ZMW_1 calculated from source'
     Assert-Equal $whatIf.Zmw3 180 'CTX ZMW_3 calculated from source'
-    Assert-Equal $whatIf.FreeNose 4.5 'what-if grip edits transfer geometry'
-    Assert-Equal $sourceSetup.FreeNose 2 'source setup unchanged'
+    Assert-Equal $whatIf.Transfer -12 'what-if edits the pickup position'
+    Assert-Equal $sourceSetup.Transfer -14.5 'source setup unchanged'
     Assert-Equal $sourceSetup.RawExpressions[14] '-14.5' 'original R8 expression remains immutable'
     $review=Get-CtxStudioReviewText $sourceSetup $whatIf @{14=-12}
     Assert-True ($review.Contains('WHAT-IF') -and $review.Contains('NOT A VERIFIED SIEMENS PROGRAM')) 'review safety banner'
     Assert-True (-not $review.Contains('M30') -and -not $review.Contains('STOPRE')) 'review is not machine execution code'
+}
+Test-Case 'a pickup position beyond the part length is valid and keeps ZMW unchanged' {
+    $text="I_R8[2]=100`nI_R8[4]=120`nI_R8[8]=200`nI_R8[11]=60`nI_R8[14]={0} ;POSITION PRISE PIECE TRANSFERT`nI_R8[20]=I_R8[2]+I_R8[11]`nI_R8[21]=I_R8[4]+I_R8[11]-I_R8[14]`nZMW_1=I_R8[20]`nZMW_3=I_R8[21]"
+    $far=Read-CtxTransferSetupText ($text -f '-75') 'far';$zero=Read-CtxTransferSetupText ($text -f '0') 'zero'
+    Assert-Equal @($far.Warnings).Count 0 'no false grip or free-nose warning'
+    Assert-Equal @($zero.Warnings).Count 0 'zero is a position'
+    Assert-Equal $far.Zmw1 160 'ZMW_1';Assert-Equal $far.Zmw3 255 'ZMW_3 follows the source formula'
+    $far.Source='a<b>.MPF'
+    $html=New-CtxTransferHtml $far
+    Assert-True ($html.Contains('Pickup position I_R8[14]') -and $html.Contains('-75 mm')) 'report names the position'
+    Assert-True ($html.Contains('a&lt;b&gt;.MPF')) 'report text is encoded'
+}
+Test-Case 'no helper function is hidden by a built-in PowerShell alias' {
+    # Aliases win over functions: "H $name" ran Get-History, not the HTML encoder.
+    $aliases=@(Get-Alias | ForEach-Object {$_.Name})
+    foreach($file in @($mainScript)+@(Get-ChildItem -LiteralPath (Join-Path $root 'Modules') -Filter '*.ps1' -File | ForEach-Object {$_.FullName})){
+        $t=$null;$e=$null
+        $tree=[System.Management.Automation.Language.Parser]::ParseFile($file,[ref]$t,[ref]$e)
+        $hidden=@($tree.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst]},$true) | Where-Object {$aliases -contains $_.Name} | ForEach-Object {$_.Name})
+        Assert-Equal ($hidden -join ', ') '' ([IO.Path]::GetFileName($file))
+    }
+}
+Test-Case 'NC reader separates S1= from S and counts two-digit motion codes' {
+    $file=Join-Path ([IO.Path]::GetTempPath()) 'L1010.SPF'
+    try{
+        [IO.File]::WriteAllText($file,"N10 T=`"DRILL8`"`nTC(1)`nG97 S1=2000 M1=3`nG96 S=180 M3`nG95 F0.12`nG01 X10 Z5`nG00 Z30`nG1 X0")
+        $p=Parse-NcSubProgram $file @{}
+        Assert-Equal $p.Spindle 'G97 S1=2000 -> G96 S=180' 'no invented S=1'
+        Assert-Equal $p.MotionLines 3 'G01, G00 and G1'
+    }finally{if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file -Force}}
+}
+Test-Case 'WPD tool table reads the Q, L, R and H dimensions' {
+    $file=Join-Path ([IO.Path]::GetTempPath()) ('tsm-1_3-'+[guid]::NewGuid().ToString('N')+'.MPF')
+    try{
+        [IO.File]::WriteAllText($file,"MAG=1`nPL=5 ID=`"FRAISE D10`" TYP=120`nSN=2 D=1 Q=35.5 L=120.25 R=5 H=1")
+        $tool=@(Read-SiemensWpdToolTable $file)[0]
+        Assert-Equal $tool.Q 35.5 'Q';Assert-Equal $tool.L 120.25 'L';Assert-Equal $tool.R 5 'R';Assert-Equal $tool.H 1 'H'
+    }finally{if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file -Force}}
 }
 Test-Case 'partial CTX input keeps missing parameters unresolved' {
     $setup=Read-CtxTransferSetupText "I_R8[14]=-4`r`nI_R8[20]=100" 'incomplete'
     $candidate=Get-CtxStudioWhatIfSetup $setup @{}
     $checks=@(Get-CtxStudioChecks $candidate) -join '; '
     Assert-True ($checks.Contains('MISSING') -and $checks.Contains('I_R8[11]')) 'missing finished length is reported'
-    Assert-True ($null -eq $candidate.Finished -and $null -eq $candidate.FreeNose) 'no preset finished length injected'
+    Assert-True ($null -eq $candidate.Finished) 'no preset finished length injected'
 }
 Test-Case 'native app opens loaded WPD CTX studio directly' {
     $src=[IO.File]::ReadAllText($mainScript)
@@ -492,9 +530,10 @@ Test-Case 'WinForms recalculates during TextChanged and preserves active editing
     Assert-True ($native.Contains('Add_CellEndEdit') -and $native.Contains('$state.Overrides[$idx]=$number')) 'commit still occurs on edit completion'
     Assert-True ($native.Contains('Add_TextChanged({') -and $native.Contains('$diagram.Invalidate()')) 'reference stock diameter redraws on edit'
 }
-Test-Case 'reference stock drawing shows grip inside CB jaw outline and warns about CAD limits' {
+Test-Case 'reference stock drawing never presents the pickup position as a clamping length' {
     $native=[IO.File]::ReadAllText($studioModule)
-    Assert-True ($native.Contains('Draw-CtxStudioMachineJaws $g ($csFaceBefore-$gripW)')) 'CB jaws follow true grip span, on the stock envelope'
+    Assert-True ($native.Contains('CB clamping length is not in the setup file')) 'unknown clamping length is stated'
+    foreach($file in @($studioModule,$mainScript,(Join-Path $root 'CTX-Transfer-Reader.html'),(Join-Path $root 'CTX-Transfer-Prototype.html'))){Assert-True (-not [regex]::IsMatch([IO.File]::ReadAllText($file),'(?i)\bgripW\b|d\.grip|\.Grip\b|FreeNose')) ('no derived grip in '+[IO.Path]::GetFileName($file))}
     Assert-True ($native.Contains('Draw-CtxStudioStockEnvelope')) 'reference stock cylinder receives a shaded envelope'
     Assert-True ($native.Contains('Stock envelope ONLY (not finished CAD profile)')) 'real geometry is not invented'
     Assert-True ($native.Contains('Get-CtxStudioMachineMetrics $Setup.Finished $StockDiameterMm')) 'real aspect ratio preserved in machine view'
@@ -510,10 +549,10 @@ Test-Case 'machine axial layout shares one stock/chuck outside diameter scale' {
     Assert-True (-not $symbolic.ChuckDiameterKnown) 'missing chuck OD is labelled schematic'
     Assert-True ([Math]::Abs(($symbolic.LengthPx/$symbolic.StockDiameterPx)-(41.8/80)) -lt 0.00001) 'short part L/D still exact'
 }
-Test-Case 'axial machine drawing uses documented dimensioned stock and CB grip but no machine coordinates' {
+Test-Case 'axial machine drawing uses documented dimensioned stock but no machine coordinates' {
     $native=[IO.File]::ReadAllText($studioModule)
     Assert-True ($native.Contains('Draw-CtxStudioMachineSpindle') -and $native.Contains('Draw-CtxStudioMachineJaws')) 'opposed chucks and jaws rendered'
-    Assert-True ($native.Contains('($csFaceBefore-$gripW)')) 'CB jaw span measures the grip, not the whole finished length'
+    Assert-True ($native.Contains('($csFaceBefore-$jawW)') -and $native.Contains('($bpFace+$jawW)')) 'both jaw spans are the same symbol'
     Assert-True ($native.Contains('BP chuck OD:') -and $native.Contains('CB chuck OD:')) 'optional physical chuck diameter inputs'
     Assert-True ($native.Contains('Machine Z positions are not calculated') -or $native.Contains('machine Z positions are not calculated')) 'no fabricated positioning dimensions'
     Assert-True ($native.Contains('Add_TextChanged({& $recalc}')) 'optional chuck parameters update preview live'

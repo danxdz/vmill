@@ -4217,7 +4217,9 @@ function Export-ToolCatalog {
     $countComplete = 0
     $countHolders = 0
 
-    function H([object]$Value) {
+    # Not "H": the built-in alias of Get-History wins over a function, and the
+    # export stopped with 'Cannot convert value ... to System.Int64'.
+    function HE([object]$Value) {
         if ($null -eq $Value) { return '' }
         return [System.Net.WebUtility]::HtmlEncode([string]$Value)
     }
@@ -4315,25 +4317,25 @@ function Export-ToolCatalog {
         })
 
         $rowId = 'r' + $i
-        $n = H $r.Name
-        $role = H $r.Role
-        $tt = H $r.ToolType
-        $occ = H $r.ToolOccurrence
-        $sys = H $r.ToolingSystem
-        $man = H $r.Manufacturer
-        $mpn = H $r.ManufacturerPartNumber
-        $pn = H $r.PartNumber
-        $cpn = H $r.ComplementaryPartNumber
-        $desc = H $r.Description
-        $path = H $r.Path
-        $pdm = H $r.PdmId
-        $ext = H $r.Extension
-        $objType = H $r.ObjectType
-        $err = H $r.AnalyzeError
+        $n = HE $r.Name
+        $role = HE $r.Role
+        $tt = HE $r.ToolType
+        $occ = HE $r.ToolOccurrence
+        $sys = HE $r.ToolingSystem
+        $man = HE $r.Manufacturer
+        $mpn = HE $r.ManufacturerPartNumber
+        $pn = HE $r.PartNumber
+        $cpn = HE $r.ComplementaryPartNumber
+        $desc = HE $r.Description
+        $path = HE $r.Path
+        $pdm = HE $r.PdmId
+        $ext = HE $r.Extension
+        $objType = HE $r.ObjectType
+        $err = HE $r.AnalyzeError
 
-        $funcText = H $r.FullFunctionText
-        $paramText = H $r.FullParameterText
-        $asmText = H $r.AssemblyText
+        $funcText = HE $r.FullFunctionText
+        $paramText = HE $r.FullParameterText
+        $asmText = HE $r.AssemblyText
 
         $d = Format-NullableNumber $r.CuttingDiameterMm
         $lc = Format-NullableNumber $r.CuttingLengthMm
@@ -4351,11 +4353,11 @@ function Export-ToolCatalog {
             "$($r.Manufacturer) $($r.ManufacturerPartNumber) $($r.PartNumber) " +
             "$($r.ComplementaryPartNumber) $($r.Description) $($r.Path)"
         ).ToLowerInvariant()
-        $search = H $searchRaw
+        $search = HE $searchRaw
 
-        $dataRole = H ([string]$r.Role)
-        $dataType = H ([string]$r.ToolType)
-        $dataMan = H ([string]$r.Manufacturer)
+        $dataRole = HE ([string]$r.Role)
+        $dataType = HE ([string]$r.ToolType)
+        $dataMan = HE ([string]$r.Manufacturer)
 
         $imgTag = if ($imgRel) {
             "<img src='$imgRel' alt='tool preview'>"
@@ -4492,17 +4494,17 @@ function Export-ToolCatalog {
 
     $roleOptions = (
         @($roleValues | Sort-Object) |
-        ForEach-Object { "<option value='$(H $_)'>$(H $_)</option>" }
+        ForEach-Object { "<option value='$(HE $_)'>$(HE $_)</option>" }
     ) -join [Environment]::NewLine
 
     $typeOptions = (
         @($typeValues | Sort-Object) |
-        ForEach-Object { "<option value='$(H $_)'>$(H $_)</option>" }
+        ForEach-Object { "<option value='$(HE $_)'>$(HE $_)</option>" }
     ) -join [Environment]::NewLine
 
     $manufacturerOptions = (
         @($manufacturerValues | Sort-Object) |
-        ForEach-Object { "<option value='$(H $_)'>$(H $_)</option>" }
+        ForEach-Object { "<option value='$(HE $_)'>$(HE $_)</option>" }
     ) -join [Environment]::NewLine
 
     $generated=(Get-Date).ToString('yyyy-MM-dd HH:mm')
@@ -4959,8 +4961,8 @@ function Read-CtxTransferSetupText {
     $cut=if($mode -eq 'classic'){V 10}else{$null}
     $rear=if($mode -eq 'classic'){V 12}else{$null}
     $bar=if($mode -eq 'classic'){V 6}else{$null}
-    $grip=if($null -ne $transfer){[Math]::Abs([double]$transfer)}else{$null}
-    $freeNose=if($null -ne $finished -and $null -ne $transfer){[double]$finished+[double]$transfer}else{$null}
+    # I_R8[14] is the pickup POSITION ("POSITION PRISE PIECE TRANSFERT"), not the
+    # clamping length. The setup file does not contain a grip length or free nose.
 
     $zmw1=$null;$zmw3=$null
     if($zmwRaw.ContainsKey('ZMW_1')){$zmw1=Resolve-CtxNumericExpression ([string]$zmwRaw['ZMW_1']) $values}
@@ -4976,22 +4978,20 @@ function Read-CtxTransferSetupText {
     $warnings=New-Object System.Collections.ArrayList
     if($mode -eq 'unknown'){[void]$warnings.Add('Formula family not recognized automatically.')}
     if($null -eq $finished -or $finished -le 0){[void]$warnings.Add('Finished length is missing or invalid.')}
-    if($null -eq $grip -or $grip -le 0){[void]$warnings.Add('Transfer grip I_R8[14] is zero or missing.')}
-    if($null -ne $grip -and $null -ne $finished -and $grip -gt $finished){[void]$warnings.Add('Counter-spindle grip is longer than the finished part.')}
-    if($null -ne $freeNose -and $freeNose -lt 0){[void]$warnings.Add('Free nose is negative: finished length + transfer position < 0.')}
+    if($null -eq $transfer){[void]$warnings.Add('Transfer pickup position I_R8[14] is missing.')}
     if($mode -eq 'classic' -and $values.ContainsKey(13) -and [double]$values[13] -lt 0){[void]$warnings.Add('Classic safety I_R8[13] is negative.')}
 
     return [pscustomobject]@{
         Source=$SourceName;Mode=$mode;Text=$Text;RawExpressions=$raw;Values=$values;LineNumbers=$lineNo
         ZmwExpressions=$zmwRaw;BpSystem=$bpSys;CbSystem=$cbSys;BarDiameter=$bar;RawLength=$rawLen;Face=$face
-        Finished=$finished;Transfer=$transfer;Grip=$grip;FreeNose=$freeNose;CutWidth=$cut;RearStock=$rear
+        Finished=$finished;Transfer=$transfer;CutWidth=$cut;RearStock=$rear
         Zmw1=$zmw1;Zmw3=$zmw3;Warnings=@($warnings);ResolvedCount=$values.Count;AssignmentCount=$raw.Count
     }
 }
 
 function Get-CtxVariableMeaning {
     param([int]$Index,[string]$Mode)
-    $common=@{1='Pressure BP / main spindle';2='BP clamping-system length';3='Pressure CB / counter spindle';4='CB clamping-system length';14='Transfer grip position';18='CB origin adjustment'}
+    $common=@{1='Pressure BP / main spindle';2='BP clamping-system length';3='Pressure CB / counter spindle';4='CB clamping-system length';14='Transfer pickup position';18='CB origin adjustment'}
     if($common.ContainsKey($Index)){return $common[$Index]}
     if($Mode -eq 'ctx'){
         $m=@{5='BP jaw length';6='BP bore / jaw retract';7='CB collet length';8='Raw / part projection';9='Reference face cleanup (optional)';11='Finished part length';20='Calculated ZMW_1';21='Calculated ZMW_3'}
@@ -5053,26 +5053,26 @@ function Select-CtxSetupCandidate {
 
 function New-CtxTransferHtml {
     param($Setup)
-    function H($x){[Net.WebUtility]::HtmlEncode([string]$x)}
+    # Not "H": that is the built-in alias of Get-History and wins over a function.
+    function HE($x){[Net.WebUtility]::HtmlEncode([string]$x)}
     function F($x){if($null -eq $x){return '—'}return ('{0:0.###}' -f [double]$x)}
     $rows=New-Object Text.StringBuilder
     foreach($idx in @($Setup.RawExpressions.Keys | Sort-Object)){
         $val=if($Setup.Values.ContainsKey($idx)){F $Setup.Values[$idx]}else{'unresolved'}
-        [void]$rows.AppendLine("<tr><td>I_R8[$idx]</td><td>$(H $val)</td><td>$(H (Get-CtxVariableMeaning $idx $Setup.Mode))</td><td><code>$(H $Setup.RawExpressions[$idx])</code></td></tr>")
+        [void]$rows.AppendLine("<tr><td>I_R8[$idx]</td><td>$(HE $val)</td><td>$(HE (Get-CtxVariableMeaning $idx $Setup.Mode))</td><td><code>$(HE $Setup.RawExpressions[$idx])</code></td></tr>")
     }
     $warn=New-Object Text.StringBuilder
-    if(@($Setup.Warnings).Count -eq 0){[void]$warn.AppendLine("<div class='ok'>Geometry/formulas look coherent.</div>")}else{foreach($w in @($Setup.Warnings)){[void]$warn.AppendLine("<div class='warn'>$(H $w)</div>")}}
-    $gripPct=if($null -ne $Setup.Finished -and $Setup.Finished -gt 0 -and $null -ne $Setup.Grip){[Math]::Min(100,[Math]::Max(0,100*$Setup.Grip/$Setup.Finished))}else{0}
+    if(@($Setup.Warnings).Count -eq 0){[void]$warn.AppendLine("<div class='ok'>Geometry/formulas look coherent.</div>")}else{foreach($w in @($Setup.Warnings)){[void]$warn.AppendLine("<div class='warn'>$(HE $w)</div>")}}
     $modeLabel=if($Setup.Mode -eq 'ctx'){'CTX production · I_R8[20]/[21]'}elseif($Setup.Mode -eq 'classic'){'Classic transfer · I_R8[13]'}else{'Unknown / partial'}
     return @"
 <!doctype html><html><head><meta charset='utf-8'><title>CTX Transfer Setup</title><style>
-body{font-family:Segoe UI,Arial;margin:0;background:#eef2f7;color:#0f172a}header{background:#0f172a;color:white;padding:22px 28px}main{padding:22px;max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:white;border:1px solid #d7dde7;border-radius:12px;padding:14px}.k{font-size:12px;color:#64748b}.v{font-size:22px;font-weight:700;margin-top:4px}.diagram{background:white;border:1px solid #d7dde7;border-radius:12px;padding:18px;margin-top:14px}.row{display:flex;align-items:center;height:72px;margin:22px 0}.ms,.cs{width:18%;height:64px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.ms{background:#43a047}.cs{background:#ff9800}.cut{width:4%;height:46px;background:#ef4444}.part{position:relative;width:26%;height:38px;background:#1976d2}.grip{position:absolute;right:0;top:0;height:100%;width:${gripPct}%;background:#4dd0e1}.raw{width:8%;height:28px;background:#9ca3af}.gap{flex:1;border-top:2px dashed #94a3b8;margin:0 10px}table{width:100%;border-collapse:collapse;background:white;margin-top:14px}th,td{border:1px solid #d7dde7;padding:8px;text-align:left}th{background:#17212b;color:white}.ok,.warn{padding:10px;border-radius:8px;margin:6px 0}.ok{background:#dcfce7;color:#166534}.warn{background:#ffedd5;color:#9a3412}code{font-family:Consolas,monospace}.source{white-space:pre-wrap;max-height:340px;overflow:auto;background:#0b1020;color:#e5e7eb;padding:12px;border-radius:8px}</style></head><body>
-<header><h1>CTX / Transfer Setup Reader</h1><div>$(H $Setup.Source) · $(H $modeLabel)</div></header><main>
-<div class='grid'><div class='card'><div class='k'>BP system</div><div class='v'>$(F $Setup.BpSystem) mm</div></div><div class='card'><div class='k'>CB system</div><div class='v'>$(F $Setup.CbSystem) mm</div></div><div class='card'><div class='k'>Finished / grip</div><div class='v'>$(F $Setup.Finished) / $(F $Setup.Grip) mm</div></div><div class='card'><div class='k'>Free nose</div><div class='v'>$(F $Setup.FreeNose) mm</div></div><div class='card'><div class='k'>ZMW_1</div><div class='v'>$(F $Setup.Zmw1)</div></div><div class='card'><div class='k'>ZMW_3</div><div class='v'>$(F $Setup.Zmw3)</div></div><div class='card'><div class='k'>Resolved R8</div><div class='v'>$($Setup.ResolvedCount)/$($Setup.AssignmentCount)</div></div><div class='card'><div class='k'>Mode</div><div class='v'>$(H $Setup.Mode)</div></div></div>
-<div class='diagram'><h2>Transfer geometry</h2><div class='row'><div class='ms'>MS / BP</div><div class='cut'></div><div class='part'> <div class='grip'></div></div><div class='raw'></div><div class='gap'></div><div class='cs'>CS / CB</div></div><div>Blue = finished part · cyan = counter-spindle grip · red = cut zone · grey = raw/stock.</div></div>
+body{font-family:Segoe UI,Arial;margin:0;background:#eef2f7;color:#0f172a}header{background:#0f172a;color:white;padding:22px 28px}main{padding:22px;max-width:1250px;margin:auto}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:white;border:1px solid #d7dde7;border-radius:12px;padding:14px}.k{font-size:12px;color:#64748b}.v{font-size:22px;font-weight:700;margin-top:4px}.diagram{background:white;border:1px solid #d7dde7;border-radius:12px;padding:18px;margin-top:14px}.row{display:flex;align-items:center;height:72px;margin:22px 0}.ms,.cs{width:18%;height:64px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800}.ms{background:#43a047}.cs{background:#ff9800}.cut{width:4%;height:46px;background:#ef4444}.part{position:relative;width:26%;height:38px;background:#1976d2}.raw{width:8%;height:28px;background:#9ca3af}.gap{flex:1;border-top:2px dashed #94a3b8;margin:0 10px}table{width:100%;border-collapse:collapse;background:white;margin-top:14px}th,td{border:1px solid #d7dde7;padding:8px;text-align:left}th{background:#17212b;color:white}.ok,.warn{padding:10px;border-radius:8px;margin:6px 0}.ok{background:#dcfce7;color:#166534}.warn{background:#ffedd5;color:#9a3412}code{font-family:Consolas,monospace}.source{white-space:pre-wrap;max-height:340px;overflow:auto;background:#0b1020;color:#e5e7eb;padding:12px;border-radius:8px}</style></head><body>
+<header><h1>CTX / Transfer Setup Reader</h1><div>$(HE $Setup.Source) · $(HE $modeLabel)</div></header><main>
+<div class='grid'><div class='card'><div class='k'>BP system</div><div class='v'>$(F $Setup.BpSystem) mm</div></div><div class='card'><div class='k'>CB system</div><div class='v'>$(F $Setup.CbSystem) mm</div></div><div class='card'><div class='k'>Finished length</div><div class='v'>$(F $Setup.Finished) mm</div></div><div class='card'><div class='k'>Pickup position I_R8[14]</div><div class='v'>$(F $Setup.Transfer) mm</div></div><div class='card'><div class='k'>ZMW_1</div><div class='v'>$(F $Setup.Zmw1)</div></div><div class='card'><div class='k'>ZMW_3</div><div class='v'>$(F $Setup.Zmw3)</div></div><div class='card'><div class='k'>Resolved R8</div><div class='v'>$($Setup.ResolvedCount)/$($Setup.AssignmentCount)</div></div><div class='card'><div class='k'>Mode</div><div class='v'>$(HE $Setup.Mode)</div></div></div>
+<div class='diagram'><h2>Transfer geometry</h2><div class='row'><div class='ms'>MS / BP</div><div class='cut'></div><div class='part'></div><div class='raw'></div><div class='gap'></div><div class='cs'>CS / CB</div></div><div>Blue = finished part · red = cut zone · grey = raw/stock. The CB clamping length is not in the setup file.</div></div>
 <h2>Validation</h2>$($warn.ToString())
 <h2>I_R8 setup</h2><table><thead><tr><th>Variable</th><th>Resolved</th><th>Meaning</th><th>Source expression</th></tr></thead><tbody>$($rows.ToString())</tbody></table>
-<details><summary>Raw Siemens source</summary><pre class='source'>$(H $Setup.Text)</pre></details>
+<details><summary>Raw Siemens source</summary><pre class='source'>$(HE $Setup.Text)</pre></details>
 </main></body></html>
 "@
 }
@@ -5097,7 +5097,7 @@ function Show-CtxTransferSetupReader {
     [void]$layout.RowStyles.Add([Windows.Forms.RowStyle]::new([Windows.Forms.SizeType]::Absolute,150));[void]$layout.RowStyles.Add([Windows.Forms.RowStyle]::new([Windows.Forms.SizeType]::Percent,100));[void]$layout.RowStyles.Add([Windows.Forms.RowStyle]::new([Windows.Forms.SizeType]::Absolute,52));$f.Controls.Add($layout)
     $summary=[Windows.Forms.TextBox]::new();$summary.Dock='Fill';$summary.Multiline=$true;$summary.ReadOnly=$true;$summary.Font=[Drawing.Font]::new('Consolas',9);$summary.ScrollBars='Vertical'
     $warnings=if(@($setup.Warnings).Count){@($setup.Warnings)-join '; '}else{'OK'}
-    $summary.Text="SOURCE: $($setup.Source)`r`nMODE: $($setup.Mode)    R8 RESOLVED: $($setup.ResolvedCount)/$($setup.AssignmentCount)`r`nBP SYSTEM: $(Format-NullableNumber $setup.BpSystem) mm    CB SYSTEM: $(Format-NullableNumber $setup.CbSystem) mm`r`nFINISHED: $(Format-NullableNumber $setup.Finished) mm    GRIP: $(Format-NullableNumber $setup.Grip) mm    FREE NOSE: $(Format-NullableNumber $setup.FreeNose) mm`r`nZMW_1: $(Format-NullableNumber $setup.Zmw1)    ZMW_3: $(Format-NullableNumber $setup.Zmw3)`r`nVALIDATION: $warnings";$layout.Controls.Add($summary,0,0)
+    $summary.Text="SOURCE: $($setup.Source)`r`nMODE: $($setup.Mode)    R8 RESOLVED: $($setup.ResolvedCount)/$($setup.AssignmentCount)`r`nBP SYSTEM: $(Format-NullableNumber $setup.BpSystem) mm    CB SYSTEM: $(Format-NullableNumber $setup.CbSystem) mm`r`nFINISHED: $(Format-NullableNumber $setup.Finished) mm    PICKUP POSITION I_R8[14]: $(Format-NullableNumber $setup.Transfer) mm`r`nZMW_1: $(Format-NullableNumber $setup.Zmw1)    ZMW_3: $(Format-NullableNumber $setup.Zmw3)`r`nVALIDATION: $warnings";$layout.Controls.Add($summary,0,0)
     $grid=[Windows.Forms.DataGridView]::new();$grid.Dock='Fill';$grid.ReadOnly=$true;$grid.AllowUserToAddRows=$false;$grid.AllowUserToDeleteRows=$false;$grid.RowHeadersVisible=$false;$grid.SelectionMode='FullRowSelect';$grid.AutoSizeColumnsMode='Fill'
     [void]$grid.Columns.Add('Var','Variable');[void]$grid.Columns.Add('Value','Resolved value');[void]$grid.Columns.Add('Meaning','Meaning');[void]$grid.Columns.Add('Expr','Source expression')
     foreach($idx in @($setup.RawExpressions.Keys|Sort-Object)){$val=if($setup.Values.ContainsKey($idx)){Format-NullableNumber $setup.Values[$idx]}else{'unresolved'};[void]$grid.Rows.Add("I_R8[$idx]",$val,(Get-CtxVariableMeaning $idx $setup.Mode),[string]$setup.RawExpressions[$idx])};$layout.Controls.Add($grid,0,1)
@@ -5268,7 +5268,7 @@ function Parse-NcSubProgram {
                 $c -match '(?i)\bG9[4567]\b' -or
                 $c -match '(?i)\bS[134]?\s*=' -or
                 $c -match '(?i)(?<![A-Z0-9_])F\s*=?\s*[+\-]?(?:\d|\.)' -or
-                $c -match '(?i)\bG[0123]\b' -or
+                $c -match '(?i)\bG0?[0123]\b' -or
                 $c -match '(?i)\bCYCLE\d+\b|\bMCALL\b'
             ) {
                 return $true
@@ -5365,7 +5365,7 @@ function Parse-NcSubProgram {
 
         foreach ($m in [regex]::Matches(
             $code,
-            '(?i)(?<![A-Z0-9_])S\s*=?\s*([+\-]?(?:\d+(?:\.\d*)?|\.\d+))'
+            '(?i)(?<![A-Z0-9_])S\s*=?\s*([+\-]?(?:\d+(?:\.\d*)?|\.\d+))(?![\d.]*\s*=)'
         )) {
             $evt = (($mode + ' S=' + $m.Groups[1].Value).Trim())
             if (-not $speedEvents.Contains($evt)) { [void]$speedEvents.Add($evt) }
@@ -5381,7 +5381,7 @@ function Parse-NcSubProgram {
             }
         }
 
-        if ($code -match '(?i)\bG[0123]\b|\bCYCLE\d+\b|\bMCALL\b') {
+        if ($code -match '(?i)\bG0?[0123]\b|\bCYCLE\d+\b|\bMCALL\b') {
             $motionCount++
         }
     }
@@ -5629,7 +5629,7 @@ function Read-SiemensWpdToolTable {
         if ($line -match '(?i)\bD\s*=\s*([0-9]+)') { if (-not $current.DCode) { $current.DCode=[string]$matches[1] } }
         foreach ($key in @('Q','L','R','H')) {
             if ($null -eq $current[$key]) {
-                $mm = [regex]::Match($line,("(?i)(?:^|\\s){0}\\s*=\\s*([-+]?[0-9]+(?:[.,][0-9]+)?(?:[eE][-+]?[0-9]+)?)" -f $key))
+                $mm = [regex]::Match($line,("(?i)(?:^|\s){0}\s*=\s*([-+]?[0-9]+(?:[.,][0-9]+)?(?:[eE][-+]?[0-9]+)?)" -f $key))
                 if ($mm.Success) {
                     $v = 0.0
                     if ([double]::TryParse(($mm.Groups[1].Value -replace ',','.'),[Globalization.NumberStyles]::Float,[Globalization.CultureInfo]::InvariantCulture,[ref]$v)) { $current[$key]=$v }
@@ -5698,7 +5698,7 @@ function New-WpdOperationRow {
     return [pscustomobject]@{
         Program=$Program;Operation=$Operation;LocalOperation=$Operation;Channel=$Channel;WorkSpindle=''
         ActiveTool=$Tool;PreloadTool='';Spindle=$Speed;Feed=$Feed;SetMS='';TC='';Messages=''
-        MotionLines=@($Lines | Where-Object { $_ -match '(?i)\bG[0123]\b' }).Count
+        MotionLines=@($Lines | Where-Object { $_ -match '(?i)\bG0?[0123]\b' }).Count
         Machine='';Workpiece='';Drawing='';Material='';ProgramDate='';File=$File;Notes=''
         Details=$detail.ToString();ParserMode='wpd';ParsedLineCount=@($Lines).Count;TotalLineCount=@($Lines).Count
         PackageKind='WPD';NcToolName=$toolName;NcToolTypeCode=$typeCode;NcDCode=$DCode;Step=$Step
@@ -12046,8 +12046,7 @@ ZMW_3=I_R8[21]
     if($x.Mode -ne 'ctx'){throw "CTX mode expected, got $($x.Mode)"}
     if([Math]::Abs([double]$x.BpSystem-195.2) -gt 0.0001){throw "BP system: $($x.BpSystem)"}
     if([Math]::Abs([double]$x.CbSystem-178.0) -gt 0.0001){throw "CB system: $($x.CbSystem)"}
-    if([Math]::Abs([double]$x.Grip-14.5) -gt 0.0001){throw "Grip: $($x.Grip)"}
-    if([Math]::Abs([double]$x.FreeNose-2.0) -gt 0.0001){throw "Free nose: $($x.FreeNose)"}
+    if([Math]::Abs([double]$x.Transfer+14.5) -gt 0.0001){throw "Pickup position: $($x.Transfer)"}
     if([Math]::Abs([double]$x.Zmw1-211.2) -gt 0.0001){throw "ZMW_1: $($x.Zmw1)"}
     if([Math]::Abs([double]$x.Zmw3-180.0) -gt 0.0001){throw "ZMW_3: $($x.Zmw3)"}
     return 'CTX I_R8 expression resolver + transfer geometry passed.'
