@@ -1625,6 +1625,113 @@ Test-Case 'turning feed is mm/tr and must not appear as fz' {
     Assert-Equal $feed.Vf 10.2 'native feed speed kept separate from feed per revolution'
     Assert-True ($null -eq $feed.RPM) 'constant-surface-speed turning spindle RPM is not invented'
 }
+Test-Case 'numbers are never taken out of a TopSolid formula' {
+    Assert-True ($null -eq (ConvertTo-CamNumber 'Me.LongueurOutil*0,1')) 'formula is not a number'
+    Assert-True ($null -eq (ConvertTo-CamNumber '10mm+2mm')) 'expression is not a number'
+    Assert-Equal (ConvertTo-CamNumber '1 200,5 mm/min') 1200.5 'grouped thousands'
+    Assert-Equal (ConvertTo-CamNumber ('12'+[char]0x202F+'000 tr/min')) 12000 'narrow no-break space group'
+    Assert-Equal (ConvertTo-CamNumber '1E-05') 1E-05 'native exponent'
+    Assert-Equal (ConvertTo-CamNumber 12.5) 12.5 'plain numeric value'
+    $row={param($d,$i,$t='Real') [pscustomobject]@{DisplayValue=$d;InvariantValue=$i;ParameterType=$t}}
+    Assert-Equal (Get-CamLengthMm (& $row 'Me.LongueurOutil*0,1' '0.0035')) 3.5 'formula uses the native SI value'
+    Assert-Equal (Get-CamLengthMm (& $row '0,5' '0.0005')) 0.5 'unitless display uses the native SI value'
+    Assert-Equal (Get-CamLengthMm (& $row '12mm' '0.012')) 12 'displayed millimetres'
+    Assert-True ($null -eq (Get-CamLengthMm (& $row '0,5' ''))) 'length without any unit is not guessed'
+    Assert-True ($null -eq (Get-CamFeedMmMin (& $row '100%' '1' 'FeedRate'))) 'percentage is not mm/min'
+}
+Test-Case 'Ap and Ae use the exact native parameter on captured OP1 operations' {
+    $capture=[IO.File]::ReadAllText((Join-Path $root 'Tests\Fixtures\OperationPointGeometry-live.json')) | ConvertFrom-Json
+    $checked=0
+    foreach($op in $capture.operations){
+        $rows=@($op.offset_parameter_evidence | ForEach-Object {[pscustomobject]@{ParameterId=$_.full_name;Name=$_.label;SimpleName=$_.name;FullName=$_.full_name;DisplayValue=$_.display;InvariantValue=$_.invariant;ParameterType=$_.type;IsReadOnly=$false;Normalized=(Normalize-CamParameterName ($_.full_name+' '+$_.label))}})
+        $native=@($rows | Where-Object {$_.SimpleName -eq 'MaximalAxialDepthOfCut'})
+        if(-not $native.Count){continue}
+        $checked++
+        Assert-Equal (Get-CamOperationMetrics $rows $null).Ap ([Math]::Round([double]::Parse($native[0].InvariantValue,[Globalization.CultureInfo]::InvariantCulture)*1000,3)) 'Ap from MaximalAxialDepthOfCut'
+        Assert-Equal (Get-CamWritableRealParameterRow $rows 'Ap').SimpleName 'MaximalAxialDepthOfCut' 'never FinalAxialDepthOfCut'
+    }
+    Assert-True ($checked -ge 3) 'captured drilling operations were checked'
+}
+Test-Case 'Ap, Ae and passes ignore finishing depths, formulas and tool-life settings' {
+    # Names and expressions as TopSolid 7.20 returns them for chamfering and contouring.
+    $row={param($full,$d,$i,$t='Real') [pscustomobject]@{SimpleName=($full -split '@')[0];FullName=$full;DisplayValue=$d;InvariantValue=$i;ParameterType=$t;Normalized=(Normalize-CamParameterName $full)}}
+    $rows=@(
+      (& $row 'CutsNumber@ToolLifetimeTuningPrimitive|NCOperation' '0' '0' 'Integer'),
+      (& $row 'FinalAxialDepthOfCut@Strategy|NCOperation' '0mm' '0'),
+      (& $row 'FinalRadialDepthOfCut@Strategy|NCOperation' 'Me.DiamètreHautOutil*0,05' '0.0016'),
+      (& $row 'MaximalAxialDepthOfCut@Strategy|NCOperation' '2mm' '0.002'),
+      (& $row 'MaximalRadialDepthOfCut@Contouring|Strategy|NCOperation' '(Me.DiamètreBasOutil-2*Me.RayonCoinBasOutil)*0,25' '0.00775'),
+      (& $row 'NumberOfPasses@Strategy|NCOperation' '1' '1' 'Integer'),
+      (& $row 'RadialNumberOfDepthOfCut@Strategy|NCOperation' '4' '4' 'Integer'))
+    $m=Get-CamOperationMetrics $rows $null
+    Assert-Equal $m.Ap 2 'maximum axial depth, not the finishing depth'
+    Assert-Equal $m.Ae 7.75 'native value of the formula, neither 50 nor -2000'
+    Assert-Equal $m.Passes 1 'pass count, not the tool-life cut count'
+    Assert-True ($null -eq (Get-CamPassCount @($rows[0]))) 'tool-life setting alone gives no pass count'
+}
+function New-CamEditFixture {
+    if(-not ('TopSolid.Kernel.Automating.SmartReal' -as [type])){
+        Add-Type -TypeDefinition 'namespace TopSolid.Kernel.Automating { public enum UnitType { None, Length, Velocity, ToothFeedRate } public class SmartReal { public UnitType UnitType; public double Value; public SmartReal(UnitType unit,double value){UnitType=unit;Value=value;} } }'
+    }
+    $f=[pscustomobject]@{Log=(New-Object System.Collections.ArrayList);Values=@{};Live=@(11,22,33);Current=0;Ignore=$false;Events=(New-Object System.Collections.ArrayList)}
+    $f | Add-Member ScriptMethod Row {param($name,$context,$display,$type) [pscustomobject]@{ParameterId=$name;Name=$name;SimpleName=$name;FullName=($name+'@'+$context+'|NCOperation');DisplayValue=$display;InvariantValue='';ParameterType=$type;IsReadOnly=$false;Normalized=(Normalize-CamParameterName ($name+'@'+$context))}}
+    return $f
+}
+Test-Case 'CAM edit writes only the exact driver of the scanned operation, then waits for a manual save' {
+    $f=New-CamEditFixture
+    $rows=@(
+      $f.Row('AxialNumberOfDepthOfCut','Strategy','3','Integer'),$f.Row('RadialDepthOfCut','Strategy','6mm','Real'),
+      $f.Row('FinalAxialDepthOfCut','Strategy','0mm','Real'),$f.Row('AxialDepthOfCut','Strategy','1,5mm','Real'),
+      $f.Row('FeedrateMax','CuttingConditions','9000mm/min','Real'),$f.Row('ToothFeedrate','CuttingConditions','0,05mm/dent','Real'),
+      $f.Row('Feedrate','CuttingConditions','1200mm/min','Real'))
+    $m=Get-CamOperationMetrics $rows $null
+    Assert-Equal $m.Ap 1.5 'not the pass count, not the radial depth'
+    Assert-Equal $m.Ae 6 'radial depth'
+    $old=@($script:Documents,$script:Application,$script:CamOperations,$script:CamParameters)
+    try{
+        function To-CamExId {param($Id) $f.Current=$Id.Id;$Id}
+        function Get-CamOperationParameterRows {param($ExId) $rows}
+        $script:Documents=[pscustomobject]@{}
+        $script:Documents | Add-Member ScriptMethod GetDocument {param($d) [pscustomobject]@{IsEmpty=$false}}
+        $script:Documents | Add-Member ScriptMethod Open {param($d)}
+        $script:Documents | Add-Member ScriptMethod EnsureIsDirty {param($d)}
+        $script:Documents | Add-Member ScriptMethod Save {param($d) [void]$f.Events.Add('save')}
+        $script:Application=[pscustomobject]@{}
+        $script:Application | Add-Member ScriptMethod StartModification {param($n,$g) $true}
+        $script:Application | Add-Member ScriptMethod EndModification {param($ok,$g) [void]$f.Events.Add($(if($ok){'commit'}else{'rollback'}))}
+        $script:CamOperations=[pscustomobject]@{}
+        $script:CamOperations | Add-Member ScriptMethod GetOperations {param($d) @($f.Live | ForEach-Object {[pscustomobject]@{Id=$_}})}
+        $script:CamParameters=[pscustomobject]@{}
+        $script:CamParameters | Add-Member ScriptMethod SetValue {param($id,$v) [void]$f.Log.Add(('{0}:{1}={2}' -f $f.Current,$id,$v.Value.ToString([Globalization.CultureInfo]::InvariantCulture)));if(-not $f.Ignore){$f.Values[$id]=$v.Value};$true}
+        $script:CamParameters | Add-Member ScriptMethod GetValue {param($id) [pscustomobject]@{Value=$(if($f.Values.ContainsKey($id)){$f.Values[$id]}else{0.123})}}
+        $cam=[pscustomobject]@{Name='CAM';IdObject=1}
+        $op=[pscustomobject]@{Index=2;Element=[pscustomobject]@{Id=22};ToolDiameter=10}
+        [void](Set-CamOperationDrivers $cam $op @{Ap=2.0;Vf=600.0})
+        Assert-Equal (@($f.Log) -join ';') '22:Feedrate=0.01;22:AxialDepthOfCut=0.002' 'exact parameters'
+        Assert-Equal (@($f.Events) -join ';') 'commit' 'committed once, never saved'
+        # Somebody inserts an operation at the top: position 2 is now another one.
+        $f.Live=@(99,11,22,33);$f.Log.Clear();$f.Events.Clear()
+        [void](Set-CamOperationDrivers $cam $op @{Ae=4.0})
+        Assert-Equal (@($f.Log) -join ';') '22:RadialDepthOfCut=0.004' 'same operation after reordering'
+        $f.Live=@(99,11,33);$f.Log.Clear();$f.Events.Clear()
+        Assert-Throws {Set-CamOperationDrivers $cam $op @{Ae=4.0}} 'no longer in the CAM'
+        Assert-Equal $f.Log.Count 0 'deleted operation writes nothing'
+        Assert-Equal (@($f.Events) -join ';') 'rollback' 'deleted operation rolls back'
+        $f.Live=@(11,22,33);$f.Ignore=$true;$f.Values.Clear();$f.Events.Clear()
+        Assert-Throws {Set-CamOperationDrivers $cam $op @{Ap=2.5}} 'read-back differs'
+        Assert-Equal (@($f.Events) -join ';') 'rollback' 'failed read-back rolls back'
+        # Two parameters of the same name: refuse instead of choosing one.
+        $rows+=$f.Row('AxialDepthOfCut','Finishing','0,3mm','Real')
+        Assert-Throws {Set-CamOperationDrivers $cam $op @{Ap=2.0}} 'not directly writable'
+        Assert-True ($null -eq (Get-CamOperationMetrics $rows $null).Ap) 'conflicting values are not displayed as one'
+    }finally{$script:Documents,$script:Application,$script:CamOperations,$script:CamParameters=$old}
+}
+Test-Case 'by-reference TopSolid calls always pass a reference' {
+    foreach($file in @(Get-ChildItem -LiteralPath $root -Filter '*.ps1' -File)+@(Get-ChildItem -LiteralPath (Join-Path $root 'Modules') -Filter '*.ps1' -File)){
+        $text=[IO.File]::ReadAllText($file.FullName)
+        Assert-Equal ([regex]::Matches($text,'\.(?:EnsureIsDirty|Open)\(\$(?!stream|path)').Count) 0 ($file.Name+' calls without [ref]')
+    }
+}
 Test-Case 'workshop export retains all three different feed units' {
     $row=[pscustomobject]@{VfMmMin=3315.7;FMmRev=2.5;FzMm=0.5}
     $summary=Get-TsmOperationCuttingSummary $row
