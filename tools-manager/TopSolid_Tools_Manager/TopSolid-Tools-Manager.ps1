@@ -9187,13 +9187,37 @@ function Get-CamOperationParameters {
     return (Get-CamOperationParametersFromRows (Get-CamOperationParameterRows $ExId))
 }
 
+# Read a plain number with an optional unit. A formula such as
+# "Me.LongueurOutil*0,1" is NOT a number: never pick a digit out of it.
+function ConvertTo-CamReading {
+    param([string]$Text)
+    if([string]::IsNullOrWhiteSpace($Text)){return $null}
+    $clean=[regex]::Replace($Text,'[\u00A0\u202F\u2009]',' ').Trim()
+    $m=[regex]::Match($clean,'^([-+]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?|[-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][-+]?\d+)?)\s*(1/min|[^\d\s*+=()\-][^\d*+=()]*)?$')
+    if(-not $m.Success){return $null}
+    $value=Parse-NullableDouble ($m.Groups[1].Value.Replace(' ',''))
+    if($null -eq $value){return $null}
+    return [pscustomobject]@{Value=[double]$value;Unit=($m.Groups[2].Value.ToLowerInvariant() -replace '\s','')}
+}
+
 function ConvertTo-CamNumber {
     param($Value)
     if($null -eq $Value){return $null}
-    $text=[string]$Value
-    $m=[regex]::Match($text.Replace(',','.'),'[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?')
-    if(-not $m.Success){return $null}
-    return (Parse-NullableDouble $m.Value)
+    $reading=ConvertTo-CamReading ([string]$Value)
+    if($null -eq $reading){return $null}
+    return $reading.Value
+}
+
+# Displayed value when it carries a unit, otherwise the native invariant value,
+# which TopSolid gives in SI units (metres, metres/second). Unit 'si' marks it.
+function Get-CamRowReading {
+    param($Row)
+    if($null -eq $Row){return $null}
+    $display=ConvertTo-CamReading ([string]$Row.DisplayValue)
+    if($null -ne $display -and $display.Unit){return $display}
+    $invariant=ConvertTo-CamReading ([string]$Row.InvariantValue)
+    if($null -ne $invariant -and -not $invariant.Unit){return [pscustomobject]@{Value=$invariant.Value;Unit='si'}}
+    return $display
 }
 
 function Find-CamParameterRow {
@@ -9208,47 +9232,77 @@ function Find-CamParameterRow {
     return $null
 }
 
-function Get-CamParameterNumber {
+# Exact native parameter name, without its category.
+function Get-CamParameterSimpleName {
     param($Row)
-    if($null -eq $Row){return $null}
-    $v=if($Row.DisplayValue){$Row.DisplayValue}else{$Row.InvariantValue}
-    return (ConvertTo-CamNumber $v)
+    if($null -eq $Row){return ''}
+    $simple=[string]$Row.SimpleName
+    if(-not $simple){$simple=([string]$Row.FullName -split '@')[0]}
+    return $simple.Trim()
 }
 
+# The rows that ARE this cutting driver. Display, edit and read-back all use
+# this one lookup. Names are exact: "contains" matching once sent Ap to
+# FinalAxialDepthOfCut or RadialDepthOfCut and Vf to FeedrateMax.
+function Get-CamDriverRows {
+    param($Rows,[ValidateSet('Vc','Vf','Fz','Ap','Ae')][string]$Driver)
+    $primary=@{Vc='CuttingSpeed';Vf='Feedrate';Fz='ToothFeedrate'}
+    if($primary.ContainsKey($Driver)){
+        $name=$primary[$Driver];$full=$name+'@CuttingConditions|NCOperation'
+        return @($Rows | Where-Object {$null -ne $_ -and (Get-CamParameterSimpleName $_) -ieq $name -and [string]$_.FullName -ieq $full})
+    }
+    $names=if($Driver -eq 'Ap'){@('AxialDepthOfCut','MaximalAxialDepthOfCut','DepthOfCut','AxialStep')}
+           else{@('RadialDepthOfCut','MaximalRadialDepthOfCut','RadialStepover','SideStepover','ToolSideStepover')}
+    foreach($name in $names){
+        $hits=@($Rows | Where-Object {$null -ne $_ -and (Get-CamParameterSimpleName $_) -ieq $name})
+        if($hits.Count){return $hits}
+    }
+    return @()
+}
+
+function Get-CamParameterNumber {
+    param($Row)
+    $reading=Get-CamRowReading $Row
+    if($null -eq $reading){return $null}
+    return $reading.Value
+}
+
+# Unknown units return nothing: a blank cell is safer than a guessed value.
 function Get-CamLengthMm {
     param($Row)
-    $v=Get-CamParameterNumber $Row
-    if($null -eq $v){return $null}
-    $text=(([string]$Row.DisplayValue)+' '+([string]$Row.InvariantValue)).ToLowerInvariant()
-    if($text -match 'mm'){return [Math]::Round([double]$v,3)}
-    if($text -match '(?<!m)m(?!m)'){return [Math]::Round(([double]$v*1000.0),3)}
-    # TopSolid kernel length values are commonly SI metres.
-    if([Math]::Abs([double]$v) -lt 1.0){return [Math]::Round(([double]$v*1000.0),3)}
-    return [Math]::Round([double]$v,3)
+    $r=Get-CamRowReading $Row
+    if($null -eq $r){return $null}
+    $factor=switch -Exact ($r.Unit){'mm'{1.0}'cm'{10.0}'m'{1000.0}'in'{25.4}'"'{25.4}'si'{1000.0}default{$null}}
+    if($null -eq $factor){return $null}
+    return [Math]::Round(($r.Value*$factor),3)
+}
+
+# Same parameter in several categories: show it only when every value agrees.
+function Get-CamDriverLengthMm {
+    param($Rows,[string]$Driver)
+    $values=@(Get-CamDriverRows $Rows $Driver | ForEach-Object {Get-CamLengthMm $_} | Sort-Object -Unique)
+    if($values.Count -ne 1){return $null}
+    return $values[0]
 }
 
 function Get-CamSpeedMMin {
     param($Row)
-    $v=Get-CamParameterNumber $Row
-    if($null -eq $v){return $null}
-    $text=(([string]$Row.DisplayValue)+' '+([string]$Row.InvariantValue)).ToLowerInvariant()
-    if($text -match 'mm/min'){return [Math]::Round(([double]$v/1000.0),3)}
-    if($text -match 'm/min'){return [Math]::Round([double]$v,3)}
-    if($text -match 'm/s'){return [Math]::Round(([double]$v*60.0),3)}
-    if([Math]::Abs([double]$v) -lt 20.0){return [Math]::Round(([double]$v*60.0),3)}
-    return [Math]::Round([double]$v,3)
+    $r=Get-CamRowReading $Row
+    if($null -eq $r){return $null}
+    $factor=switch -Exact ($r.Unit){'m/min'{1.0}'mm/min'{0.001}'m/s'{60.0}'si'{60.0}default{$null}}
+    if($null -eq $factor){return $null}
+    return [Math]::Round(($r.Value*$factor),3)
 }
 
 function Get-CamFeedMmMin {
     param($Row)
-    $v=Get-CamParameterNumber $Row
-    if($null -eq $v){return $null}
-    $text=(([string]$Row.DisplayValue)+' '+([string]$Row.InvariantValue)).ToLowerInvariant()
-    if($text -match 'mm/min'){return [Math]::Round([double]$v,1)}
-    if($text -match 'm/min'){return [Math]::Round(([double]$v*1000.0),1)}
-    if($text -match 'm/s'){return [Math]::Round(([double]$v*60000.0),1)}
-    if([Math]::Abs([double]$v) -lt 20.0){return [Math]::Round(([double]$v*60000.0),1)}
-    return [Math]::Round([double]$v,1)
+    $r=Get-CamRowReading $Row
+    if($null -eq $r){return $null}
+    # A composite FeedRate may be mm/min, mm/tr or %: its bare number has no unit.
+    if($r.Unit -eq 'si' -and [string]$Row.ParameterType -match 'FeedRate'){return $null}
+    $factor=switch -Exact ($r.Unit){'mm/min'{1.0}'m/min'{1000.0}'m/s'{60000.0}'si'{60000.0}default{$null}}
+    if($null -eq $factor){return $null}
+    return [Math]::Round(($r.Value*$factor),1)
 }
 
 function Get-CamToothFeedMm {
@@ -9317,8 +9371,6 @@ function Get-CamOperationMetrics {
     $fRow=Get-CamPrimaryCuttingParameterRow $Rows 'ToolFeedrate'
     $fzRow=Get-CamPrimaryCuttingParameterRow $Rows 'ToothFeedrate'
     $rpmToolRow=Get-CamPrimaryCuttingParameterRow $Rows 'SpindleRate' 'Tool'
-    $apRow=Find-CamParameterRow $Rows @('AxialDepthOfCut','MaximalAxialDepthOfCut','DepthOfCut','AxialStep')
-    $aeRow=Find-CamParameterRow $Rows @('RadialDepthOfCut','MaximalRadialDepthOfCut','RadialStepover','SideStepover','ToolSideStepover')
     $vc=Get-CamSpeedMMin $vcRow
     $vf=Get-CamFeedMmMin $vfRow
     $f=Get-CamFeedMmRev $fRow
@@ -9332,55 +9384,62 @@ function Get-CamOperationMetrics {
     $coolantRow=Find-CamParameterRow $Rows @('Coolant','Arrosage','Lubric')
     return [pscustomobject]@{
         Vc=$vc;RPM=$rpm;Vf=$vf;F=$f;Fz=$fz
-        Ap=(Get-CamLengthMm $apRow);Ae=(Get-CamLengthMm $aeRow)
+        Ap=(Get-CamDriverLengthMm $Rows 'Ap');Ae=(Get-CamDriverLengthMm $Rows 'Ae')
         Passes=(Get-CamParameterNumber $passesRow)
         Coolant=$(if($null -ne $coolantRow){if($coolantRow.DisplayValue){$coolantRow.DisplayValue}else{$coolantRow.InvariantValue}}else{''})
     }
 }
 
-function Get-CamMatchingParameterRows {
-    param($Rows,[string[]]$Names)
-    $wanted=@($Names|ForEach-Object{Normalize-CamParameterName $_}|Where-Object{$_})
-    $hitRows=New-Object System.Collections.ArrayList
-    foreach($r in @($Rows)){
-        $n=[string]$r.Normalized
-        foreach($w in $wanted){
-            if($n -eq $w -or $n.EndsWith($w) -or $n.Contains($w)){
-                [void]$hitRows.Add($r);break
-            }
-        }
-    }
-    return @($hitRows)
-}
-
 function Get-CamWritableRealParameterRow {
-    param($Rows,[string[]]$Names)
-    $hitRows=@(Get-CamMatchingParameterRows $Rows $Names)
-    foreach($r in $hitRows){
-        $t=([string]$r.ParameterType).Trim()
-        if($t -match '(^|\.)Real$') { return $r }
-    }
-    return $null
+    param($Rows,[string]$Driver)
+    $hits=@(Get-CamDriverRows $Rows $Driver)
+    # Exactly one candidate, and it must be a plain Real. Never choose between two.
+    if($hits.Count -ne 1){return $null}
+    if(([string]$hits[0].ParameterType).Trim() -notmatch '(^|\.)Real$'){return $null}
+    return $hits[0]
 }
 
 function Get-CamDriverAvailability {
-    param($Rows,[string[]]$Names)
-    $hitRows=@(Get-CamMatchingParameterRows $Rows $Names)
-    $writable=$null
-    foreach($r in $hitRows){
-        $t=([string]$r.ParameterType).Trim()
-        if($t -match '(^|\.)Real$'){$writable=$r;break}
+    param($Rows,[string]$Driver)
+    $hits=@(Get-CamDriverRows $Rows $Driver)
+    if($hits.Count -eq 0){return [pscustomobject]@{Row=$null;Editable=$false;Note='not exposed by this operation'}}
+    if($hits.Count -gt 1){
+        return [pscustomobject]@{Row=$null;Editable=$false;Note=("TopSolid exposes {0} {1} parameters; edit this one in TopSolid" -f $hits.Count,(Get-CamParameterSimpleName $hits[0]))}
     }
-    if($null -ne $writable){
-        return [pscustomobject]@{Row=$writable;Editable=$true;Note=("Real driver: {0} (IsReadOnly={1}; SetValue + read-back will decide)" -f $writable.Name,$writable.IsReadOnly)}
+    $r=$hits[0]
+    if($null -ne (Get-CamWritableRealParameterRow $Rows $Driver)){
+        $note="Real driver: {0} (IsReadOnly={1}; SetValue + read-back will decide)" -f (Get-CamParameterSimpleName $r),$r.IsReadOnly
+        if($r.DisplayValue -and $null -eq (ConvertTo-CamReading ([string]$r.DisplayValue))){$note='Replaces the formula '+[string]$r.DisplayValue}
+        return [pscustomobject]@{Row=$r;Editable=$true;Note=$note}
     }
-    if($hitRows.Count -gt 0){
-        $r=$hitRows[0]
-        $why="type $($r.ParameterType)"
-        if(([string]$r.ParameterType) -match 'FeedRate|SpindleRate|Bound'){$why="composite $($r.ParameterType)"}
-        return [pscustomobject]@{Row=$r;Editable=$false;Note=("TopSolid exposes {0} ({1}); direct numeric write unavailable" -f $r.Name,$why)}
+    $why="type $($r.ParameterType)"
+    if(([string]$r.ParameterType) -match 'FeedRate|SpindleRate|Bound'){$why="composite $($r.ParameterType)"}
+    return [pscustomobject]@{Row=$r;Editable=$false;Note=("TopSolid exposes {0} ({1}); direct numeric write unavailable" -f $r.Name,$why)}
+}
+
+# Find the scanned operation again by its native identity. Its position in the
+# list changes as soon as somebody inserts, deletes or moves an operation.
+function Resolve-CamLiveOperation {
+    param($Document,$Operation)
+    $key=Get-CamElementCacheKey $Operation.Element
+    if(-not $key){throw 'CAM operation identity is missing. Use Open + scan, then edit again.'}
+    $hits=@($script:CamOperations.GetOperations($Document) | Where-Object {(Get-CamElementCacheKey $_) -ceq $key})
+    if($hits.Count -ne 1){throw 'This operation is no longer in the CAM. Use Open + scan, then edit again.'}
+    return $hits[0]
+}
+
+# Current value of one Real parameter in SI units, read from its exact ID.
+function Get-CamRealParameterSi {
+    param($ParameterId)
+    $value=$null
+    try{$smart=$script:CamParameters.GetValue($ParameterId);if($null -ne $smart){$value=$smart.Value}}catch{Write-SilentCatch $_}
+    if($null -eq $value){
+        try{$value=ConvertTo-CamNumber ([string]$script:CamParameters.ToInvariantStringValue($ParameterId))}catch{Write-SilentCatch $_}
     }
-    return [pscustomobject]@{Row=$null;Editable=$false;Note='not exposed by this operation'}
+    if($null -eq $value){return $null}
+    $value=[double]$value
+    if([double]::IsNaN($value) -or [double]::IsInfinity($value)){return $null}
+    return $value
 }
 
 function New-CamSmartReal {
@@ -9402,33 +9461,31 @@ function Set-CamOperationDrivers {
         if(-not $script:Application.StartModification('TopSolid Tools CAM parameter update',$true)){throw 'TopSolid refused CAM parameter modification.'}
         $started=$true
         $script:Documents.EnsureIsDirty([ref]$doc)
-        $ops=@($script:CamOperations.GetOperations($doc))
-        $opIndex=[int]$Operation.Index-1
-        if($opIndex -lt 0 -or $opIndex -ge $ops.Count){throw 'CAM operation index is out of bounds.'}
-        $ex=To-CamExId $ops[$opIndex]
+        $ex=To-CamExId (Resolve-CamLiveOperation $doc $Operation)
         if($null -eq $ex){throw 'This TopSolid build cannot convert the operation to ElementExId for editing.'}
         $rows=@(Get-CamOperationParameterRows $ex)
+        $written=New-Object System.Collections.ArrayList
 
         foreach($driver in @('Vc','RPM','Vf','Fz','Ap','Ae')){
             if(-not $Changes.ContainsKey($driver)){continue}
             $display=[double]$Changes[$driver]
-            $names=@();$api=$display;$unit=[TopSolid.Kernel.Automating.UnitType]::None
+            $source=$driver;$api=$display;$unit=[TopSolid.Kernel.Automating.UnitType]::None
             switch($driver){
-                'Vc' {$names=@('CuttingSpeed','VitesseCoupePiece','VitesseCoupe','Vc');$api=$display/60.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity}
+                'Vc' {$api=$display/60.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity}
                 'RPM' {
                     $d=ConvertTo-CamNumber $Operation.ToolDiameter
                     if($null -eq $d -or [double]$d -le 0){throw 'Tool diameter is required to convert RPM into TopSolid cutting speed.'}
                     $vc=$display*[Math]::PI*[double]$d/1000.0
-                    $names=@('CuttingSpeed','VitesseCoupePiece','VitesseCoupe','Vc');$api=$vc/60.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity
+                    $source='Vc';$api=$vc/60.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity
                 }
-                'Vf' {$names=@('ToolFeedrate','WorkFeedrate','Feedrate','Vf');$api=$display/60000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity}
-                'Fz' {$names=@('ToothFeedrate','FeedratePerTooth','Fz');$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::ToothFeedRate}
-                'Ap' {$names=@('AxialDepthOfCut','MaximalAxialDepthOfCut','DepthOfCut','AxialStep');$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Length}
-                'Ae' {$names=@('RadialDepthOfCut','MaximalRadialDepthOfCut','RadialStepover','SideStepover','ToolSideStepover');$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Length}
+                'Vf' {$api=$display/60000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Velocity}
+                'Fz' {$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::ToothFeedRate}
+                'Ap' {$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Length}
+                'Ae' {$api=$display/1000.0;$unit=[TopSolid.Kernel.Automating.UnitType]::Length}
             }
-            $target=Get-CamWritableRealParameterRow $rows $names
+            $target=Get-CamWritableRealParameterRow $rows $source
             if($null -eq $target){
-                $a=Get-CamDriverAvailability $rows $names
+                $a=Get-CamDriverAvailability $rows $source
                 throw "CAM $driver is not directly writable for operation #$($Operation.Index): $($a.Note)."
             }
             $smart=New-CamSmartReal $unit ([double]$api)
@@ -9436,25 +9493,35 @@ function Set-CamOperationDrivers {
             try{$changed=[bool]$script:CamParameters.SetValue($target.ParameterId,$smart)}catch{throw "TopSolid rejected $driver update: $($_.Exception.Message)"}
             $suffix=if($changed){'written'}else{'API returned unchanged; read-back will verify'}
             [void]$results.Add("$driver -> $display ($suffix)")
+            [void]$written.Add([pscustomobject]@{Driver=$driver;ParameterId=$target.ParameterId;Si=[double]$api})
+        }
+
+        # Check every written parameter BEFORE committing. Any difference rolls
+        # the whole edit back, including a value changed by a later driver.
+        foreach($w in $written){
+            $actual=Get-CamRealParameterSi $w.ParameterId
+            if($null -eq $actual){throw "$($w.Driver) could not be read back; the edit was cancelled."}
+            if([Math]::Abs($actual-$w.Si) -gt [Math]::Max(1e-9,[Math]::Abs($w.Si)*1e-6)){throw "$($w.Driver) read-back differs from the requested value; the edit was cancelled."}
         }
 
         $script:Application.EndModification($true,$true);$started=$false
-        $script:Documents.Save($doc)
+        # No automatic save: the operator checks the toolpath, then saves in TopSolid.
         return @($results)
     }catch{
-        if($started){try{$script:Application.EndModification($false,$false)}catch{ Write-SilentCatch $_ }}
-        throw
+        $failure=$_.Exception.Message
+        if($started){try{$script:Application.EndModification($false,$false)}catch{throw ('Edit failed and the rollback could not be confirmed. Inspect this CAM before saving. '+$failure)}}
+        throw $failure
     }
 }
 
 function Get-CamEditableDriverInfo {
     param($Operation)
     $rows=@($Operation.ParameterRows)
-    $vc=Get-CamDriverAvailability $rows @('CuttingSpeed','VitesseCoupePiece','VitesseCoupe','Vc')
-    $vf=Get-CamDriverAvailability $rows @('ToolFeedrate','WorkFeedrate','Feedrate','Vf')
-    $fz=Get-CamDriverAvailability $rows @('ToothFeedrate','FeedratePerTooth','Fz')
-    $ap=Get-CamDriverAvailability $rows @('AxialDepthOfCut','MaximalAxialDepthOfCut','DepthOfCut','AxialStep')
-    $ae=Get-CamDriverAvailability $rows @('RadialDepthOfCut','MaximalRadialDepthOfCut','RadialStepover','SideStepover','ToolSideStepover')
+    $vc=Get-CamDriverAvailability $rows 'Vc'
+    $vf=Get-CamDriverAvailability $rows 'Vf'
+    $fz=Get-CamDriverAvailability $rows 'Fz'
+    $ap=Get-CamDriverAvailability $rows 'Ap'
+    $ae=Get-CamDriverAvailability $rows 'Ae'
     $d=ConvertTo-CamNumber $Operation.ToolDiameter
     $rpmOk=($vc.Editable -and $null -ne $d -and [double]$d -gt 0)
     return @(
@@ -9471,10 +9538,7 @@ function Refresh-CamOperationAfterEdit {
     param($CamRow,$Operation)
     $doc=$script:Documents.GetDocument($CamRow.IdObject)
     if($null -eq $doc -or $doc.IsEmpty){throw "Cannot resolve CAM document '$($CamRow.Name)' for read-back."}
-    $ops=@($script:CamOperations.GetOperations($doc))
-    $opIndex=[int]$Operation.Index-1
-    if($opIndex -lt 0 -or $opIndex -ge $ops.Count){throw 'CAM operation index is out of bounds during read-back.'}
-    $ex=To-CamExId $ops[$opIndex]
+    $ex=To-CamExId (Resolve-CamLiveOperation $doc $Operation)
     if($null -eq $ex){throw 'Cannot read back the edited operation.'}
     $rows=@(Get-CamOperationParameterRows $ex)
     $metrics=Get-CamOperationMetrics $rows $Operation.ToolInfo
@@ -9524,6 +9588,7 @@ function Show-CamOperationEditor {
     $op=$script:CamOpsGrid.SelectedRows[0].Tag
     $cam=Get-SelectedCamRow
     if($null -eq $cam){[Windows.Forms.MessageBox]::Show('Select the CAM document first.','Edit CAM values');return}
+    if(-not (Test-SameCamRow $cam $script:CamInspectedRow)){[Windows.Forms.MessageBox]::Show('The operations shown belong to another CAM. Use Open + scan first.','Edit CAM values');return}
 
     $f=[Windows.Forms.Form]::new()
     $f.Text="CAM operation #$($op.Index) — cutting data editor"
@@ -9589,12 +9654,12 @@ function Show-CamOperationEditor {
                 $boxes[$k].Text=$txt;$original[$k]=$txt
             }
             if($verifyProblems.Count -gt 0){
-                $status.Text='Read-back mismatch: '+($verifyProblems -join '; ')
+                $status.Text='Read-back mismatch: '+($verifyProblems -join '; ')+'. Not saved: check or undo in TopSolid.'
                 $script:CamStatus.Text=$status.Text
                 [Windows.Forms.MessageBox]::Show($status.Text,'CAM edit verification')
             }else{
-                $status.Text='Verified: '+($r -join ', ')
-                $script:CamStatus.Text='CAM values updated + verified: '+($r -join ', ')
+                $status.Text='Verified, not saved: '+($r -join ', ')
+                $script:CamStatus.Text='CAM values updated + verified. Check the toolpath and save in TopSolid: '+($r -join ', ')
             }
         }catch{
             $status.Text='Failed: '+$_.Exception.Message
@@ -10724,7 +10789,7 @@ function Invoke-CamRefreshSelected {
                 throw 'TopSolid refused to start CAM modification.'
             }
             $started = $true
-            $dirtyDoc = $script:Documents.EnsureIsDirty($doc)
+            $script:Documents.EnsureIsDirty([ref]$dirtyDoc)
             $workingOps = @($script:CamOperations.GetOperations($dirtyDoc))
             if ($workingOps.Count -ne $ops.Count) { throw 'CAM operation count changed; aborting refresh.' }
             $begin = To-CamExId $workingOps[0]
@@ -10753,7 +10818,8 @@ function Invoke-CamNativeVerify {
     try {
         if (-not $script:Application.StartModification('Open TopSolid Verify', $true)) { throw 'TopSolid refused the Verify transaction.' }
         $started = $true
-        $dirtyDoc = $script:Documents.EnsureIsDirty($doc)
+        $dirtyDoc = $doc
+        $script:Documents.EnsureIsDirty([ref]$dirtyDoc)
         $verify.OpenAll($dirtyDoc)
     } finally {
         if ($started) { $script:Application.EndModification($false,$false) }
