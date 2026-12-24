@@ -1312,6 +1312,58 @@ Test-Case 'supplier drill folder wins over legacy mill fallback' {
     Assert-Equal (Get-StepSuggestedTypeFromText 'C:\supplier\M308.0012.02A_00.stp' 'Cutting tool') '' 'unknown STEP requires operator classification'
     Assert-Equal (Get-StepSuggestedTypeFromText 'C:\Forets\center_drill.step' 'Cutting tool') 'Spotting Drill' 'explicit center type wins'
 }
+Test-Case 'STEP tool type is read inside one name, file name before folders' {
+    Assert-Equal (Get-StepSuggestedTypeFromText 'C:\Surface\catalog\EndMill_D10.stp' 'Cutting tool') 'Side Mill' 'Surface folder is not a face mill'
+    Assert-Equal (Get-StepSuggestedTypeFromText 'C:\Interface\cut slot\M10.stp' 'Cutting tool') '' 'letters inside words are not evidence'
+    Assert-Equal (Get-StepSuggestedTypeFromText 'D:\Taps\Face mill 63.stp' 'Cutting tool') 'Face Mill' 'file name wins over folder'
+    Assert-Equal (Get-StepSuggestedTypeFromText 'D:\STEP\unknown.stp' 'Tool holder') 'Tooling Holder' 'holder default'
+    Assert-Equal (Get-StepSuggestedTypeFromText 'D:\STEP\HSKA63-ER32.stp' 'Tool holder') 'Cylindrical Tooling Holder' 'holder interface'
+}
+Test-Case 'words containing mil are not milling tools' {
+    foreach($case in @(@('Vis M8','\Famille\Visserie'),@('Bride similaire','\Montages'),@('Carter','\Clients\Emile'),@('Marquage MIL-STD-130','\Notes'))){
+        $m=Get-InferredToolMetadata ([pscustomobject]@{Name=$case[0];Path=$case[1];Description=''})
+        Assert-True (-not $m.IsTool) ($case -join ' ')
+    }
+    foreach($name in @('MILL_D10','EndMill 12','MILLBN 6','Fraise 2 tailles','MIL10')){
+        Assert-Equal (Get-InferredToolMetadata ([pscustomobject]@{Name=$name;Path='\X';Description=''})).ToolType 'Milling Tool' $name
+    }
+}
+Test-Case 'named STEP frames are restored in metres for millimetre and inch files' {
+    $file=Join-Path ([IO.Path]::GetTempPath()) ('tsm-frames-'+[guid]::NewGuid().ToString('N')+'.stp')
+    $geometry="#10=CARTESIAN_POINT('',(1.,-2.5,40.));`n#11=DIRECTION('',(0.,0.,1.));`n#12=DIRECTION('',(1.,0.,0.));`n#13=AXIS2_PLACEMENT_3D('MCS',#10,#11,#12);`n#14=AXIS2_PLACEMENT_3D('CIP',#10,#11,#12);`n#15=AXIS2_PLACEMENT_3D('',#10,#11,#12);"
+    $mm="#1=(LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));`n#5=(NAMED_UNIT(*)PLANE_ANGLE_UNIT()SI_UNIT(`$,.RADIAN.));"
+    $context="#9=(GEOMETRIC_REPRESENTATION_CONTEXT(3)GLOBAL_UNIT_ASSIGNED_CONTEXT(({0},#5))REPRESENTATION_CONTEXT('',''));"
+    try{
+        [IO.File]::WriteAllText($file,($mm,($context -f '#1'),$geometry -join "`n"))
+        $f=Get-StepNamedPlacements $file
+        Assert-Equal $f.Count 2 'only the named CIP and MCS frames'
+        Assert-True ([Math]::Abs($f['MCS'].Origin[2]-0.04) -lt 1e-12 -and [Math]::Abs($f['MCS'].Origin[1]+0.0025) -lt 1e-12) 'millimetres to metres'
+        Assert-Equal ($f['CIP'].DirX -join ',') '1,0,0' 'X direction'
+        # An inch file still contains millimetres as the base of its conversion.
+        $inch=$mm,"#2=LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(25.4),#1);","#3=(CONVERSION_BASED_UNIT('INCH',#2)LENGTH_UNIT()NAMED_UNIT(#4));",($context -f '#3'),$geometry -join "`n"
+        [IO.File]::WriteAllText($file,$inch)
+        Assert-True ([Math]::Abs((Get-StepNamedPlacements $file)['MCS'].Origin[2]-1.016) -lt 1e-9) 'inches to metres'
+        [IO.File]::WriteAllText($file,$geometry)
+        Assert-Equal (Get-StepNamedPlacements $file).Count 0 'no unit, no guessed frame'
+        [IO.File]::WriteAllText($file,($mm,($context -f '#1'),$geometry,"#20=CARTESIAN_POINT('',(0.,0.,99.));","#21=AXIS2_PLACEMENT_3D('MCS',#20,#11,#12);" -join "`n"))
+        $f=Get-StepNamedPlacements $file
+        Assert-True (-not $f.ContainsKey('MCS') -and $f.ContainsKey('CIP')) 'conflicting MCS is not chosen'
+    }finally{if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file -Force}}
+    Assert-Equal (Get-StepLengthFactor ([IO.File]::ReadAllText((Join-Path $root 'Tests\Colored-Assembly.step')))) 0.001 'real STEP file units'
+}
+Test-Case 'a failed library analysis can be tried again' {
+    $row=[pscustomobject]@{Analyzed=$true;AnalyzeError='TopSolid command active';Name='x';Path='';Description='';ToolType='';ToolTypeSource='';Role='';IsTool=$false;IdObject=$null}
+    $old=$script:Documents
+    try{
+        $script:TsmRetry=0
+        function Resolve-RowPdmObjectId {param($Row,$Throw) $script:TsmRetry++;throw 'still busy'}
+        Analyze-DocumentRow $row
+        Assert-Equal $script:TsmRetry 1 'failed row is analysed again'
+        Assert-Equal $row.AnalyzeError 'still busy' 'new error kept'
+        $row.AnalyzeError='';Analyze-DocumentRow $row
+        Assert-Equal $script:TsmRetry 1 'successful row is not analysed twice'
+    }finally{$script:Documents=$old}
+}
 Test-Case 'setup/environment operations are not mislabeled as machining failures' {
     $env=[pscustomobject]@{Name='[1: Activation de l''environnement]';Description='[1: Activation de l''environnement]';ToolNumber='';WCS='';Vc=$null;RPM=$null;Vf=$null;UpToDate='False'}
     $cut=[pscustomobject]@{Name='[2: Perçage]';Description='[2: Perçage]';ToolNumber='';WCS='';Vc=$null;RPM=$null;Vf=$null;UpToDate='False'}
