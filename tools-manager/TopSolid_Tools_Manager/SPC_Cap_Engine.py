@@ -87,6 +87,7 @@ class VariableCharacteristic:
     comment: str = ""
     label: str = ""
     target_override: Optional[float] = None
+    # CAP field 14. "mm" for sizes; "°" (decimal degrees) for angles.
     unit: str = UNIT
 
 

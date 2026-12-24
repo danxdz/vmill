@@ -86,4 +86,19 @@ $refresh=@(Get-TsmDraftCandidates 'open' $null 'isDraft' $null 'name')
 Assert-Throws {Confirm-TsmDraftCandidate $chosen $refresh} 'Relancer' 'Duplicate native handle is rejected'
 $script:fixtureOpen=@([TsmDraftDocumentFixture]::new(5,'','Unidentified',$true))
 Assert-Throws {Get-TsmDraftCandidates 'open' $null 'isDraft' $null 'name'} 'PDM' 'Missing PDM identity fails closed with a specific message'
+# CAP admission must stay equal to CAP_KINDS / attribute_eligible in Export-DraftingSelection.py.
+$uiAst=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'Modules\Drafting-Control-UI.ps1'),[ref]$null,[ref]$null)
+foreach($name in @('Test-TsmControlCapEligible','Test-TsmControlAttribute')){
+    $definition=$uiAst.Find({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq $name},$true)
+    . ([scriptblock]::Create($definition.Extent.Text))
+}
+function New-CapRow($Unit,$Type,$Status='limits-from-native-review',$Chamfer=$null){[pscustomobject]@{unit=$Unit;type=$Type;status=$Status;chamfer_angle=$Chamfer;label='x'}}
+Assert-True (Test-TsmControlCapEligible (New-CapRow 'mm' 'diameter') $false) 'Linear size exports without trial mode'
+Assert-True (-not (Test-TsmControlCapEligible (New-CapRow 'mm' 'geometric') $false)) 'GPS row needs trial mode'
+Assert-True (Test-TsmControlCapEligible (New-CapRow 'mm' 'geometric') $true) 'GPS row exports in trial mode'
+Assert-True (Test-TsmControlCapEligible (New-CapRow '°' 'angle') $true) 'Angle exports in trial mode'
+Assert-True (-not (Test-TsmControlCapEligible (New-CapRow 'mm' 'chamfer' 'limits-from-native-review' 45) $true)) 'Compound chamfer stays out'
+Assert-True (-not (Test-TsmControlCapEligible (New-CapRow 'mm' 'linear' 'visual-review') $true)) 'Unresolved limits stay out'
+Assert-True (Test-TsmControlAttribute (New-CapRow '' 'qualitative' 'visual-review')) 'Visual requirement can be a conformity check'
+Assert-True (-not (Test-TsmControlAttribute (New-CapRow 'mm' 'linear' 'visual-review'))) 'Size cannot become a conformity check'
 Write-Host ("PASS - $script:passed selection tests and three source parses. No TopSolid connection.") -ForegroundColor Green
