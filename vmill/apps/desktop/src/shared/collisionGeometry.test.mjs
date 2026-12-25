@@ -18,6 +18,7 @@ test('bounding-box candidates alone are not reported as collisions',()=>{
  const r=run([a,b]);assert.equal(r.tested,1);assert.equal(r.collisions.length,0);
 });
 test('hidden physical geometry remains included',()=>{const b=node('b',8);b.hidden=true;assert.equal(run([node('a'),b]).collisions.length,1);});
+test('tools waiting for the spindle are not there yet',()=>{const used=node('spindle-tool:1:1',8),waiting=node('spindle-tool:2:1',8);waiting.hidden=true;assert.deepEqual(run([node('a'),used,waiting]).collisions.map(v=>v.key),[pairKey('a',used.id)]);});
 test('unmounted CAM source library and marker-only pockets are excluded',()=>{const library=node('cam-source-library',0,null,null,null),source=node('source',0,library.id),pocket=node('station-1',0,null,null,null);const r=run([node('a'),library,source,pocket]);assert.equal(r.collisions.length,0);assert.equal(r.solids,1);});
 test('fixed groups are filtered but distinct kinematic branches are checked',()=>{
  assert.equal(run([node('a'),node('b',8)],{}).collisions.length,0);

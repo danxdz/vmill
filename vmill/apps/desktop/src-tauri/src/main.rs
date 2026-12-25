@@ -23,6 +23,7 @@ mod native_update;
 mod native_apt;
 mod native_motion;
 mod native_playback;
+mod native_milling;
 mod recovered_controller;
 mod material_demo;
 mod stock_removal;
@@ -66,7 +67,7 @@ fn topsolid_import_log()->Result<String,String>{topsolid_export::import_log()}
 fn cam_transfer_details(s:State<'_,SharedState>)->Result<serde_json::Value,String>{
     let a=lock(&s)?;let p=a.cam_package.as_ref().ok_or("No native CAM package open")?;
     let nc_files:Vec<_>=p["nc"]["files"].as_array().into_iter().flatten().map(|f|serde_json::json!({"key":f["key"],"name":f["name"],"controller":f["controller"]})).collect();
-    Ok(serde_json::json!({"cam":p["cam"],"cam_document_id":p["cam_document_id"],"tools":p["tools"],"operations":p["operations"],"geometry":p["geometry"],"native_setup":p["native_setup"],"asset_nodes":p["asset_nodes"],"assets":p["assets"].as_array().into_iter().flatten().map(|a|serde_json::json!({"id":a["id"],"label":a["label"],"group":a["group"],"source_document_id":a["source_document_id"]})).collect::<Vec<_>>(),"evidence":p["evidence"],"mounting":p["mounting"],"trajectories":p["trajectories"],"apt_mapping":native_apt::analyze(p),"native_motion":native_motion::analyze(p),"nc":{"status":p["nc"]["status"],"controller":p["nc"]["controller"],"files":nc_files}}))
+    Ok(serde_json::json!({"cam":p["cam"],"cam_document_id":p["cam_document_id"],"tools":p["tools"],"operations":p["operations"],"geometry":p["geometry"],"native_setup":p["native_setup"],"asset_nodes":p["asset_nodes"],"assets":p["assets"].as_array().into_iter().flatten().map(|a|serde_json::json!({"id":a["id"],"label":a["label"],"group":a["group"],"source_document_id":a["source_document_id"]})).collect::<Vec<_>>(),"evidence":p["evidence"],"mounting":p["mounting"],"trajectories":p["trajectories"],"apt_mapping":native_apt::analyze(p),"native_motion":native_motion::analyze(p),"milling_path":native_milling::path(p),"nc":{"status":p["nc"]["status"],"controller":p["nc"]["controller"],"files":nc_files}}))
 }
 #[tauri::command]
 fn machine_snapshot(s: State<'_, SharedState>) -> Result<MachineSnapshot, String> { snapshot(&*lock(&s)?) }
@@ -151,6 +152,8 @@ fn set_node_settings(s:State<'_,SharedState>,id:String,label:Option<String>,hidd
         setting.label=v.trim().to_string();
     }
     if let Some(v)=color {if !v.is_empty() && !state::valid_color(&v){return Err("Invalid component color".into());}setting.color=if v.is_empty(){None}else{Some(v)};}
+    // Collisions count only the tool in the spindle, so only the path may choose it.
+    if hidden.is_some() && id.starts_with("spindle-tool:"){return Err("The path chooses the tool in the spindle. Use Tools in the toolbar to hide it.".into());}
     if let Some(v)=hidden {setting.hidden=v;}
     if let Some(v)=locked {setting.locked=v;}
     if setting.label.is_empty() && !setting.hidden && !setting.locked && setting.color.is_none() && setting.body.is_none() {a.node_settings.remove(&id);}

@@ -2,7 +2,10 @@ import {Matrix4,Box3,Vector3} from 'three';
 import {requirePocketEngine} from './pocketBoolean.mjs';
 import {bodyGeometry,pocketFrames,presetTurretBody} from './parametricGeometry.mjs';
 export const pairKey=(a,b)=>JSON.stringify([a,b].sort());
-// Rendering visibility is deliberately not a physical exclusion.
+// Rendering visibility is deliberately not a physical exclusion. One exception: a milling
+// CAM keeps a copy of each tool in the spindle and only playback shows the one in use, so
+// the hidden copies are not physically there.
+const waitingInSpindle=n=>n.hidden&&n.id.startsWith('spindle-tool:');
 function chain(node,byId){const out=[],seen=new Set();while(node){if(seen.has(node.id))throw Error('Cyclic machine graph');seen.add(node.id);out.push(node);node=byId.get(node.parent);}return out;}
 function pose(n){const r=n.world_rotation,p=n.world_position;return new Matrix4().set(r[0][0],r[0][1],r[0][2],p[0],r[1][0],r[1][1],r[1][2],p[1],r[2][0],r[2][1],r[2][2],p[2],0,0,0,1);}
 export class CollisionScene{
@@ -35,7 +38,7 @@ export class CollisionScene{
   const relations=new Map((m.fixed_mates??[]).map(v=>[v.child,v.relation??'rigid']));
   const active=new Set(m.nodes.map(n=>n.id));for(const[id,v]of this.cache)if(!active.has(id)){v.world?.delete();v.solid?.delete();this.cache.delete(id);}
   for(const n of m.nodes){
-   const ancestors=chain(n,byId);if(ancestors.some(a=>a.id==='cam-source-library'))continue;
+   const ancestors=chain(n,byId);if(ancestors.some(a=>a.id==='cam-source-library')||waitingInSpindle(n))continue;
    if((/^station-\d+$/.test(n.id)||n.id.startsWith('parametric-pocket:'))&&!n.body&&!assets[n.id])continue;
    const local=this.local(n,m,assets);if(!local.solid){skipped.push({id:n.id,reason:local.error});continue;}
    const matrix=pose(n);if(!matrix.elements.every(Number.isFinite))throw Error('Invalid pose: '+n.id);

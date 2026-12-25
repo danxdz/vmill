@@ -441,28 +441,8 @@ impl Timeline<'_> {
         )
     }
 }
-pub(super) fn build(s: &AppState) -> Result<Plan, String> {
-    let p = s.cam_package.as_ref().ok_or("No native CAM")?;
-    let apt = &p["trajectories"]["native_apt"];
-    let revision = p["cam_document_id"]
-        .as_str()
-        .filter(|s| !s.is_empty())
-        .ok_or("Missing native CAM revision")?;
-    if apt["cam_document_id"] != revision
-        || apt["source_state_preserved"] != true
-        || apt["status"] != "exported"
-        || !apt["exporter"]
-            .as_str()
-            .is_some_and(|x| x.ends_with("TopSolid_Apt_IBMmillturn.ini"))
-        || p["trajectories"]["cam_document_id"] != revision
-        || p["trajectories"]["units"]["distance"] != "m"
-        || p["trajectories"]["units"]["angle"] != "rad"
-        || p["trajectories"]["motion_frames"]["cam_document_id"] != revision
-        || p["trajectories"]["motion_frames"]["source_state_preserved"] != true
-    {
-        return Err("Native APT source/revision/units are not verified".into());
-    }
-    let machine = s.machine();
+/// Playback evidence belongs to the imported mechanism; edits to it need a new import.
+fn unchanged_mechanism(p: &Value, machine: &vmill_machine::Machine) -> Result<(), String> {
     let baseline = super::native_cam::playback_mechanism(p)?;
     for (k, n) in &baseline.nodes {
         let current = machine.nodes.get(k).ok_or("Native component removed")?;
@@ -503,6 +483,35 @@ pub(super) fn build(s: &AppState) -> Result<Plan, String> {
             return Err(format!("Native axis configuration changed: {}", a.letter));
         }
     }
+    Ok(())
+}
+pub(super) fn build(s: &AppState) -> Result<Plan, String> {
+    let p = s.cam_package.as_ref().ok_or("No native CAM")?;
+    if super::native_milling::applies(p) {
+        unchanged_mechanism(p, s.machine())?;
+        return super::native_milling::build(p, s.machine());
+    }
+    let apt = &p["trajectories"]["native_apt"];
+    let revision = p["cam_document_id"]
+        .as_str()
+        .filter(|s| !s.is_empty())
+        .ok_or("Missing native CAM revision")?;
+    if apt["cam_document_id"] != revision
+        || apt["source_state_preserved"] != true
+        || apt["status"] != "exported"
+        || !apt["exporter"]
+            .as_str()
+            .is_some_and(|x| x.ends_with("TopSolid_Apt_IBMmillturn.ini"))
+        || p["trajectories"]["cam_document_id"] != revision
+        || p["trajectories"]["units"]["distance"] != "m"
+        || p["trajectories"]["units"]["angle"] != "rad"
+        || p["trajectories"]["motion_frames"]["cam_document_id"] != revision
+        || p["trajectories"]["motion_frames"]["source_state_preserved"] != true
+    {
+        return Err("Native APT source/revision/units are not verified".into());
+    }
+    let machine = s.machine();
+    unchanged_mechanism(p, machine)?;
     let (ops, x, z, turret) = native_operations(p, machine)?;
     let source = rows(apt, "files")
         .map(|f| f["text"].as_str().ok_or("Missing embedded APT"))

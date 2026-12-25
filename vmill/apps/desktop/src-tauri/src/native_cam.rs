@@ -101,6 +101,17 @@ pub(super) fn import_with(s:&mut AppState,source:&str,provider:&dyn CadProvider)
         if let Some(name)=names.get(&asset_id){if let Some(setting)=settings.get_mut(&node_id){setting.label=label(name);}}
         assets.insert(node_id,Asset{source:src.clone(),display:displays[&asset_id].clone()});used.insert(asset_id);
     }
+    // Milling CAMs keep every tool in the magazine. Prepare a hidden copy at its proven
+    // place in the spindle; playback shows the one in use.
+    if super::native_milling::applies(&package){match super::native_milling::spindle_tools(&package,&m){
+        Ok(tools)=>for t in tools{
+            let mut n=node(t.node.clone(),Some(t.parent),t.mount,None);n.geometry_uri=m.nodes[&t.source].geometry_uri.clone();m.add_node(n)?;
+            let mut setting=settings[&t.source].clone();setting.hidden=true;settings.insert(t.node.clone(),setting);
+            assets.insert(t.node.clone(),assets[&t.source].clone());
+            for ids in asset_nodes.values_mut(){if ids.contains(&t.source){ids.push(t.node.clone());}}
+        },
+        Err(e)=>warnings.push(format!("Milling path cannot be played: {e}")),
+    }}
     // Keep unbound tool/setup geometry in a hidden source library. It has no
     // inferred physical attachment and cannot accidentally appear at machine zero.
     let library="cam-source-library".to_string();m.add_node(node(library.clone(),None,Pose::ID,None))?;

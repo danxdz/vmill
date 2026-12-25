@@ -9,6 +9,10 @@ fn key(s:&super::state::AppState)->Result<String,String>{
     serde_json::to_string(&(s.profile.clone(),s.machine().name.clone(),s.machine().axes.keys().map(|k|axis_config(s.machine(),k)).collect::<Vec<_>>(),s.machine().nodes.values().map(|n|(&n.id,&n.parent,&n.axis,super::contracts::vec(n.mount.origin),n.mount.rotation.0)).collect::<Vec<_>>(),&s.cuts)).map_err(|e|e.to_string())
 }
 #[derive(Clone)]pub(super) struct NativeAuthorization{key:String,linear_limit_mm_s:f64,clearance:BTreeMap<String,f64>,index_axes:std::collections::BTreeSet<String>}
+// Milling CAMs show only the tool that the path has in the spindle.
+pub(super) fn show_spindle_tool(a:&mut super::state::AppState,tool:i32){
+ for(number,ids)in super::native_milling::tool_nodes(a.machine()){for id in ids{if let Some(s)=a.node_settings.get_mut(&id){s.hidden=number!=tool;}}}
+}
 pub(super) fn native_ready(a:&super::state::AppState)->bool{a.native_playback.as_ref().is_some_and(|auth|key(a).is_ok_and(|k|k==auth.key))}
 #[derive(Serialize)]pub(super) struct Preview {source:Option<String>,report:Report,machine_key:String,can_apply:bool,blocked_reason:Option<String>,tool_bindings:BTreeMap<String,String>,index_axes:std::collections::BTreeSet<String>}
 #[tauri::command]
@@ -89,6 +93,7 @@ fn move_frame_checked(a:&mut super::state::AppState,positions:BTreeMap<String,f6
       }
       let (stepped,_)=checked_motion_step_with_rate(a.machine(),&stage,elapsed,speed,positioning,checked,Some(auth.linear_limit_mm_s))?;
       let reached=targets.iter().all(|(k,v)|(stepped.axes[k].position-v).abs()<1e-8);
+      if reached{if let Some(s)=selections.and_then(|s|s.first()){show_spindle_tool(a,s.slot);}}
       let machine=commit_motion(a,stepped,Some(Default::default()))?;
       return Ok(MotionFrame{machine,reached});
     }
@@ -358,7 +363,7 @@ fn advance_prepared(a:&mut super::state::AppState,machine_key:&str,from:f64,to:f
   candidate.set_axes(f.positions.iter().map(|(k,v)|(k.as_str(),*v)))?;
  }
  candidate.validate()?;
- if plan.native{active=Some(Default::default());}
+ if plan.native{active=Some(Default::default());if let Some(c)=final_frame.channels.first(){show_spindle_tool(a,c.tool);}}
  let machine=commit_motion(a,candidate,active)?;
  Ok(AdvanceFrame{machine,time:target,processed:stop-begin+1})
 }
