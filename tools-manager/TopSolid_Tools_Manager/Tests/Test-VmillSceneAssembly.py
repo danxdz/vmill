@@ -1,7 +1,7 @@
 ﻿import sys,tempfile,unittest
 from pathlib import Path
 base=Path(__file__).resolve().parents[1];sys.path.insert(0,str(base/'CadBackend'))
-from assemble_vmill_scene import same_solid,joint_pose,close,assemble,IDENTITY
+from assemble_vmill_scene import same_solid,joint_pose,close,assemble,solids,signature,IDENTITY
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
 from OCP.gp import gp_Pnt
 from OCP.STEPCAFControl import STEPCAFControl_Writer
@@ -65,4 +65,32 @@ class AssemblyTests(unittest.TestCase):
   keys={g['key'] for g in machine['groups']};self.assertEqual([j['name'] for j in machine['joints']],['J20','J21'])
   self.assertTrue(all(g in keys for j in machine['joints'] for g in j['groups']))
   self.assertEqual([j['name'] for j in report['excluded_joints']],['J22','J23']);self.assertEqual(len(pack['evidence']['cam_assembly']['joints']),4)
+class SetupTests(unittest.TestCase):
+ """A table, a part held by a two-piece vise, and a second setup that the CAM hides."""
+ part=(30,20,10,(5,6,40));base=(100,60,30,(0,0,0));jaw=(100,10,20,(0,0,30));other=(80,80,25)
+ def scene(self,shown=None,table=(200,100,20,(-10,-10,-20)),references=None):
+  shown=[self.base,self.jaw,self.part] if shown is None else shown
+  pack=package(step(*(box(*b) for b in shown)),step(box(30,20,10)))
+  pack['assets'].append(dict(id='table',step=step(box(*table))))
+  pack['machine']['machines'][0]['groups'][1]['members']=[dict(key='M#5',asset='table',transform=IDENTITY,status='native_read')]
+  # The library copies stand anywhere: only the CAM has the real place.
+  for i,shapes in enumerate(references or [[(100,60,30),(100,10,20,(0,300,0))],[self.other]],3):
+   pack['assets'].append(dict(id='reference-%03d'%i,step=step(*(box(*b) for b in shapes))))
+   pack['geometry'].append(dict(id='reference-%03d'%i,group='References',label='Setup %d'%i,source_document_id='S%d'%i))
+  with tempfile.TemporaryDirectory() as tmp:return pack,assemble(pack,Path(tmp))
+ def members(self,pack):return [m['key'] for g in pack['machine']['machines'][0]['groups'] for m in g['members']]
+ def test_displayed_setup_moves_with_the_part(self):
+  pack,report=self.scene();self.assertEqual(report['unplaced_setups'],[]);[setup]=report['setups']
+  self.assertEqual((setup['source'],setup['group']),('reference-003',report['parts'][0]['group']))
+  self.assertIn('mounted:setup',self.members(pack));asset=next(a for a in pack['assets'] if a['id']=='placed-setup');self.assertEqual(asset['label'],'Setup 3')
+  with tempfile.TemporaryDirectory() as tmp:bounds=sorted(signature(s)['bounds_mm'][0] for s in solids(asset,IDENTITY,Path(tmp)))
+  for got,want in zip(bounds,[[0,0,0],[0,0,30]]):
+   for a,b in zip(got,want):self.assertAlmostEqual(a,b,places=4)
+ def test_only_a_complete_match_counts(self):
+  for shown,references in [([self.base,self.part],None),([self.base,self.jaw,(7,7,7,(150,0,0)),self.part],None),(None,[[(100,60,30),(100,10,20)],[(100,10,20),(100,60,30)]])]:
+   pack,report=self.scene(shown,references=references);self.assertEqual(report['setups'],[]);self.assertEqual(len(report['unplaced_setups']),1);self.assertNotIn('mounted:setup',self.members(pack))
+ def test_a_setup_that_floats_is_not_attached(self):
+  pack,report=self.scene(table=(200,100,20,(-10,-10,-20.5)));self.assertEqual(report['setups'],[]);self.assertIn('does not rest',report['unplaced_setups'][0]['reason'])
+ def test_nothing_is_said_when_the_cam_shows_no_setup(self):
+  pack,report=self.scene([self.part]);self.assertEqual((report['setups'],report['unplaced_setups']),([],[]))
 if __name__=='__main__':unittest.main()
