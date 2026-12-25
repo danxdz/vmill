@@ -142,7 +142,8 @@ fn operations(p: &Value) -> Result<Vec<&Value>, String> {
     Ok(all)
 }
 fn bind(p: &Value, m: &Machine) -> Result<Mapping, String> {
-    let part = one(rows(&p["evidence"]["assembled_scene"], "parts"), "Placed finished part")?;
+    let part = one(rows(&p["evidence"]["assembled_scene"], "parts"), "")
+        .map_err(|_| "The finished part is not placed on the machine. Export the CAM again with the current Tools Manager")?;
     let part_group = part["group"].as_str().ok_or("Missing part group")?.to_string();
     let branch = ancestors(m, &part_group);
     let child = |axis: &str| m.nodes.values().find(|n| n.axis.as_deref() == Some(axis)).map(|n| n.id.clone());
