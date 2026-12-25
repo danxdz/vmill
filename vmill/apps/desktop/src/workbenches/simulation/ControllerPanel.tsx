@@ -29,19 +29,19 @@ function save(name:string,text:string){const url=URL.createObjectURL(new Blob([t
 
 const AptSource=memo(function AptSource({source,line}:{source:string;line:number}){
  const editor=useRef<HTMLPreElement>(null);
- const lines=useMemo(()=>source.split('\n').map((text,i)=><span key={i} data-line={i+1}><i aria-hidden="true">{i+1}</i>{text||' '}\n</span>),[source]);
+ const lines=useMemo(()=>source.split('\n').map((text,i)=><span key={i} data-line={i+1}><i aria-hidden="true">{i+1}</i>{text||' '}{'\n'}</span>),[source]);
  useEffect(()=>{
   const box=editor.current;if(!box)return;
   const previous=box.querySelector('.current-apt-line');previous?.classList.remove('current-apt-line');previous?.removeAttribute('aria-current');
   const current=box.querySelector<HTMLElement>(`[data-line="${line}"]`);if(!current)return;
   current.classList.add('current-apt-line');current.setAttribute('aria-current','step');
-  const top=current.offsetTop-box.offsetTop;
+  const top=current.offsetTop; // the list is the offset parent
   if(top<box.scrollTop||top+current.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=Math.max(0,top-box.clientHeight/2);
  },[line,source]);
- return <pre ref={editor} className="controller-apt-source" aria-label="Native APT source" tabIndex={0}>{lines}</pre>;
+ return <pre ref={editor} className="controller-apt-source" aria-label="Native path source" tabIndex={0}>{lines}</pre>;
 });
 
-export default function ControllerPanel({stockSync,checkMotion,collisionMonitoring,onStockPlayback,onWorkFrame,stopRevision,machine,onMachine,active:visible,initialSetup,onSetup,disabled,onPlaybackChange,speed,onSpeed}:{stockSync:StockSync|null;onSpeed:(speed:number)=>void;onStockPlayback:(samples:Preview['report']['cut_samples'],time:number,primitives:StockPrimitive[]|null)=>void;checkMotion:(s:Snapshot)=>Promise<boolean>;collisionMonitoring:boolean;onWorkFrame:(label:string)=>void;stopRevision:number;speed:number;disabled:boolean;onPlaybackChange:(playing:boolean)=>void;machine:Snapshot;onMachine:(s:Snapshot)=>void;active:boolean;initialSetup:Setup|null;onSetup:(setup:Setup)=>void}){
+export default function ControllerPanel({stockSync,checkMotion,collisionMonitoring,onStockPlayback,onWorkFrame,onOperation,stopRevision,machine,onMachine,active:visible,initialSetup,onSetup,disabled,onPlaybackChange,speed,onSpeed}:{stockSync:StockSync|null;onSpeed:(speed:number)=>void;onStockPlayback:(samples:Preview['report']['cut_samples'],time:number,primitives:StockPrimitive[]|null)=>void;checkMotion:(s:Snapshot)=>Promise<boolean>;collisionMonitoring:boolean;onWorkFrame:(label:string)=>void;onOperation:(name:string)=>void;stopRevision:number;speed:number;disabled:boolean;onPlaybackChange:(playing:boolean)=>void;machine:Snapshot;onMachine:(s:Snapshot)=>void;active:boolean;initialSetup:Setup|null;onSetup:(setup:Setup)=>void}){
  const[setup,setSetup]=useState<Setup>(()=>initialSetup??initial(machine)),[channel,setChannel]=useState(0),[preview,setPreview]=useState<Preview|null>(null),[index,setIndex]=useState(0),[playing,setPlaying]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[apply,setApply]=useState(false),[config,setConfig]=useState(''),[generation,setGeneration]=useState(0);
  const [timing,setTiming]=useState<ReturnType<PlaybackTiming['sample']>|null>(null);
  const [time,setTime]=useState(0),[positioning,setPositioning]=useState(false);const cursor=useRef(0),motionVersion=useRef(0),rate=useRef(speed);rate.current=speed;
@@ -56,6 +56,8 @@ export default function ControllerPanel({stockSync,checkMotion,collisionMonitori
  const active=setup.channels[channel]??setup.channels[0],baseFrame=preview?.report.frames[index];
  // Native APT frames describe the move ending at their timestamp.
  const frame=preview?.source&&baseFrame&&time>baseFrame.time+1e-9?preview.report.frames[Math.min(index+1,preview.report.frames.length-1)]:baseFrame;
+ const operation=visible?frame?.channels[0]?.file??'':'';
+ useEffect(()=>{onOperation(operation);},[operation,onOperation]);
  function change(next:Setup){revision.current++;motionVersion.current++;setSetup(next);setPreview(null);setPlaying(false);setIndex(0);cursor.current=0;setTime(0);setTiming(null);setError('');setGeneration(g=>g+1);}
  const stockCommit=useRef<(()=>void)|null>(null);
  function publishStep(){const state=latestStep.current;latestStep.current=null;if(mounted.current){stockCommit.current?.();stockCommit.current=null;if(state)onMachine(state);}}
@@ -142,7 +144,7 @@ export default function ControllerPanel({stockSync,checkMotion,collisionMonitori
  async function loadFolder(list:FileList|null){if(!list)return;try{const {files,skipped}=await readBackupFiles(list);change({...setup,files,backup_program:undefined});setError(skipped?`${skipped} unsupported files skipped.`:'');}catch(e){setError(String(e));}}
  async function job(name:string){try{const selection=await invoke<{channel:number;name:string;source:string}[]>('controller_job',{job:setup.files[name],files:backupProgramFiles(setup.files,name)});const channels=selection.map(s=>{const old=setup.channels.find(c=>c.id===s.channel);return old?{...old,source:s.source}:{...setup.channels[0],id:s.channel,source:s.source,axes:setup.channels[0].axes.map(a=>({...a,target:''})),offsets:{}}});change({...setup,backup_program:name,channels});setChannel(0);}catch(e){setError(String(e));}}
  return <section className="controller-panel" aria-label="Controller NC editor">
-  <div className="controller-toolbar"><strong>{machine.profile==='native-cam'?'APT':'NC'}</strong>{setup.channels.length>1&&<select aria-label="NC channel" value={channel} disabled={busy||playing} onChange={e=>setChannel(Number(e.target.value))}>{setup.channels.map((c,i)=><option key={c.id} value={i}>CH{c.id}</option>)}</select>}
+  <div className="controller-toolbar"><strong>{machine.profile==='native-cam'?(active?.source?.startsWith('; TopSolid')?'Path':'APT'):'NC'}</strong>{setup.channels.length>1&&<select aria-label="NC channel" value={channel} disabled={busy||playing} onChange={e=>setChannel(Number(e.target.value))}>{setup.channels.map((c,i)=><option key={c.id} value={i}>CH{c.id}</option>)}</select>}
    {machine.profile!=='native-cam'&&<details className="controller-files" onClick={e=>{if(e.target instanceof HTMLButtonElement)e.currentTarget.open=false;}}><summary>File</summary><div>
     <button disabled={busy||playing} onClick={()=>input.current?.click()}>Open NC</button><button disabled={busy||playing} onClick={()=>folder.current?.click()}>Open backup</button><button disabled={busy||playing} onClick={()=>session.current?.click()}>Open setup</button><button onClick={()=>save('controller.vmill-nc.json',JSON.stringify({...setup,schema:'vmill-controller/1'},null,2))}>Save setup</button>
     {machine.profile!=='native-cam'&&<button disabled={busy||playing} onClick={()=>{try{change(machineSample(machine));setChannel(0);}catch(e){setError(String(e));}}}>Machine sample</button>}

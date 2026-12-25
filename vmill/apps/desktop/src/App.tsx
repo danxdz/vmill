@@ -26,6 +26,7 @@ import {savedRenderStyle,surfaceColor,type Finish} from './shared/renderStyle';
 import {KinematicsPanel} from './workbenches/machine/KinematicsPanel';
 import {NativeCamPanel,type NativeCamData} from './NativeCamPanel';
 import {aptScenePreview} from './shared/aptScenePreview.mjs';
+import {millingScenePath} from './shared/millingPath.mjs';
 import {nativePlacementKey} from './shared/nativePlacementKey.mjs';
 import {nativeStockPreview} from './shared/nativeStockPreview.mjs';
 import { useEffect,useRef,useState,useMemo,useCallback,lazy,Suspense } from 'react';
@@ -56,6 +57,7 @@ export default function App(){
  const [stockSolid,setStockSolid]=useState(false),[stockPlayback,setStockPlayback]=useState<{samples:StockSample[];time:number;primitives:StockPrimitive[]|null}>({samples:[],time:0,primitives:null});
  const receiveStockPlayback=useCallback((samples:StockSample[],time:number,primitives:StockPrimitive[]|null)=>setStockPlayback({samples,time,primitives}),[]);
  const [nativeFrames,setNativeFrames]=useState<NativeFrameEvidence|null>(null),[showFrames,setShowFrames]=useState(true);
+ const [playedOperation,setPlayedOperation]=useState('');
  const [workFrame,setWorkFrame]=useState('G54'),[coordinateSetup,setCoordinateSetup]=useState<ControllerSetup|null>(null);
  const [fadeOthers,setFadeOthers]=useState(()=>{try{return localStorage.getItem('vmill.viewport.fadeOthers')!=='false'}catch{return true}}),[hiddenFaces,setHiddenFaces]=useState<Record<string,string[]>>({}),[viewHiddenBodies,setViewHiddenBodies]=useState<string[]>([]);
  useEffect(()=>{try{localStorage.setItem('vmill.viewport.fadeOthers',String(fadeOthers));}catch{}},[fadeOthers]);
@@ -92,7 +94,9 @@ export default function App(){
  const holderDisplay={available:displayIds.holders.length>0,visible:showHolders,solid:holdersSolid,edges:holdersEdges,onVisible:()=>setShowHolders(v=>!v),onSolid:()=>setHoldersSolid(v=>!v),onEdges:()=>setHoldersEdges(v=>!v)};
  const nativePlacement=nativePlacementKey(machine,nativeData);
  const stockPreview=useMemo(()=>nativeStockPreview(machine,nativeData),[nativePlacement,nativeData]);
- const scenePath=useMemo(()=>aptScenePreview(machine,nativeData),[nativePlacement,nativeData]);
+ const millingPath=useMemo(()=>millingScenePath(nativeData,playedOperation),[nativeData,playedOperation]);
+ const aptPath=useMemo(()=>aptScenePreview(machine,nativeData),[nativePlacement,nativeData]);
+ const scenePath=millingPath??aptPath;
  const coordinateFrames=useMemo(()=>sceneCoordinates(machine,nativeFrames),[machine,nativeFrames]);
  const nativeColorOwner=useRef<string|null>(null);
  useEffect(()=>{
@@ -229,7 +233,7 @@ export default function App(){
     <button className="primary" disabled={busy||!machine} onClick={()=>void backend.projectExport().then(json=>{const data=JSON.parse(json);if(controllerSetup.current)data.controller_setup=controllerSetup.current;if(machine?.profile==='mill-demo')data.stock_example={...materialStock,cell:stockCell};download(JSON.stringify(data));}).catch(e=>setError(String(e)))}>Save</button>
    </div>
   </header>
-  {machine?.cam_transfer&&<aside className="cam-transfer" aria-label="TopSolid transfer"><strong>{machine.cam_transfer.cam}</strong> · {machine.cam_transfer.tools} tools · {machine.cam_transfer.operations} operations · {machine.cam_transfer.assets} geometry sources<details><summary>{machine.cam_transfer.apt_playback_ready?'APT machine preview ready':'Native CAM · Simulate to prepare motion'}</summary><ul>{machine.cam_transfer.blockers.map((b,i)=><li key={i}>{b}</li>)}</ul></details></aside>}
+  {machine?.cam_transfer&&<aside className="cam-transfer" aria-label="TopSolid transfer"><strong>{machine.cam_transfer.cam}</strong> · {machine.cam_transfer.tools} tools · {machine.cam_transfer.operations} operations · {machine.cam_transfer.assets} geometry sources<details><summary>{machine.cam_transfer.apt_playback_ready?'Machine preview ready':'Native CAM · Simulate to prepare motion'}</summary><ul>{machine.cam_transfer.blockers.map((b,i)=><li key={i}>{b}</li>)}</ul></details></aside>}
   {workbench!=='simulation'&&<div className="toolbar compact-toolbar" role="toolbar" aria-label="Assembly tools">
    <label className="add-selector">Add
     <select aria-label="Add component" value="" disabled={busy||!node} onChange={e=>{const k=e.target.value;if(k==='kit')kitInput.current?.click();else if(k)void add(k)}}>
@@ -259,7 +263,7 @@ export default function App(){
     <div className="viewbar">
      <div><b>{isolate?(node?.label||name(selected)):machine?.name??'Machine'}</b><small>{surfaceMode?'Select two faces to attach':name(selected)}</small><StockStatus mesh={stockResult.mesh} mode={removalMode} sweepTolerance={sweepTolerance} removalSupported={machine?.profile==='mill-demo'} sweepAvailable={stockPlayback.primitives!==null} samples={stockPlayback.samples} error={stockResult.error||partResult.error} pending={machine?.profile==='mill-demo'&&(stockResult.pending||showPart&&partResult.pending)&&stockPlayback.samples.length>1} showPart={showPart} partMesh={partResult.mesh}/></div>
      <div className="viewbuttons" role="toolbar" aria-label="Viewport controls">
-      {machine?.profile==='native-cam'&&<button aria-pressed={pathView} className={pathView?'active':''} disabled={!scenePath.segments.length} title={scenePath.reason||'Show the APT preview beside the part; machine playback remains unvalidated'} onClick={()=>setPathView(v=>!v)}>Toolpath</button>}
+      {machine?.profile==='native-cam'&&<button aria-pressed={pathView} className={pathView?'active':''} disabled={!scenePath.segments.length} title={scenePath.reason||'Show the TopSolid path on the part; this is a preview'} onClick={()=>setPathView(v=>!v)}>Toolpath</button>}
 
       <StockControls tools={toolDisplay} holders={holderDisplay} stockEdges={stockEdges} onStockEdges={()=>setStockEdges(v=>!v)} partEdges={partEdges} onPartEdges={()=>setPartEdges(v=>!v)} mode={removalMode} onMode={setRemovalMode} sweepTolerance={sweepTolerance} onSweepTolerance={setSweepTolerance} sweepAvailable={stockPlayback.primitives!==null} removalSupported={machine?.profile==='mill-demo'} hasStock={machine?.profile==='mill-demo'||stockPreview.length>0} show={showStock} onShow={()=>setShowStock(v=>!v)} cell={stockCell} onCell={setStockCell} solid={stockSolid} onSolid={()=>setStockSolid(v=>!v)} mesh={stockResult.mesh} error={stockResult.error||partResult.error} pending={machine?.profile==='mill-demo'&&(stockResult.pending||showPart&&partResult.pending)&&stockPlayback.samples.length>1} samples={stockPlayback.samples} hasPart={machine?.profile==='mill-demo'||nativePartIds.length>0} showPart={showPart} onPart={()=>setShowPart(v=>!v)} partSolid={partSolid} onPartSolid={()=>setPartSolid(v=>!v)} partMesh={partResult.mesh} reason={machine?.profile==='native-cam'?'Native stock preview. Turning / tilted-tool removal is not connected.':'Live removal requires a verified stock frame and cutter mapping. Use the offline XYZ check only with stock-relative coordinates.'}/>
 
@@ -295,7 +299,7 @@ export default function App(){
      
     </div>
     <CollisionControls check={collisions} machine={machine} onSelect={select}/>
-    {machine&&<div hidden={workbench!=='simulation'}><ErrorBoundary label="Controller"><Suspense fallback={<p>Loading controller…</p>}><ControllerPanel stockSync={gridStock.sync} onStockPlayback={receiveStockPlayback} checkMotion={collisions.guard} collisionMonitoring={collisions.enabled} onWorkFrame={setWorkFrame} stopRevision={collisionStop} speed={speed} onSpeed={setSpeed} disabled={busy||playing||jog.moving} onPlaybackChange={setControllerRunning} active={workbench==='simulation'} key={machine.profile+machine.name+controllerRevision} initialSetup={controllerOwner.current===machine.profile+machine.name?controllerSetup.current:null} onSetup={receiveControllerSetup} machine={machine} onMachine={s=>{setMachine(s);setPlaying(false);}}/></Suspense></ErrorBoundary></div>}
+    {machine&&<div hidden={workbench!=='simulation'}><ErrorBoundary label="Controller"><Suspense fallback={<p>Loading controller…</p>}><ControllerPanel stockSync={gridStock.sync} onStockPlayback={receiveStockPlayback} checkMotion={collisions.guard} collisionMonitoring={collisions.enabled} onWorkFrame={setWorkFrame} onOperation={setPlayedOperation} stopRevision={collisionStop} speed={speed} onSpeed={setSpeed} disabled={busy||playing||jog.moving} onPlaybackChange={setControllerRunning} active={workbench==='simulation'} key={machine.profile+machine.name+controllerRevision} initialSetup={controllerOwner.current===machine.profile+machine.name?controllerSetup.current:null} onSetup={receiveControllerSetup} machine={machine} onMachine={s=>{setMachine(s);setPlaying(false);}}/></Suspense></ErrorBoundary></div>}
     {workbench==='simulation'&&!(machine?.profile==='native-cam'||machine?.profile.startsWith('mill-'))&&<button onClick={()=>{setLegacyPreview(v=>!v);setPlaying(false);}}>More · X/Z {legacyPreview?'▴':'▾'}</button>}
     {workbench==='simulation'&&legacyPreview&&!(machine?.profile==='native-cam'||machine?.profile.startsWith('mill-'))&&<ErrorBoundary label="Simulation"><Suspense fallback={<p className="note">Loading NC editor…</p>}><SimulationPanel nc={nc} busy={busy} onOpen={()=>ncInput.current?.click()} onValidate={()=>void parse()} onChange={value=>{setNc(value);setMoves([]);setIndex(0);setPlaying(false)}}/></Suspense></ErrorBoundary>}
     {workbench==='simulation'&&legacyPreview&&!(machine?.profile==='native-cam'||machine?.profile.startsWith('mill-'))&&<div className="playbar">

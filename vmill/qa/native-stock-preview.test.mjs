@@ -22,3 +22,14 @@ test('native CAM loading and cleared project data never dereference null',()=>{
   assert.deepEqual(nativeStockPreview(machine,data),[]);
  }
 });
+
+test('a measured block stock keeps its size and follows the table',()=>{
+ const cam='cam',part='cam#1';
+ const box={status:'native_shape_measured',axis_aligned_block:true,cam_document_id:cam,part_key:part,bounds_mm:[[0,0,0],[80,12,40]]};
+ const block=(boxes=[box])=>({cam_document_id:cam,native_setup:{cam_document_id:cam,parts:[{native_key:part,parameters:[],initial_stock_boxes:boxes}]},trajectories:{motion_frames:{cam_document_id:cam,source_state_preserved:true,origins:[{part,group:'table'}]}}});
+ const m={profile:'native-cam',nodes:[{id:'table',world_position:[5,0,0],world_rotation:[[0,-1,0],[1,0,0],[0,0,1]]}]};
+ const [stock]=nativeStockPreview(m,block());
+ assert.deepEqual(stock.size,[80,12,40]);assert.deepEqual(stock.position,[-1,40,20]);assert.deepEqual(stock.basis[0],[0,1,0]);assert.equal(stock.source,'native_shape_block');
+ for(const change of [{axis_aligned_block:false},{status:'unavailable'},{cam_document_id:'older'},{part_key:'cam#2'},{bounds_mm:[[0,0,0],[80,0,40]]}])assert.deepEqual(nativeStockPreview(m,block([{...box,...change}])),[]);
+ assert.deepEqual(nativeStockPreview(m,block([box,box])),[]);
+});
