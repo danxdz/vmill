@@ -2,7 +2,7 @@
 import base64,copy,json,math,sys,tempfile
 from pathlib import Path
 from extract_native_shape import extract,signature,matches
-from OCP.STEPControl import STEPControl_Reader
+from OCP.STEPControl import STEPControl_Reader,STEPControl_Writer,STEPControl_AsIs
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopAbs import TopAbs_SOLID
 from OCP.gp import gp_Trsf
@@ -46,6 +46,76 @@ def same_solid(a,b,sa=None,sb=None):
   props=GProp_GProps();BRepGProp.VolumeProperties_s(shape,props)
   if abs(props.Mass())>max(1e-5,sa['volume_mm3']*1e-9):return False
  return True
+
+def invariants(shape):
+ # Placement-independent measures: volume, area, face count and principal moments.
+ from OCP.GProp import GProp_GProps
+ from OCP.BRepGProp import BRepGProp
+ volume=GProp_GProps();BRepGProp.VolumeProperties_s(shape,volume);area=GProp_GProps();BRepGProp.SurfaceProperties_s(shape,area)
+ return signature(shape)['face_count'],[abs(volume.Mass()),area.Mass(),*sorted(abs(v) for v in volume.PrincipalProperties().Moments())]
+
+def congruent(a,b,tol=1e-6):
+ return a[0]==b[0] and all(math.isfinite(x) and math.isfinite(y) and abs(x-y)<=tol*max(abs(x),abs(y),1e-9) for x,y in zip(a[1],b[1]))
+
+def finished_part_in_cam(pack,assets,part,env,directory):
+ # Used only when TopSolid returned no face measurement for the finished shape. The
+ # exporter already proved which source solid it is; that solid must occur once in the CAM STEP.
+ rows=[g for g in pack['geometry'] if (g.get('finished_part_evidence') or {}).get('part_key')==part['native_key']]
+ if len(rows)!=1 or rows[0]['id'] not in assets:return None
+ proof=rows[0]['finished_part_evidence']
+ if proof.get('status')!='native_source_checked' or proof.get('cam_document_id')!=pack['cam_document_id'] or proof.get('finish_shape_key')!=part['finish_shape_key']:return None
+ source=solids(assets[rows[0]['id']],IDENTITY,directory)
+ if len(source)!=1:return None
+ wanted=invariants(source[0]);hits=[s for s in solids(env,IDENTITY,directory) if signature(s)['face_count']==wanted[0] and congruent(invariants(s),wanted)]
+ return {'native_key':part['finish_shape_key'],**signature(hits[0])} if len(hits)==1 else None
+
+def compound(shapes):
+ from OCP.TopoDS import TopoDS_Compound
+ from OCP.BRep import BRep_Builder
+ out=TopoDS_Compound();b=BRep_Builder();b.MakeCompound(out)
+ for shape in shapes:b.Add(out,shape)
+ return out
+
+def pair_all(shapes,wanted):
+ # One-to-one: every solid on one side has its own solid on the other side.
+ left=list(wanted)
+ for shape in shapes:
+  hit=next((i for i,w in enumerate(left) if congruent(shape,w)),None)
+  if hit is None:return False
+  left.pop(hit)
+ return not left
+
+def setup_in_cam(pack,assets,evidence,groups,env,part,part_group,directory):
+ """The fixture that the CAM shows, at its own place, on the table that carries the part.
+
+ TopSolid keeps a vise as loose rigid groups, and a CAM can hold hidden setups too. The CAM
+ STEP holds only what is displayed: all its solids except the part must be all the solids of
+ one referenced document, and they must rest on the machine group that carries the part."""
+ if not part:return None,'' # Without the part, nothing shows which table carries the setup.
+ shown=[(s,invariants(s)) for s in solids(env,IDENTITY,directory)]
+ known=[invariants(s) for s in solids(assets[part['asset']],IDENTITY,directory)]
+ rest=[v for v in shown if not any(congruent(v[1],k) for k in known)]
+ if not rest:return None,''
+ machine_id=pack['machine']['machines'][0]['key'];names=[]
+ for g in pack['geometry']:
+  if g.get('group')!='References' or g['id'] not in assets or g.get('source_document_id')==machine_id:continue
+  if pair_all([v[1] for v in rest],[invariants(s) for s in solids(assets[g['id']],IDENTITY,directory)]):names.append(g)
+ if len(names)!=1:return None,'the displayed solids are not exactly one referenced setup' if not names else 'more than one referenced setup has these solids'
+ rigid={part_group}
+ while True:
+  more={g for j in evidence['joints'] if j['kind']=='Rigid' and any(g in rigid for g in j['groups']) for g in j['groups']}
+  if more<=rigid:break
+  rigid|=more
+ from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+ body=compound(v[0] for v in rest);carriers=[m for k in rigid for m in groups[k]['members'] if m.get('asset') and not m['key'].startswith('mounted:')]
+ gap=min((BRepExtrema_DistShapeShape(body,s).Value() for m in carriers for s in solids(assets[m['asset']],m['transform'],directory)),default=math.inf)
+ if gap>.01:return None,'the displayed setup does not rest on the table that carries the part'
+ path=directory/'setup.stp';writer=STEPControl_Writer()
+ if int(writer.Transfer(body,STEPControl_AsIs))!=1 or int(writer.Write(str(path)))!=1:raise ValueError('Setup STEP write failed')
+ aid='placed-setup';label=names[0].get('label') or 'Setup'
+ asset=dict(id=aid,name='setup-cam.stp',step=path.read_text(encoding='utf-8'),group='Setup',label=label,source_document_id=pack['cam_document_id'])
+ if not pair_all([invariants(s) for s in solids(asset,IDENTITY,directory)],[v[1] for v in rest]):raise ValueError('Setup STEP changed its solids')
+ return asset,names[0]['id']
 
 def suppress_assemblies(machine,assets,directory):
  leaves=[];assemblies=[];report=[]
@@ -91,7 +161,7 @@ def assemble(pack,directory):
   if len(candidates)!=1:raise ValueError('CAM/source machine joint correspondence is ambiguous')
   c=candidates[0]
   if j['kind']!='Rigid' and not close(joint_pose(j),joint_pose(c)):raise ValueError('CAM pose differs from source geometry; placed machine geometry required')
- assets={a['id']:a for a in pack['assets']};report={'schema':'vmill-assembled-scene/1','cam_document_id':pack['cam_document_id'],'tools':[],'parts':[]}
+ assets={a['id']:a for a in pack['assets']};report={'schema':'vmill-assembled-scene/1','cam_document_id':pack['cam_document_id'],'tools':[],'parts':[],'unplaced_parts':[],'setups':[],'unplaced_setups':[],'excluded_joints':[]}
  for tool in pack['tools']:
   source=assets[tool['asset']].get('source_document_id');placed=tool.get('cam_geometry_asset')
   if not placed or placed not in assets:continue
@@ -106,14 +176,29 @@ def assemble(pack,directory):
  for part in pack.get('native_setup',{}).get('parts',[]):
   target=part.get('finish_shape_key');hits=[g['key'] for g in evidence['groups'] if part['native_key'] in g['entities']]
   if not env or not target or len(hits)!=1:continue
+  measured=list(evidence['shapes']);method='unique native CAM solid signature; unchanged BRep'
+  if not any(s['native_key']==target for s in measured):
+   found=finished_part_in_cam(pack,assets,part,env,directory)
+   if not found:
+    # A part that cannot be proven stays out. The machine and tools are still usable.
+    report['unplaced_parts'].append({'part_key':part['native_key'],'shape_key':target,'reason':'no native measurement and no unique finished-part solid in the CAM STEP'});continue
+   measured.append(found);method='finished-part source solid found once in the CAM STEP (volume, area, principal moments, face count); unchanged BRep'
   path=directory/'cam.stp';path.write_text(env['step'],encoding='utf-8')
-  isolated=extract(path,evidence['shapes'],target,allow_unmatched=True);aid='placed-part:'+part['native_key']
+  isolated=extract(path,measured,target,allow_unmatched=True);aid='placed-part:'+part['native_key']
   step=base64.b64decode(isolated.pop('step_data')).decode('utf-8')
   asset=dict(id=aid,name='finished-part-cam.stp',step=step,group='FinishedPart',label=part['name'],source_document_id=pack['cam_document_id'])
   pack['assets'].append(asset);assets[aid]=asset
   pack['geometry'].append(dict(id=aid,group='FinishedPart',label=part['name'],finished_part_evidence={'part_key':part['native_key'],'finish_shape_key':target,'status':'native_cam_shape_checked'},native_shape_selection=isolated))
   groups[hits[0]]['members'].append(dict(key='mounted:'+part['native_key'],asset=aid,transform=IDENTITY,status='native_occurrence_read'))
-  report['parts'].append({'part_key':part['native_key'],'asset':aid,'group':hits[0],'shape_key':target,'method':'unique native CAM solid signature; unchanged BRep'})
+  report['parts'].append({'part_key':part['native_key'],'asset':aid,'group':hits[0],'shape_key':target,'method':method})
+ if env and len({v['group'] for v in report['parts']})==1:
+  part=report['parts'][0];setup,note=setup_in_cam(pack,assets,evidence,groups,env,part,part['group'],directory)
+  if setup:
+   pack['assets'].append(setup);assets[setup['id']]=setup
+   pack['geometry'].append(dict(id=setup['id'],group='Setup',label=setup['label'],status='native_cam_shape_checked',scope='Setup displayed in the CAM; STEP solids unchanged, at their CAM place'))
+   groups[part['group']]['members'].append(dict(key='mounted:setup',asset=setup['id'],transform=IDENTITY,status='native_occurrence_read'))
+   report['setups'].append({'asset':setup['id'],'group':part['group'],'source':note,'method':'every displayed CAM solid except the part is this referenced setup; it rests on the table that carries the part'})
+  elif note:report['unplaced_setups'].append({'reason':note})
  report['suppressed_assemblies']=suppress_assemblies({'groups':list(groups.values())},assets,directory)
  # Preserve connected native graph; an unused empty native group need not be a root.
  seen={evidence['ground']}
@@ -122,7 +207,11 @@ def assemble(pack,directory):
   if more<=seen:break
   seen|=more
  if any(g['members'] for k,g in groups.items() if k not in seen):raise ValueError('Placed geometry disconnected from native ground')
- machine.update(key=pack['cam_document_id'],ground=evidence['ground'],groups=[g for k,g in groups.items() if k in seen],joints=evidence['joints'],errors=[])
+ # Joints inside a vise or fixture that is not linked to the machine have no group left here.
+ # Keep them in the evidence only: a joint without its two groups makes VMill refuse the file.
+ kept=[j for j in evidence['joints'] if all(g in seen for g in j['groups'])]
+ report['excluded_joints']=[{'key':j.get('key',''),'name':j.get('name',''),'kind':j.get('kind','')} for j in evidence['joints'] if j not in kept]
+ machine.update(key=pack['cam_document_id'],ground=evidence['ground'],groups=[g for k,g in groups.items() if k in seen],joints=kept,errors=[])
  pack['evidence']['source_machine']=pack['machine'];pack['machine']={**pack['machine'],'machines':[machine]}
  pack['evidence']['assembled_scene']=report
  return report

@@ -5,7 +5,7 @@
 function Select-TsmWorkshopNativeShapeAsset {
  param($Asset,$Document,[string]$ShapeKey,[string]$Root)
  $native=@(foreach($shape in @($script:Shapes.GetShapes($Document))){
-  $e=Get-TsmWorkshopNativeShapeEvidence -Shape $shape -Revision (Get-TsmWorkshopRevision $Document)
+  $e=Get-TsmWorkshopNativeShapeEvidence -Shape $shape -Revision (Get-TsmWorkshopRevision $Document) -MaxFaces 5000
   if($null -eq $e){throw 'Native source shape measurement is unavailable'}
   $e
  })
