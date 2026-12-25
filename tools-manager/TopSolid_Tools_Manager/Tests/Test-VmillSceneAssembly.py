@@ -1,9 +1,13 @@
-﻿import sys,unittest
+﻿import sys,tempfile,unittest
 from pathlib import Path
 base=Path(__file__).resolve().parents[1];sys.path.insert(0,str(base/'CadBackend'))
-from assemble_vmill_scene import same_solid,joint_pose,close
+from assemble_vmill_scene import same_solid,joint_pose,close,assemble,IDENTITY
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
 from OCP.gp import gp_Pnt
+from OCP.STEPCAFControl import STEPCAFControl_Writer
+from OCP.TDocStd import TDocStd_Document
+from OCP.TCollection import TCollection_ExtendedString
+from OCP.XCAFDoc import XCAFDoc_DocumentTool
 class SceneTests(unittest.TestCase):
  def test_equal_breps_and_tiny_shift_not_confused(self):
   a=BRepPrimAPI_MakeBox(10,20,30).Shape();b=BRepPrimAPI_MakeBox(10,20,30).Shape()
@@ -16,4 +20,49 @@ class SceneTests(unittest.TestCase):
  def test_linear_pose_changes_are_rejected(self):
   a=dict(kind='Prismatic',direction=[1,0,0],initial=372)
   self.assertFalse(close(joint_pose(a),joint_pose({**a,'initial':373})))
+
+CAM='CAM&1'
+def step(*shapes):
+ doc=TDocStd_Document(TCollection_ExtendedString('MDTV-XCAF'));st=XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+ for shape in shapes:st.AddShape(shape,False)
+ with tempfile.TemporaryDirectory() as tmp:
+  path=Path(tmp)/'a.stp';w=STEPCAFControl_Writer();w.Transfer(doc);w.Write(str(path));return path.read_text(encoding='utf-8')
+def box(x,y,z,at=(0,0,0)):return BRepPrimAPI_MakeBox(gp_Pnt(*at),x,y,z).Shape()
+def package(environment,source,shapes=()):
+ """One X slide, a part fixed to the table, and a vise that is not linked to the machine."""
+ key=lambda n:CAM+'#'+str(n)
+ joint=lambda k,kind,a,b,status='native_read':dict(key=key(k),name='J'+str(k),kind=kind,groups=[key(a),key(b)],status=status,direction=[1,0,0],pivot_mm=[0,0,0],initial=0)
+ group=lambda k,definition=None,entities=():dict(key=key(k),name='G'+str(k),definitions=[dict(definition_key=definition,source_document_id='M')] if definition else [],entities=[key(e) for e in entities])
+ return dict(cam_document_id=CAM,tools=[],
+  machine=dict(machines=[dict(key='M',name='Mill',ground='M#1',groups=[dict(key='M#1',name='Base',members=[]),dict(key='M#2',name='X',members=[])],joints=[dict(kind='Prismatic',groups=['M#1','M#2'],direction=[1,0,0],pivot_mm=[0,0,0],initial=0)])]),
+  mounting=dict(occurrences=[dict(definition_key='M#9',definition_transform=IDENTITY)]),
+  native_setup=dict(parts=[dict(native_key=key(50),name='Part',finish_shape_key=key(60))]),
+  assets=[dict(id='environment-001',step=environment),dict(id='finished',step=source)],
+  geometry=[dict(id='finished',finished_part_evidence=dict(part_key=key(50),finish_shape_key=key(60),cam_document_id=CAM,status='native_source_checked'))],
+  evidence=dict(cam_assembly=dict(schema='vmill-cam-assembly/1',cam_document_id=CAM,errors=[],ground=key(1),shapes=list(shapes),
+   groups=[group(1,'M#1'),group(2,'M#2'),group(3,entities=[50]),group(10),group(11),group(12)],
+   joints=[joint(20,'Prismatic',1,2),joint(21,'Rigid',2,3),joint(22,'Prismatic',10,11),joint(23,'Unclassified',11,12,'unsupported')])))
+class AssemblyTests(unittest.TestCase):
+ def run_scene(self,pack):
+  with tempfile.TemporaryDirectory() as tmp:return assemble(pack,Path(tmp))
+ def test_part_without_native_measurement_is_found_from_its_checked_source(self):
+  # TopSolid returned no measurement (a part with more faces than the reader accepted).
+  pack=package(step(box(200,100,20,(0,0,-20)),box(30,20,10,(5,6,0))),step(box(30,20,10)));report=self.run_scene(pack)
+  self.assertEqual(len(report['parts']),1);self.assertEqual(report['unplaced_parts'],[])
+  chosen=[g for g in pack['geometry'] if g['id'].startswith('placed-part:')][0]['native_shape_selection']['signature']
+  for got,want in zip(chosen['bounds_mm'][0],[5,6,0]):self.assertAlmostEqual(got,want,places=4) # placed position, not the source position
+ def test_two_identical_solids_are_not_guessed(self):
+  pack=package(step(box(30,20,10,(5,6,0)),box(30,20,10,(90,6,0))),step(box(30,20,10)));report=self.run_scene(pack)
+  self.assertEqual(report['parts'],[]);self.assertEqual(len(report['unplaced_parts']),1)
+  self.assertEqual([len(g['members']) for g in pack['machine']['machines'][0]['groups']],[0,0,0])
+ def test_same_volume_but_other_shape_is_not_the_part(self):
+  report=self.run_scene(package(step(box(60,10,10)),step(box(30,20,10))));self.assertEqual(report['parts'],[])
+ def test_wrong_native_measurement_still_stops(self):
+  other=dict(native_key=CAM+'#60',volume_mm3=1.,face_count=6,bounds_mm=[[0,0,0],[1,1,1]])
+  with self.assertRaisesRegex(ValueError,'Target native shape missing'):self.run_scene(package(step(box(30,20,10)),step(box(30,20,10)),[other]))
+ def test_loose_vise_joints_do_not_reach_the_machine(self):
+  pack=package(step(box(30,20,10)),step(box(30,20,10)));report=self.run_scene(pack);machine=pack['machine']['machines'][0]
+  keys={g['key'] for g in machine['groups']};self.assertEqual([j['name'] for j in machine['joints']],['J20','J21'])
+  self.assertTrue(all(g in keys for j in machine['joints'] for g in j['groups']))
+  self.assertEqual([j['name'] for j in report['excluded_joints']],['J22','J23']);self.assertEqual(len(pack['evidence']['cam_assembly']['joints']),4)
 if __name__=='__main__':unittest.main()

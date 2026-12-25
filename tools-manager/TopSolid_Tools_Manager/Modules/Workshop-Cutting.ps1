@@ -13,11 +13,13 @@ function Get-TsmWorkshopCuttingRole {
     return ''
 }
 function Get-TsmWorkshopNativeShapeEvidence {
-    param($Shape,[string]$Revision)
+    # Cutter definitions stay small. Callers that measure a whole workpiece must raise
+    # MaxFaces: a machined part easily has more than 200 faces.
+    param($Shape,[string]$Revision,[int]$MaxFaces=200)
     $key=Get-TsmWorkshopNativeKey $Shape
     if(-not $key -or -not $key.StartsWith($Revision+'#')){return $null}
     # Face enclosing coordinates are in the document absolute frame (SI metres).
-    $faces=@($script:Shapes.GetFaces($Shape));if($faces.Count -lt 1 -or $faces.Count -gt 200){return $null}
+    $faces=@($script:Shapes.GetFaces($Shape));if($faces.Count -lt 1 -or $faces.Count -gt $MaxFaces){return $null}
     $lo=@([double]::PositiveInfinity,[double]::PositiveInfinity,[double]::PositiveInfinity)
     $hi=@([double]::NegativeInfinity,[double]::NegativeInfinity,[double]::NegativeInfinity)
     foreach($face in $faces){

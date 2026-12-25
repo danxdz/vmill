@@ -47,6 +47,28 @@ def same_solid(a,b,sa=None,sb=None):
   if abs(props.Mass())>max(1e-5,sa['volume_mm3']*1e-9):return False
  return True
 
+def invariants(shape):
+ # Placement-independent measures: volume, area, face count and principal moments.
+ from OCP.GProp import GProp_GProps
+ from OCP.BRepGProp import BRepGProp
+ volume=GProp_GProps();BRepGProp.VolumeProperties_s(shape,volume);area=GProp_GProps();BRepGProp.SurfaceProperties_s(shape,area)
+ return signature(shape)['face_count'],[abs(volume.Mass()),area.Mass(),*sorted(abs(v) for v in volume.PrincipalProperties().Moments())]
+
+def congruent(a,b,tol=1e-6):
+ return a[0]==b[0] and all(math.isfinite(x) and math.isfinite(y) and abs(x-y)<=tol*max(abs(x),abs(y),1e-9) for x,y in zip(a[1],b[1]))
+
+def finished_part_in_cam(pack,assets,part,env,directory):
+ # Used only when TopSolid returned no face measurement for the finished shape. The
+ # exporter already proved which source solid it is; that solid must occur once in the CAM STEP.
+ rows=[g for g in pack['geometry'] if (g.get('finished_part_evidence') or {}).get('part_key')==part['native_key']]
+ if len(rows)!=1 or rows[0]['id'] not in assets:return None
+ proof=rows[0]['finished_part_evidence']
+ if proof.get('status')!='native_source_checked' or proof.get('cam_document_id')!=pack['cam_document_id'] or proof.get('finish_shape_key')!=part['finish_shape_key']:return None
+ source=solids(assets[rows[0]['id']],IDENTITY,directory)
+ if len(source)!=1:return None
+ wanted=invariants(source[0]);hits=[s for s in solids(env,IDENTITY,directory) if signature(s)['face_count']==wanted[0] and congruent(invariants(s),wanted)]
+ return {'native_key':part['finish_shape_key'],**signature(hits[0])} if len(hits)==1 else None
+
 def suppress_assemblies(machine,assets,directory):
  leaves=[];assemblies=[];report=[]
  for group in machine['groups']:
@@ -91,7 +113,7 @@ def assemble(pack,directory):
   if len(candidates)!=1:raise ValueError('CAM/source machine joint correspondence is ambiguous')
   c=candidates[0]
   if j['kind']!='Rigid' and not close(joint_pose(j),joint_pose(c)):raise ValueError('CAM pose differs from source geometry; placed machine geometry required')
- assets={a['id']:a for a in pack['assets']};report={'schema':'vmill-assembled-scene/1','cam_document_id':pack['cam_document_id'],'tools':[],'parts':[]}
+ assets={a['id']:a for a in pack['assets']};report={'schema':'vmill-assembled-scene/1','cam_document_id':pack['cam_document_id'],'tools':[],'parts':[],'unplaced_parts':[],'excluded_joints':[]}
  for tool in pack['tools']:
   source=assets[tool['asset']].get('source_document_id');placed=tool.get('cam_geometry_asset')
   if not placed or placed not in assets:continue
@@ -106,14 +128,21 @@ def assemble(pack,directory):
  for part in pack.get('native_setup',{}).get('parts',[]):
   target=part.get('finish_shape_key');hits=[g['key'] for g in evidence['groups'] if part['native_key'] in g['entities']]
   if not env or not target or len(hits)!=1:continue
+  measured=list(evidence['shapes']);method='unique native CAM solid signature; unchanged BRep'
+  if not any(s['native_key']==target for s in measured):
+   found=finished_part_in_cam(pack,assets,part,env,directory)
+   if not found:
+    # A part that cannot be proven stays out. The machine and tools are still usable.
+    report['unplaced_parts'].append({'part_key':part['native_key'],'shape_key':target,'reason':'no native measurement and no unique finished-part solid in the CAM STEP'});continue
+   measured.append(found);method='finished-part source solid found once in the CAM STEP (volume, area, principal moments, face count); unchanged BRep'
   path=directory/'cam.stp';path.write_text(env['step'],encoding='utf-8')
-  isolated=extract(path,evidence['shapes'],target,allow_unmatched=True);aid='placed-part:'+part['native_key']
+  isolated=extract(path,measured,target,allow_unmatched=True);aid='placed-part:'+part['native_key']
   step=base64.b64decode(isolated.pop('step_data')).decode('utf-8')
   asset=dict(id=aid,name='finished-part-cam.stp',step=step,group='FinishedPart',label=part['name'],source_document_id=pack['cam_document_id'])
   pack['assets'].append(asset);assets[aid]=asset
   pack['geometry'].append(dict(id=aid,group='FinishedPart',label=part['name'],finished_part_evidence={'part_key':part['native_key'],'finish_shape_key':target,'status':'native_cam_shape_checked'},native_shape_selection=isolated))
   groups[hits[0]]['members'].append(dict(key='mounted:'+part['native_key'],asset=aid,transform=IDENTITY,status='native_occurrence_read'))
-  report['parts'].append({'part_key':part['native_key'],'asset':aid,'group':hits[0],'shape_key':target,'method':'unique native CAM solid signature; unchanged BRep'})
+  report['parts'].append({'part_key':part['native_key'],'asset':aid,'group':hits[0],'shape_key':target,'method':method})
  report['suppressed_assemblies']=suppress_assemblies({'groups':list(groups.values())},assets,directory)
  # Preserve connected native graph; an unused empty native group need not be a root.
  seen={evidence['ground']}
@@ -122,7 +151,11 @@ def assemble(pack,directory):
   if more<=seen:break
   seen|=more
  if any(g['members'] for k,g in groups.items() if k not in seen):raise ValueError('Placed geometry disconnected from native ground')
- machine.update(key=pack['cam_document_id'],ground=evidence['ground'],groups=[g for k,g in groups.items() if k in seen],joints=evidence['joints'],errors=[])
+ # Joints inside a vise or fixture that is not linked to the machine have no group left here.
+ # Keep them in the evidence only: a joint without its two groups makes VMill refuse the file.
+ kept=[j for j in evidence['joints'] if all(g in seen for g in j['groups'])]
+ report['excluded_joints']=[{'key':j.get('key',''),'name':j.get('name',''),'kind':j.get('kind','')} for j in evidence['joints'] if j not in kept]
+ machine.update(key=pack['cam_document_id'],ground=evidence['ground'],groups=[g for k,g in groups.items() if k in seen],joints=kept,errors=[])
  pack['evidence']['source_machine']=pack['machine'];pack['machine']={**pack['machine'],'machines':[machine]}
  pack['evidence']['assembled_scene']=report
  return report

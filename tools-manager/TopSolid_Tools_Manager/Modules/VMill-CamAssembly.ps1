@@ -26,7 +26,7 @@ function Get-TsmVmillCamAssembly {
    if([string]$part.finish_shape_key -cnotmatch ('^'+[regex]::Escape($out.cam_document_id)+'#([0-9]+)$')){continue}
    $shape=[TopSolid.Kernel.Automating.ElementId]::new($Document,[int]$matches[1])
    if(-not $script:Elements.Exists($shape) -or $script:Elements.GetTypeFullName($shape) -cne 'TopSolid.Kernel.DB.D3.Shapes.ShapeEntity'){continue}
-   $measured=Get-TsmWorkshopNativeShapeEvidence -Shape $shape -Revision $out.cam_document_id
+   $measured=Get-TsmWorkshopNativeShapeEvidence -Shape $shape -Revision $out.cam_document_id -MaxFaces 5000
    if($measured){$out.shapes+=@($measured)}
   }
  }

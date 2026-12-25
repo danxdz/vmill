@@ -50,3 +50,14 @@ Assert-Read ($r.basic_point_mm.Count -eq 3 -and $r.basic_point_mm[0] -eq 12 -and
 foreach($bad in @([pscustomobject]@{X=1;Y=2},[pscustomobject]@{X=[double]::NaN;Y=0;Z=0})){
     $rejected=$false;try{$null=Convert-TsmWorkshopBasicPoint $bad}catch{$rejected=$true};Assert-Read $rejected 'invalid Basic coordinates rejected'
 }
+# A whole workpiece has far more faces than a cutter definition.
+$script:Shapes=[pscustomobject]@{}
+$script:Shapes|Add-Member ScriptMethod GetFaces {param($s) 1..266}
+$script:Shapes|Add-Member ScriptMethod GetShapeVolume {param($s) 0.00002325}
+$script:Shapes|Add-Member ScriptMethod GetFaceEnclosingCoordinates {param($f,$x0,$x1,$y0,$y1,$z0,$z1) $x0.Value=0;$x1.Value=0.001*$f;$y0.Value=0;$y1.Value=0.01;$z0.Value=0;$z1.Value=0.029;$true}
+Assert-Read ($null -eq (Get-TsmWorkshopNativeShapeEvidence $script:fixtureLocal 'source')) 'cutter definitions keep the 200 face limit'
+$part=Get-TsmWorkshopNativeShapeEvidence $script:fixtureLocal 'source' -MaxFaces 5000
+Assert-Read ($part.face_count -eq 266 -and [math]::Abs($part.bounds_mm[1][0]-266) -lt 1e-9 -and [math]::Abs($part.volume_mm3-23250) -lt 1e-6) 'a 266-face workpiece is measured'
+foreach($file in @('VMill-CamAssembly.ps1','Workshop-FinishedPart.ps1')){
+    Assert-Read ([IO.File]::ReadAllText((Join-Path $root ('Modules/'+$file))) -match 'Get-TsmWorkshopNativeShapeEvidence -Shape \$shape -Revision [^\r\n]*-MaxFaces 5000') ($file+' measures whole workpieces')
+}
