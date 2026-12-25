@@ -68,6 +68,7 @@ mod tests {
             comp_entry_pending: false,
             pending: VecDeque::new(),
             programmed_work: HashMap::new(),
+            frame_shift: HashMap::new(),
         });
 
         brain
@@ -470,6 +471,8 @@ pub struct Channel {
     pending: VecDeque<Vec<(u32, f64)>>,
     // Programmed work-coordinate position (uncompensated geometry), per axis.
     programmed_work: HashMap<u32, f64>,
+    /// Work-coordinate change of an axis that has not moved since a G54-G59 change.
+    frame_shift: HashMap<u32, f64>,
 }
 
 #[derive(Clone, Copy)]
@@ -778,6 +781,7 @@ impl MachineBrain {
             comp_entry_pending: false,
             pending: VecDeque::new(),
             programmed_work: HashMap::new(),
+            frame_shift: HashMap::new(),
         });
     }
 
@@ -795,6 +799,7 @@ impl MachineBrain {
             chan.step_once = false;
             chan.pause_pending = false;
             chan.programmed_work.clear();
+            chan.frame_shift.clear();
             chan.comp_linear_prev = None;
             chan.comp_entry_pending = false;
         }
@@ -815,6 +820,7 @@ impl MachineBrain {
             chan.step_once = false;
             chan.pause_pending = false;
             chan.programmed_work.clear();
+            chan.frame_shift.clear();
             chan.comp_linear_prev = None;
             chan.comp_entry_pending = false;
         }
@@ -1375,6 +1381,19 @@ fn work_to_machine(&self, axis_id: u32, work_pos: f64) -> f64 {
     work_pos + self.wcs_offset(axis_id)
 }
 
+/// Select another work offset. The machine does not move, so the current point
+/// gets new work coordinates. Remember the change until each axis moves again.
+fn change_wcs(&mut self, index: usize) {
+    let before: Vec<f64> = self.axes.iter().map(|a| self.wcs_offset(a.id)).collect();
+    self.active_wcs = index;
+    let after: Vec<f64> = self.axes.iter().map(|a| self.wcs_offset(a.id)).collect();
+    for ch in &mut self.channels {
+        for id in ch.programmed_work.keys().copied().collect::<Vec<_>>() {
+            *ch.frame_shift.entry(id).or_insert(0.0) += before[id as usize] - after[id as usize];
+        }
+    }
+}
+
 fn peek_next_comp_linear_xy(
     &self,
     c_idx: usize,
@@ -1849,13 +1868,13 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
             17 => self.channels[c_idx].plane = 17,
             61 => self.channels[c_idx].exact_stop = true,
             64 => self.channels[c_idx].exact_stop = false,
-            54 => self.active_wcs = 0,
-            55 => self.active_wcs = 1,
-            56 => self.active_wcs = 2,
-            57 => self.active_wcs = 3,
-            58 => self.active_wcs = 4,
-            59 => self.active_wcs = 5,
-            153 => self.active_wcs = 6,
+            54 => self.change_wcs(0),
+            55 => self.change_wcs(1),
+            56 => self.change_wcs(2),
+            57 => self.change_wcs(3),
+            58 => self.change_wcs(4),
+            59 => self.change_wcs(5),
+            153 => self.change_wcs(6),
             40 => {
                 self.channels[c_idx].cutter_comp = 40;
                 self.channels[c_idx].comp_linear_prev = None;
@@ -1956,13 +1975,22 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
     let length_comp_active = self.channels[c_idx].length_comp_active;
     let tool_length = self.channels[c_idx].tool_length;
 
+    // Real start point in the ACTIVE work frame, for arcs and compensation.
+    // G91 keeps adding to the last programmed value, so the first incremental
+    // move after G54-G59 also travels the offset change (Siemens
+    // $SC_FRAME_OFFSET_INCR_PROG = 1).
+    let mut start_work = cur_work.clone();
+    for (id, shift) in &self.channels[c_idx].frame_shift {
+        if let Some(value) = start_work.get_mut(id) { *value += *shift; }
+    }
+
     // Build programmed end point in WORK coordinates (uncompensated).
-    let mut end_work = cur_work.clone();
+    let mut end_work = start_work.clone();
     if let (Some(id), Some(v)) = (x_id, x) {
         let newv = if self.channels[c_idx].abs_mode {
             v
         } else {
-            end_work.get(&id).copied().unwrap_or(0.0) + v
+            cur_work.get(&id).copied().unwrap_or(0.0) + v
         };
         end_work.insert(id, newv);
     }
@@ -1970,7 +1998,7 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
         let newv = if self.channels[c_idx].abs_mode {
             v
         } else {
-            end_work.get(&id).copied().unwrap_or(0.0) + v
+            cur_work.get(&id).copied().unwrap_or(0.0) + v
         };
         end_work.insert(id, newv);
     }
@@ -1978,7 +2006,7 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
         let newv = if self.channels[c_idx].abs_mode {
             v
         } else {
-            end_work.get(&id).copied().unwrap_or(0.0) + v
+            cur_work.get(&id).copied().unwrap_or(0.0) + v
         };
         end_work.insert(id, newv);
     }
@@ -1991,8 +2019,8 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
     // Cutter compensation: offset XY endpoint normal to move direction.
     if matches!(motion, 1 | 2 | 3) && tool_radius > 0.0 && matches!(cutter_comp, 41 | 42) {
         if let (Some(xid), Some(yid)) = (x_id, y_id) {
-            let sx = cur_work.get(&xid).copied().unwrap_or(0.0);
-            let sy = cur_work.get(&yid).copied().unwrap_or(0.0);
+            let sx = start_work.get(&xid).copied().unwrap_or(0.0);
+            let sy = start_work.get(&yid).copied().unwrap_or(0.0);
             let ex = end_work.get(&xid).copied().unwrap_or(sx);
             let ey = end_work.get(&yid).copied().unwrap_or(sy);
             let dx = ex - sx;
@@ -2130,14 +2158,14 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
         // even if that axis word is omitted in the block.
         if motion == 1 && tool_radius > 0.0 && matches!(cutter_comp, 41 | 42) {
             if let Some(xid) = x_id {
-                let s = cur_work.get(&xid).copied().unwrap_or(0.0);
+                let s = start_work.get(&xid).copied().unwrap_or(0.0);
                 let e = end_work_motion.get(&xid).copied().unwrap_or(s);
                 if (e - s).abs() > 1e-9 {
                     x_move = true;
                 }
             }
             if let Some(yid) = y_id {
-                let s = cur_work.get(&yid).copied().unwrap_or(0.0);
+                let s = start_work.get(&yid).copied().unwrap_or(0.0);
                 let e = end_work_motion.get(&yid).copied().unwrap_or(s);
                 if (e - s).abs() > 1e-9 {
                     y_move = true;
@@ -2184,11 +2212,7 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
                     self.channels[c_idx].pending.push_back(final_seg);
                 }
 
-                for id in [x_id, y_id, z_id].into_iter().flatten() {
-                    if let Some(vw) = end_work.get(&id).copied() {
-                        self.channels[c_idx].programmed_work.insert(id, vw);
-                    }
-                }
+                self.remember_programmed(c_idx, [(x_id, x_set), (y_id, y_set), (z_id, z_set)], &end_work);
                 if comp_linear_next.is_some() {
                     self.channels[c_idx].comp_entry_pending = false;
                 }
@@ -2210,11 +2234,7 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
             }
         }
         // Update programmed position cache from uncompensated target geometry.
-        for id in [x_id, y_id, z_id].into_iter().flatten() {
-            if let Some(vw) = end_work.get(&id).copied() {
-                self.channels[c_idx].programmed_work.insert(id, vw);
-            }
-        }
+        self.remember_programmed(c_idx, [(x_id, x_set), (y_id, y_set), (z_id, z_set)], &end_work);
         if motion == 1 {
             if comp_linear_next.is_some() {
                 self.channels[c_idx].comp_entry_pending = false;
@@ -2246,8 +2266,8 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
     self.channels[c_idx].comp_linear_prev = None;
     let (Some(xid), Some(yid)) = (x_id, y_id) else { return; };
 
-    let sx = cur_work.get(&xid).copied().unwrap_or(0.0);
-    let sy = cur_work.get(&yid).copied().unwrap_or(0.0);
+    let sx = start_work.get(&xid).copied().unwrap_or(0.0);
+    let sy = start_work.get(&yid).copied().unwrap_or(0.0);
     let ex = end_work.get(&xid).copied().unwrap_or(sx);
     let ey = end_work.get(&yid).copied().unwrap_or(sy);
 
@@ -2331,7 +2351,7 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
     let n = n_by_tol.max(n_by_len).clamp(24.0, 1440.0) as usize;
 
     // Helical Z if present
-    let sz = z_id.and_then(|id| cur_work.get(&id).copied());
+    let sz = z_id.and_then(|id| start_work.get(&id).copied());
     let ez = z_id.and_then(|id| end_work.get(&id).copied());
 
     for k in 1..=n {
@@ -2367,10 +2387,19 @@ fn parse_line_inner(&mut self, c_idx: usize, line: &str) {
     }
 
     // Update programmed position cache from uncompensated geometric end point.
-    for id in [x_id, y_id, z_id].into_iter().flatten() {
-        if let Some(vw) = end_work.get(&id).copied() {
-            self.channels[c_idx].programmed_work.insert(id, vw);
-        }
+    self.remember_programmed(c_idx, [(x_id, x_set), (y_id, y_set), (z_id, z_set)], &end_work);
+}
+
+/// Cache the programmed point. An axis that was not programmed keeps its pending
+/// frame shift; one that moved is now expressed in the active frame.
+fn remember_programmed(&mut self, c_idx: usize, axes: [(Option<u32>, bool); 3], end_work: &HashMap<u32, f64>) {
+    let ch = &mut self.channels[c_idx];
+    for (id, moved) in axes {
+        let Some(id) = id else { continue; };
+        let Some(value) = end_work.get(&id).copied() else { continue; };
+        if moved { ch.frame_shift.remove(&id); }
+        let shift = ch.frame_shift.get(&id).copied().unwrap_or(0.0);
+        ch.programmed_work.insert(id, value - shift);
     }
 }
 
@@ -2497,9 +2526,10 @@ impl MachineBrain {
         if ![2,3].contains(&mode)||!words.iter().any(|(k,_)|"XYZIJR".contains(*k)){return Ok(());}
         let find=|k:char|words.iter().find(|(code,_)|*code==k).map(|(_,v)|*v);
         let coord=|name:&str|->Result<f64,String>{let m=c.axis_map.iter().find(|m|m.display_label==name).ok_or("G17 arcs require X and Y")?;Ok(c.programmed_work.get(&m.axis_id).copied().unwrap_or_else(||self.machine_to_work(m.axis_id,self.axes[m.axis_id as usize].position)))};
-        let unit=if c.units_mm{1.0}else{25.4};let sx=coord("X")?;let sy=coord("Y")?;
-        let ex=find('X').map(|x|x*unit+if c.abs_mode{0.0}else{sx}).unwrap_or(sx);
-        let ey=find('Y').map(|y|y*unit+if c.abs_mode{0.0}else{sy}).unwrap_or(sy);
+        let shift=|name:&str|c.axis_map.iter().find(|m|m.display_label==name).and_then(|m|c.frame_shift.get(&m.axis_id)).copied().unwrap_or(0.0);
+        let unit=if c.units_mm{1.0}else{25.4};let bx=coord("X")?;let by=coord("Y")?;let sx=bx+shift("X");let sy=by+shift("Y");
+        let ex=find('X').map(|x|x*unit+if c.abs_mode{0.0}else{bx}).unwrap_or(sx);
+        let ey=find('Y').map(|y|y*unit+if c.abs_mode{0.0}else{by}).unwrap_or(sy);
         if find('R').is_some()&&(find('I').is_some()||find('J').is_some()){return Err("arc mixes R and I/J center definitions".into());}
         if let Some(radius)=find('R'){let chord=((ex-sx).powi(2)+(ey-sy).powi(2)).sqrt();if chord<=1e-9||radius==0.0||chord>2.0*radius.abs()*unit+1e-7{return Err("invalid R arc geometry".into());}}
         else if find('I').is_some()||find('J').is_some(){let cx=sx+find('I').unwrap_or(0.0)*unit;let cy=sy+find('J').unwrap_or(0.0)*unit;let r0=((sx-cx).powi(2)+(sy-cy).powi(2)).sqrt();let r1=((ex-cx).powi(2)+(ey-cy).powi(2)).sqrt();if r0<=1e-9||(r0-r1).abs()>1e-4_f64.max(r0*1e-6){return Err("arc start/end radii disagree".into());}}

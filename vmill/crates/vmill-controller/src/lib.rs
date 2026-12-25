@@ -240,6 +240,21 @@ pub fn simulate(request:&Request)->Result<Report,String>{
         let r=simulate(&tool_request("M6 T2 G1 X1 F600\nM30","m6")).unwrap();
         assert!(r.frames.iter().filter(|f|f.positions["X"]>0.).all(|f|f.channels[0].tool==2));
     }
+    #[test]fn arc_after_a_work_offset_change_starts_at_the_real_position(){
+        let run=|code:&str|{let mut r=request(code);r.channels[0].offsets.insert("G55".into(),BTreeMap::from([("X".into(),10.)]));simulate(&r)};
+        let x=|r:&Report|r.final_states[0].axes[0].position;let y=|r:&Report|r.final_states[0].axes[1].position;
+        // Machine X5 is work X-5 in G55: centre X-10, end X-15 = machine X-5.
+        let r=run("G54 G90\nG1 X5 F600\nG55\nG3 X-15 Y0 I-5 J0\nM30").unwrap();
+        assert!(r.complete);assert!((x(&r)+5.).abs()<1e-8,"{}",x(&r));
+        assert!(r.frames.iter().all(|f|f.positions["X"]<5.+1e-6&&f.positions["X"]>-5.-1e-6),"no jump to the old work position");
+        // The old work position is not a valid start point any more.
+        assert!(run("G54 G90\nG1 X5 F600\nG55\nG3 X5 Y0 I-5 J0\nM30").is_err());
+        // X still waits for its first move after a Y-only move, and G91 is unchanged.
+        let r=run("G54 G90\nG1 X5 F600\nG55\nG1 Y3\nG3 X-15 Y3 I-5 J0\nM30").unwrap();assert!((x(&r)+5.).abs()<1e-8&&(y(&r)-3.).abs()<1e-8);
+        let r=run("G54 G90\nG1 X5 F600\nG55\nG91 G1 X1\nG1 X1\nM30").unwrap();assert!((x(&r)-17.).abs()<1e-8,"{}",x(&r));
+        // Changing back and forth without moving changes nothing.
+        let r=run("G54 G90\nG1 X5 F600\nG55\nG54\nG3 X-5 Y0 I-5 J0\nM30").unwrap();assert!((x(&r)+5.).abs()<1e-8);
+    }
     #[test]fn work_offsets_report_frame_and_preserve_machine_datum(){
         let mut r=request("G54\nG1 X2 F600\nG55\nG1 X3\nM30");
         r.channels[0].offsets.insert("G54".into(),BTreeMap::from([("X".into(),10.)]));
